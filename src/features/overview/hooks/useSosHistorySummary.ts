@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 import type { DateRangeFilter, SosHistoryItem, TimeRangeFilter } from '../types/overview.types'
 import { subscribeSosHistory } from '../services/sosHistoryService'
 import { matchesQuery, isWithinTimeRange } from '../utils/filterUtils'
+import { isActiveSos } from '../utils/analytics'
 import { MOCK_SOS_HISTORY } from '@/lib/mockData'
 
 interface UseSosHistorySummaryOptions {
@@ -12,10 +13,6 @@ interface UseSosHistorySummaryOptions {
   dateRange?: DateRangeFilter
   onSosAlert?: (item: SosHistoryItem) => void
 }
-
-const CLOSED_SOS_STATUSES = ['resolved', 'closed', 'complete', 'completed', 'cancelled', 'canceled']
-// Only alert for activations fresh enough to still be actionable.
-const SOS_ALERT_WINDOW_MS = 15 * 60 * 1000
 
 export function useSosHistorySummary({
   orgId,
@@ -71,14 +68,10 @@ export function useSosHistorySummary({
   // Fire onSosAlert once per newly-seen active event whose activation is fresh.
   useEffect(() => {
     if (!onSosAlert) return
-    const now = Date.now()
     for (const item of rawItems) {
       if (seenAlertIds.current.has(item.id)) continue
       seenAlertIds.current.add(item.id)
-      const status = (item.status || '').toLowerCase()
-      if (CLOSED_SOS_STATUSES.includes(status)) continue
-      const activatedAt = new Date(item.createdAt || item.dateTime || '').getTime()
-      if (Number.isNaN(activatedAt) || now - activatedAt > SOS_ALERT_WINDOW_MS) continue
+      if (!isActiveSos(item)) continue
       alertCallbackRef.current?.(item)
     }
   }, [rawItems, onSosAlert])
@@ -106,19 +99,13 @@ export function useSosHistorySummary({
   }, [rawItems, searchQuery, timeRange, dateRange])
 
   const counts = useMemo(() => {
-    const activeCount = filteredItems.filter((item) => {
-      const status = (item.status || 'active').toLowerCase()
-      return !['resolved', 'closed', 'complete', 'completed', 'cancelled', 'canceled'].includes(status)
-    }).length
-    const resolvedCount = filteredItems.filter((item) => {
-      const status = (item.status || '').toLowerCase()
-      return ['resolved', 'closed', 'complete', 'completed', 'cancelled', 'canceled'].includes(status)
-    }).length
-    return { activeCount, resolvedCount }
+    const activeCount = filteredItems.filter(isActiveSos).length
+    return { activeCount, resolvedCount: filteredItems.length - activeCount }
   }, [filteredItems])
 
   return {
     items: filteredItems,
+    rawItems,
     totalCount: filteredItems.length,
     activeCount: counts.activeCount,
     resolvedCount: counts.resolvedCount,

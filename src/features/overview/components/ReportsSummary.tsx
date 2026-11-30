@@ -7,6 +7,7 @@ import { EmptyState } from './states/EmptyState'
 import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
 import { HighlightText } from './HighlightText'
+import { moduleUrl, openModule } from '../utils/moduleLinks'
 
 interface ReportsSummaryProps {
   inbox: ReportItem[]
@@ -68,6 +69,7 @@ export function ReportsSummary({
           pageSize={pageSize}
           onPageChange={setPage}
           moduleName="Reports"
+          onViewAll={openModule('reports')}
         />
       }
     >
@@ -78,7 +80,7 @@ export function ReportsSummary({
           onClick={() => setActiveTab('inbox')}
           className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded transition-colors ${
             activeTab === 'inbox'
-              ? 'bg-purple-900/60 text-purple-300 border border-purple-700/50 font-bold'
+              ? 'bg-purple-500/15 text-purple-400 border border-purple-500/40 font-bold'
               : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
@@ -92,7 +94,7 @@ export function ReportsSummary({
           onClick={() => setActiveTab('sent')}
           className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded transition-colors ${
             activeTab === 'sent'
-              ? 'bg-purple-900/60 text-purple-300 border border-purple-700/50 font-bold'
+              ? 'bg-purple-500/15 text-purple-400 border border-purple-500/40 font-bold'
               : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
@@ -106,7 +108,7 @@ export function ReportsSummary({
             onClick={() => setActiveTab('all')}
             className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded transition-colors ${
               activeTab === 'all'
-                ? 'bg-purple-900/60 text-purple-300 border border-purple-700/50 font-bold'
+                ? 'bg-purple-500/15 text-purple-400 border border-purple-500/40 font-bold'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -139,13 +141,14 @@ export function ReportsSummary({
             {pagedReports.map((r) => {
               const isExpanded = expandedId === r.id
               const replyCount = r.replies?.length ?? 0
+              const recordUrl = moduleUrl('reports', r.id)
 
               return (
                 <div
                   key={r.id}
                   className={`p-2.5 rounded transition-colors cursor-pointer ${
                     !r.read
-                      ? 'bg-purple-950/20 border-l-2 border-l-purple-400 hover:bg-purple-950/30'
+                      ? 'bg-purple-500/10 border-l-2 border-l-purple-500 hover:bg-purple-500/15'
                       : 'data-row-hover-effect'
                   }`}
                   onClick={() => toggleExpand(r.id)}
@@ -187,16 +190,27 @@ export function ReportsSummary({
                     <div className="mt-2.5 pt-2.5 border-t border-[var(--border-color)]/60 bg-[var(--bg-primary)]/90 p-2.5 rounded text-xs space-y-2">
                       <div>
                         <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Report Message:</span>
-                        <div className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-black/40 p-2 rounded text-[11px]">
+                        <div className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[11px]">
                           {r.content || 'No text content provided.'}
                         </div>
+                        {recordUrl && (
+                          <a
+                            href={recordUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-block mt-1 text-[10px] font-mono text-[var(--accent-blue)] hover:underline"
+                          >
+                            Open record in Reports ↗
+                          </a>
+                        )}
                       </div>
 
                       {replyCount > 0 && (
                         <div className="pt-2 border-t border-[var(--border-color)]/40 space-y-1">
                           <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Replies ({replyCount}):</span>
                           {r.replies?.map((rep) => (
-                            <div key={rep.id} className="bg-black/30 p-2 rounded text-[10px] text-[var(--text-secondary)]">
+                            <div key={rep.id} className="bg-[var(--bg-secondary)] p-2 rounded text-[10px] text-[var(--text-secondary)]">
                               <span className="font-bold text-purple-300">{rep.from}</span>: {rep.content}
                             </div>
                           ))}

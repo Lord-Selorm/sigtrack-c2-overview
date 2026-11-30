@@ -77,6 +77,7 @@ export function useSitrepSummary({
 
   return {
     items: filteredItems,
+    rawItems,
     totalCount: filteredItems.length,
     rawCount: rawItems.length,
     isLoading,

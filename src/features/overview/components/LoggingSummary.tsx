@@ -7,6 +7,7 @@ import { EmptyState } from './states/EmptyState'
 import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
 import { HighlightText } from './HighlightText'
+import { moduleUrl, openModule } from '../utils/moduleLinks'
 
 interface LoggingSummaryProps {
   battleLogs: BattleLogItem[]
@@ -63,7 +64,7 @@ export function LoggingSummary({
 
   return (
     <SummaryCard
-      title="Logging (Signal Messaging)"
+      title="Incident Logs (Signal Messaging)"
       icon={BookOpen}
       accentColor="text-emerald-400"
       badge={
@@ -80,6 +81,7 @@ export function LoggingSummary({
           pageSize={pageSize}
           onPageChange={setPage}
           moduleName="Signal Messaging"
+          onViewAll={openModule('logging')}
         />
       }
     >
@@ -135,6 +137,7 @@ export function LoggingSummary({
           <div className="divide-y divide-[var(--border-color)]/60">
             {pagedLogs.map((log) => {
               const isExpanded = expandedId === log.id
+              const recordUrl = moduleUrl('logging', log.id)
               const statusKey = (log.status || 'pending').toLowerCase()
               const precKey = String(log.precedence || 'routine').toLowerCase()
 
@@ -191,7 +194,7 @@ export function LoggingSummary({
                         <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1">
                           <AlertCircle size={11} className="text-amber-400" /> Full Incident:
                         </span>
-                        <p className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-black/40 p-2 rounded text-[11px]">
+                        <p className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[11px]">
                           {log.incident || 'None recorded'}
                         </p>
                       </div>
@@ -208,6 +211,18 @@ export function LoggingSummary({
                         {log.drafterName && <div><span className="text-[var(--text-muted)] uppercase">Drafter:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.drafterName}</span></div>}
                         {log.drafterTel && <div><span className="text-[var(--text-muted)] uppercase">Tel:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.drafterTel}</span></div>}
                       </div>
+
+                      {recordUrl && (
+                        <a
+                          href={recordUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-block text-[10px] font-mono text-[var(--accent-blue)] hover:underline"
+                        >
+                          Open record in Signal Messaging ↗
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>

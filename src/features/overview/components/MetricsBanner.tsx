@@ -1,121 +1,98 @@
-import { FileText, Target, BookOpen, Mail, Siren, AlertTriangle } from 'lucide-react'
+import type { ElementType } from 'react'
+import { AlertTriangle } from 'lucide-react'
+import type { SectionType } from '../types/section'
+import { Sparkline } from './Sparkline'
 
-interface MetricsBannerProps {
-  sitrepCount: number
-  operationsCount: number
-  activeOperations: number
-  loggingCount: number
-  highPriorityLogs: number
-  reportsCount: number
-  unreadReports: number
-  sosCount: number
-  activeSosCount: number
-}
+export type MetricTone = 'info' | 'warn' | 'danger' | 'success' | 'neutral'
 
-interface StatCell {
+export interface MetricTile {
+  id: SectionType
   label: string
   value: number
-  sub?: string
-  subValue?: number
-  icon: React.ElementType
-  accent: string
-  accentBg: string
+  note: string
+  tone: MetricTone
+  icon: ElementType
+  spark: number[]
+  /** Change vs yesterday (today's count − yesterday's count). */
+  delta: number
   alert?: boolean
 }
 
-export function MetricsBanner({
-  sitrepCount,
-  operationsCount,
-  activeOperations,
-  loggingCount,
-  highPriorityLogs,
-  reportsCount,
-  unreadReports,
-  sosCount,
-  activeSosCount,
-}: MetricsBannerProps) {
-  const stats: StatCell[] = [
-    {
-      label: 'SITREPs',
-      value: sitrepCount,
-      sub: sitrepCount === 1 ? 'report' : 'reports',
-      icon: FileText,
-      accent: 'text-sky-400',
-      accentBg: 'bg-sky-500/10 border-sky-500/20',
-    },
-    {
-      label: 'Operations',
-      value: operationsCount,
-      sub: `${activeOperations} active`,
-      subValue: activeOperations,
-      icon: Target,
-      accent: 'text-amber-400',
-      accentBg: 'bg-amber-500/10 border-amber-500/20',
-    },
-    {
-      label: 'Battle Logs',
-      value: loggingCount,
-      sub: highPriorityLogs > 0 ? `${highPriorityLogs} HIGH` : 'events',
-      subValue: highPriorityLogs,
-      icon: BookOpen,
-      accent: highPriorityLogs > 0 ? 'text-rose-400' : 'text-emerald-400',
-      accentBg: highPriorityLogs > 0 ? 'bg-rose-500/10 border-rose-500/20' : 'bg-emerald-500/10 border-emerald-500/20',
-      alert: highPriorityLogs > 0,
-    },
-    {
-      label: 'Reports',
-      value: reportsCount,
-      sub: unreadReports > 0 ? `${unreadReports} unread` : 'signals',
-      subValue: unreadReports,
-      icon: Mail,
-      accent: unreadReports > 0 ? 'text-blue-400' : 'text-purple-400',
-      accentBg: unreadReports > 0 ? 'bg-blue-500/10 border-blue-500/20' : 'bg-purple-500/10 border-purple-500/20',
-    },
-    {
-      label: 'SOS Alerts',
-      value: sosCount,
-      sub: activeSosCount > 0 ? `${activeSosCount} ACTIVE` : 'history',
-      subValue: activeSosCount,
-      icon: Siren,
-      accent: activeSosCount > 0 ? 'text-rose-400' : 'text-[var(--text-secondary)]',
-      accentBg: activeSosCount > 0 ? 'bg-rose-500/10 border-rose-500/20' : 'bg-[var(--bg-tertiary)]/40 border-[var(--border-color)]',
-      alert: activeSosCount > 0,
-    },
-  ]
+interface MetricsBannerProps {
+  tiles: MetricTile[]
+  activeSection: SectionType
+  onSelect: (section: SectionType) => void
+}
 
+const toneStyles: Record<MetricTone, { value: string; iconBox: string }> = {
+  info: { value: 'text-sky-400', iconBox: 'bg-sky-500/10 border-sky-500/20 text-sky-400' },
+  warn: { value: 'text-amber-400', iconBox: 'bg-amber-500/10 border-amber-500/20 text-amber-400' },
+  danger: { value: 'text-rose-400', iconBox: 'bg-rose-500/10 border-rose-500/20 text-rose-400' },
+  success: { value: 'text-emerald-400', iconBox: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' },
+  neutral: { value: 'text-[var(--text-primary)]', iconBox: 'bg-[var(--bg-tertiary)]/40 border-[var(--border-color)] text-[var(--text-secondary)]' },
+}
+
+/**
+ * KPI strip. Each tile is a jump target, carries a 7-day sparkline,
+ * a day-over-day delta and a severity/composition note.
+ */
+export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerProps) {
   return (
     <div className="shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
       <div className="flex items-stretch divide-x divide-[var(--border-color)] overflow-x-auto">
-        {stats.map((s) => {
-          const Icon = s.icon
+        {tiles.map((tile) => {
+          const Icon = tile.icon
+          const tone = toneStyles[tile.tone]
+          const isActive = activeSection === tile.id
+          const deltaLabel = tile.delta === 0 ? '—' : `${tile.delta > 0 ? '+' : ''}${tile.delta}`
+
           return (
-            <div
-              key={s.label}
-              className="flex-1 flex items-center gap-3 px-4 lg:px-6 py-3 hover:bg-[var(--bg-tertiary)]/5 transition-colors min-w-[104px] sm:min-w-0 group"
+            <button
+              key={tile.id}
+              type="button"
+              onClick={() => onSelect(tile.id)}
+              title={`Open ${tile.label}`}
+              className={`flex-1 flex items-center gap-3 px-4 lg:px-6 py-2.5 min-w-[118px] sm:min-w-0 text-left transition-colors group ${
+                isActive ? 'bg-[var(--bg-tertiary)]/40' : 'hover:bg-[var(--bg-tertiary)]/20'
+              }`}
             >
-              {/* Icon box */}
-              <div className={`p-2 rounded-lg border shrink-0 ${s.accentBg} transition-colors group-hover:border-opacity-40`}>
-                <Icon size={15} className={s.accent} />
+              <div className={`p-1.5 rounded-lg border shrink-0 ${tone.iconBox}`}>
+                <Icon size={14} />
               </div>
 
-              {/* Values */}
-              <div className="min-w-0">
-                <div className="text-[10px] uppercase font-bold tracking-widest text-[var(--text-muted)] font-mono truncate">
-                  {s.label}
-                </div>
-                <div className="flex items-baseline gap-2">
-                  <span className={`text-2xl font-bold leading-none font-mono ${s.accent}`}>
-                    {s.value}
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[9px] uppercase font-bold tracking-widest text-[var(--text-muted)] font-mono truncate">
+                    {tile.label}
                   </span>
-                  {s.sub && (
-                    <span className={`text-[10px] font-mono ${s.alert ? 'text-rose-400 font-bold animate-pulse' : 'text-[var(--text-muted)'} flex items-center gap-0.5 truncate`}>
-                      {s.alert && <AlertTriangle size={9} className="shrink-0" />}
-                      {s.sub}
-                    </span>
-                  )}
+                </div>
+
+                <div className="flex items-baseline gap-1.5">
+                  <span className={`text-xl font-bold leading-none font-mono ${tone.value}`}>{tile.value}</span>
+                  <span
+                    className={`text-[9px] font-mono shrink-0 ${
+                      tile.delta > 0 ? 'text-emerald-400' : tile.delta < 0 ? 'text-rose-400' : 'text-[var(--text-muted)]'
+                    }`}
+                    title="Change vs yesterday"
+                  >
+                    {deltaLabel}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1 mt-0.5 min-w-0">
+                  {tile.alert && <AlertTriangle size={8} className="text-rose-400 shrink-0 animate-pulse" />}
+                  <span
+                    className={`text-[9px] font-mono truncate ${
+                      tile.alert ? 'text-rose-400 font-bold' : 'text-[var(--text-muted)]'
+                    }`}
+                  >
+                    {tile.note}
+                  </span>
                 </div>
               </div>
-            </div>
+
+              <Sparkline values={tile.spark} tone={tone.value} className="h-6 w-10 shrink-0 opacity-70 hidden sm:block" />
+            </button>
           )
         })}
       </div>

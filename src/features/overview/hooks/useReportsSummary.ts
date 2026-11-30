@@ -62,7 +62,7 @@ export function useReportsSummary({
   }, [orgId, useMock])
 
   const filteredItems = useMemo(() => {
-    return rawItems.filter((item) => {
+    const filtered = rawItems.filter((item) => {
       const matchesSearch = matchesQuery(
         searchQuery,
         item.subject,
@@ -74,6 +74,12 @@ export function useReportsSummary({
       const matchesTime = isWithinTimeRange(item.createdAt, timeRange, dateRange)
       return matchesSearch && matchesTime
     })
+    // Unread correspondence floats to the top; then newest first.
+    return filtered.sort(
+      (a, b) =>
+        Number(Boolean(a.read)) - Number(Boolean(b.read)) ||
+        new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+    )
   }, [rawItems, searchQuery, timeRange, dateRange])
 
   // Partition into inbox, sent, and calculate unread count.
@@ -97,6 +103,7 @@ export function useReportsSummary({
 
   return {
     all: filteredItems,
+    rawItems,
     inbox: partition.inbox,
     sent: partition.sent,
     unreadCount: partition.unreadCount,

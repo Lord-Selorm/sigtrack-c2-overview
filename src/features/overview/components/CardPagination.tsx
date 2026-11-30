@@ -5,7 +5,6 @@ interface CardPaginationProps {
   totalItems: number
   pageSize: number
   onPageChange: (page: number) => void
-  onPageSizeChange?: (size: number) => void
   moduleName?: string
   onViewAll?: () => void
 }

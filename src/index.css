@@ -218,6 +218,11 @@
     background-color: #e2e8f0 !important;
   }
 
+  /* ── Light-mode accent correction ─────────────────────────────────────────
+     The 300/400 tints are tuned for the dark surface; on white they fail
+     contrast. Darken them once, centrally, instead of per component. */
+  /* (declared below the utilities layer on purpose — unlayered wins) */
+
   /* ── SigTrack blue primary button ── */
   .btn-primary {
     background-color: var(--accent-blue);
@@ -232,5 +237,84 @@
   }
   .btn-primary:hover {
     background-color: var(--accent-blue-hover);
+  }
+}
+
+/* ── Light theme: readable accent tints on light surfaces ── */
+[data-theme='light'] .text-blue-300,
+[data-theme='light'] .text-blue-400 {
+  color: #1d4ed8;
+}
+[data-theme='light'] .text-sky-300,
+[data-theme='light'] .text-sky-400 {
+  color: #0369a1;
+}
+[data-theme='light'] .text-purple-300,
+[data-theme='light'] .text-purple-400 {
+  color: #6d28d9;
+}
+[data-theme='light'] .text-rose-300,
+[data-theme='light'] .text-rose-400 {
+  color: #be123c;
+}
+[data-theme='light'] .text-emerald-300,
+[data-theme='light'] .text-emerald-400 {
+  color: #047857;
+}
+[data-theme='light'] .text-amber-400 {
+  color: #b45309;
+}
+[data-theme='light'] .text-slate-400 {
+  color: #64748b;
+}
+
+/* ── Print / PDF brief ──────────────────────────────────────────────────────
+   window.print() from presentation mode renders every slide as one
+   landscape page. Tokens are forced light so a dark-theme session still
+   produces a legible document. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  :root,
+  [data-theme='light'],
+  [data-theme='dark'] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #eef2f7;
+    --text-primary: #0b1220;
+    --text-secondary: #1e293b;
+    --text-muted: #475569;
+    --border-color: #cbd5e1;
+    --accent-blue: #1d4ed8;
+    --accent-amber: #b45309;
+    --accent-emerald: #047857;
+    --accent-rose: #be123c;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-slide {
+    height: 175mm;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
   }
 }

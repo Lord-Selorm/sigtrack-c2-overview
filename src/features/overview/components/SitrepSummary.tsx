@@ -8,6 +8,7 @@ import { EmptyState } from './states/EmptyState'
 import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
 import { HighlightText } from './HighlightText'
+import { moduleUrl, openModule } from '../utils/moduleLinks'
 
 interface SitrepSummaryProps {
   sitreps: SitrepItem[]
@@ -61,6 +62,7 @@ export function SitrepSummary({
           pageSize={pageSize}
           onPageChange={setPage}
           moduleName="SITREP"
+          onViewAll={openModule('sitrep')}
         />
       }
     >
@@ -95,6 +97,7 @@ export function SitrepSummary({
               const isExpanded = expandedId === s.id
               const serial = s.serialNumber ?? (page - 1) * pageSize + index + 1
               const parsed = parseSitrepMessage(s.incident)
+              const recordUrl = moduleUrl('sitrep', s.id)
 
               return (
                 <div
@@ -197,6 +200,18 @@ export function SitrepSummary({
                           </span>
                           <p className="text-[var(--text-secondary)] mt-0.5 text-[11px]">{s.remark}</p>
                         </div>
+                      )}
+
+                      {recordUrl && (
+                        <a
+                          href={recordUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-block text-[10px] font-mono text-[var(--accent-blue)] hover:underline"
+                        >
+                          Open record in SITREP ↗
+                        </a>
                       )}
                     </div>
                   )}

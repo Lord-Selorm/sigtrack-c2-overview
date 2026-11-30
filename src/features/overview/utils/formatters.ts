@@ -136,13 +136,3 @@ export function arrayContainsOrg(arr: unknown, orgId: string): boolean {
   if (!Array.isArray(arr)) return false
   return arr.some((item) => matchesOrg(item, orgId))
 }
-
-/** Safely extract string path or ID from reference/string */
-export function extractId(item: unknown): string {
-  if (typeof item === 'string') return item
-  if (item && typeof item === 'object') {
-    if ('path' in item) return String((item as { path: string }).path)
-    if ('id' in item) return String((item as { id: string }).id)
-  }
-  return ''
-}

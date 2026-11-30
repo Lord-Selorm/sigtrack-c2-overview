@@ -1,21 +1,7 @@
 // ─── Authentication & Session Types ────────────────────────────────────────
+// Single source: src/types/index.ts (re-exported for feature-local imports).
 
-export interface OrgSession {
-  organizationDocId: string
-  organizationName: string
-  teamId: string
-  teamName: string
-  levelId: number
-  levelName: string
-}
-
-export interface FeaturePrivilege {
-  enableReporting: boolean
-  enableEventLogging: boolean
-  enableSitrep: boolean
-  enableOperations: boolean
-  [key: string]: boolean
-}
+export type { OrgSession, FeaturePrivilege } from '@/types'
 
 // ─── 1. SITREP Types ───────────────────────────────────────────────────────
 

@@ -4,15 +4,6 @@ interface LoadingStateProps {
   message?: string
 }
 
-export function LoadingState({ message = 'Loading operational data...' }: LoadingStateProps) {
-  return (
-    <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
-      <Loader2 size={22} className="text-[var(--accent-blue)] animate-spin mb-3" />
-      <p className="text-[11px] font-mono text-[var(--text-muted)] tracking-wider">{message}</p>
-    </div>
-  )
-}
-
 export function FullDashboardSkeleton({ message = 'Connecting to SigTrak tactical feed...' }: LoadingStateProps) {
   return (
     <div className="h-screen w-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] font-mono flex flex-col">

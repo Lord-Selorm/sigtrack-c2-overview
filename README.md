@@ -1,120 +1,118 @@
-# SigTrak Overview Module
+# SigTrak Overview
 
-A tactical, unscrollable command-and-control (C2) executive Overview dashboard for **SigTrak**, written in **React**, **TypeScript**, and **Tailwind CSS**, connected directly to Firebase/Firestore.
+Read-only executive overview of the SigTrak C2 modules — React 18 + TypeScript + Tailwind + Vite,
+reading live Firestore (project `fieldcom-8159b`, staging collections) with a mock feed for demos.
 
----
-
-## 🎯 Scope: The Core Dashboard Sections
-
-This Overview summarizes the core operational modules of SigTrak:
-
-1. **Operations (Operations Registry)**
-   - Maps to `staging-operations`
-   - Key Metrics: `TOTAL OPS`, `ACTIVE`, `INTERNAL`, `EXTERNAL`
-   - Table columns: `SER`, `TYPE OF OPS`, `STATUS` (*Active / Dormant / Completed*), `TYPE` (*Internal / External*), `COMD / UNIT`, `DEPL LOC`
-
-2. **Logging / Incident Logs (Signal Messaging / Battle Logs)**
-   - Maps to `staging-battle-log`
-   - Incident records with precedence (`flash`, `immediate`, `priority`, `routine`), severity status (`high`, `medium`, `low`, `pending`), drafter appointment/contact, and security classification
-
-3. **Reports (Correspondence & Signals)**
-   - Maps to `staging-reports`
-   - Tabs: **Inbox**, **Sent**, and **Org-wide**
-   - Unread badges, read status indicators, message previews, and replies threads
-
-4. **SITREP (Situation Reports)**
-   - Maps to `staging-sitreps`
-   - Fields: `S/N`, `Date/Time`, `Command`, `Unit`, `Location`, `Incident`, `Action Taken`, `Remark`, `INFO`
-   - Real-time stream with expandable detailed event breakdown
-
-5. **SOS History**
-   - Reads SOS/emergency history from supported staging collections (`staging-sos-history`, `staging-sos`, `staging-sos-logs`, `staging-sos-alerts`)
-   - Shows status, unit/personnel, incident details, location/coordinates, trigger time, and resolution state
+Single route: `/overview`. There is no authentication in this app; it consumes a session placed in
+`localStorage`/`sessionStorage` by the host SigTrak application (see `src/lib/session.ts`).
 
 ---
 
-## 🖥️ Unscrollable Tactical Dashboard Layout
+## Modules and collections
 
-The dashboard implements a strict unscrollable viewport model (`100vh` / `h-screen overflow-hidden`):
-- **Window level**: No page-level scrollbars; the entire tactical overview fits cleanly inside the display.
-- **Fixed Elements**:
-  - `OverviewHeader`: SigTrak logo, organization title, level & team pills, live beacon, and ZULU DTG clock.
-  - `MetricsBanner`: Top KPI cards for the core modules.
-  - Search bar: Real-time multi-module keyword filtering.
-  - `SectionNavigator`: Ordered section tabs for Operations, Incident Logs, Reports, SITREP, and SOS History.
-- **Single-Section View**: One modular card (`flex-1 min-h-0 overflow-hidden`) at a time, with its own internal scroll container (`overflow-y-auto`) for table rows.
+| Section | Firestore collection | Notes |
+| --- | --- | --- |
+| Operations | `staging-operations` | status Active/Dormant/Completed, type Internal/External |
+| Incident Logs | `staging-battle-logs` | precedence + severity (`high`/`medium`/`low`/`pending`) |
+| Reports | `staging-reports` | inbox/sent partition by team id, unread-first ordering |
+| SITREP | `staging-sitreps` | free-text message parsed by `utils/sitrepParser.ts` |
+| SOS History | `staging-SOS` | beacon **state**; history is derived (see limitations) |
 
----
-
-## 🔍 Interactive Filtering System
-
-- **Multi-field Search**: Matches query case-insensitively across Unit, Command, Location, Incident, Action, Type, Subject, and Drafter.
-- **Time Range Selector**: Instant time filtering (`Last 24 Hours`, `Last 7 Days`, `Last 30 Days`, `All Time`) plus a `Custom Range` start/end date picker.
-- **Section Focus**: Switch between Operations, Incident Logs, Reports, SITREP, and SOS History tabs.
-- **Active Filter State**: Live match counter with a one-click reset action and tactical empty state.
+Supporting collections: `staging-config` (organisation refs used in queries) and `staging-teams`
+(team ids resolved to names, cached 60 s). Records are scoped to the session org via
+`organisation` / `organisations[]` references.
 
 ---
 
-## 📁 Architecture & Feature Structure
+## What the dashboard does
 
-Follows a strict feature-driven architecture where **no file exceeds 200 lines**:
+- **KPI strip** — one tile per module: total, 7-day sparkline, day-over-day delta, composition
+  (`1H · 1M · 1L`, `3 active · 1 external`). Tiles are click targets.
+- **Attention strip** — exception-first queue: active SOS → flash/immediate signals → high-severity
+  logs → unread reports → dormant operations, with age and jump-to-section.
+- **Section navigator** — one module at a time; only sections allowed by the command level's
+  `FeaturePrivilege` are shown.
+- **Search & filters** — cross-module keyword search, match counts per section, time range
+  (24h/7d/30d/all/custom). Filter state, section and data source live in the URL, so a view is shareable.
+- **Presentation mode** — full-screen deck (Overview + one slide per module) built from the currently
+  filtered data. Auto-advance every 20 s, kiosk mode (`K`), fullscreen (`F`), and Print/PDF which
+  renders every slide as one A4-landscape page.
+- **SOS alerting** — persistent, acknowledge-required banner with repeating audible alert while an
+  activation is unacknowledged and still open.
+- **Mock feed** — Settings → Data source switches to synthetic data, marked by a permanent
+  "MOCK DATA — NOT LIVE" strip. `?mock=1` turns it on directly.
+- **CSV export** — exports the section currently shown.
+
+The layout is a fixed viewport (`h-dvh`, `overflow-hidden`): the page never scrolls, each section
+scrolls internally. Section modules are lazy-loaded.
+
+---
+
+## Configuration
+
+| Setting | Where | Purpose |
+| --- | --- | --- |
+| Firebase project config | `src/lib/firebase.ts` | public web SDK config (safe in a client bundle) |
+| `VITE_SIGTRACK_BASE_URL` | environment / `.env` | enables "Open record" and "View all" deep links into the main app; links are hidden when unset |
+| Organisation session | `localStorage` (`organizationDocId`, `organizationConfig`) | org/team/level; written by the host app |
+
+Classification marking (`RESTRICTED — FOR OFFICIAL USE`) is a display constant in
+`src/features/overview/types/branding.ts`, not a data classification engine.
+
+---
+
+## Architecture
 
 ```
 src/
-├── features/
-│   └── overview/
-│       ├── components/
-│       │   ├── OverviewPage.tsx         # Main unscrollable C2 dashboard container
-│       │   ├── SectionNavigator.tsx     # Ordered section tab navigator
-│       │   ├── SummaryCard.tsx          # Reusable tactical card with fixed header
-│       │   ├── MetricsBanner.tsx        # 4-card horizontal metric strip
-│       │   ├── SitrepSummary.tsx        # SITREP table with expandable drawer
-│       │   ├── OperationsSummary.tsx    # Operations Registry table & KPI summary
-│       │   ├── LoggingSummary.tsx       # Signal/Battle Logs with severity filter
-│       │   ├── ReportsSummary.tsx       # Correspondence Inbox/Sent tabs
-│       │   ├── SosHistorySummary.tsx    # SOS/emergency history with status filters
-│       │   └── states/
-│       │       ├── LoadingState.tsx     # Skeleton loaders matching tactical theme
-│       │       ├── ErrorState.tsx       # Error recovery state with retry action
-│       │       └── EmptyState.tsx       # Empty search/data placeholder
-│       ├── hooks/
-│       │   ├── useSitrepSummary.ts      # Real-time listener & filtering for SITREP
-│       │   ├── useOperationsSummary.ts  # Real-time listener & filtering for Operations
-│       │   ├── useLoggingSummary.ts     # Real-time listener & filtering for Battle Logs
-│       │   ├── useReportsSummary.ts     # Real-time listener & filtering for Reports
-│       │   └── useSosHistorySummary.ts  # Real-time listener & filtering for SOS history
-│       ├── services/
-│       │   ├── overviewService.ts       # Core Firestore listeners (index-safe, client-side sort)
-│       │   └── sosHistoryService.ts     # SOS history listener and flexible field mapping
-│       ├── types/
-│       │   └── overview.types.ts        # TypeScript interfaces for all modules & filters
-│       ├── utils/
-│       │   ├── formatters.ts            # Zulu DTG generator, date formatters, orgRef matcher
-│       │   └── filterUtils.ts           # Keyword search & time-range filters
-│       ├── __tests__/
-│       │   └── overview.test.ts         # Automated unit tests for utilities & filters
-│       └── index.ts                     # Public feature barrel export
-├── pages/
-│   └── Overview.tsx                     # Route-level wrapper mounting OverviewPage
-├── lib/
-│   ├── firebase.ts                      # Firebase app & Firestore client
-│   ├── mockData.ts                      # Military test feed for all modules
-│   ├── orgRef.ts                        # Organisation reference helpers
-│   └── session.ts                       # Local SigTrak session helpers
-└── ...
+├── features/overview/
+│   ├── components/            # presentational + page shell
+│   │   ├── OverviewPage.tsx   # page composition: state, hooks, layout
+│   │   ├── AttentionQueue.tsx  MetricsBanner.tsx  Sparkline.tsx
+│   │   ├── SitrepSummary.tsx  OperationsSummary.tsx  LoggingSummary.tsx
+│   │   ├── ReportsSummary.tsx SosHistorySummary.tsx
+│   │   ├── SummaryCard.tsx    # shared card shell (header/body/footer)
+│   │   ├── SectionNavigator.tsx  CardPagination.tsx  HighlightText.tsx
+│   │   ├── SosAlertBanner.tsx  MockDataBanner.tsx
+│   │   ├── header/OverviewHeader.tsx
+│   │   ├── presentation/      # deck shell, slide renderer, print brief, slide models
+│   │   └── states/            # loading / empty / error states
+│   ├── hooks/                 # one per module + URL state + SOS alert state
+│   ├── services/              # Firestore listeners (index-safe, client-side sort)
+│   ├── types/                 # record types, section metadata, branding constants
+│   ├── utils/                 # pure: formatters, filters, analytics, CSV, links
+│   └── __tests__/
+├── hooks/useAuthSession.ts    # reads the host session
+├── lib/                       # firebase client, session helpers, mock data
+├── pages/Overview.tsx         # route wrapper
+└── types/index.ts             # session contract (single source)
+```
+
+Conventions: components never touch Firestore, hooks never touch JSX, services return domain
+records, `utils/*` stay pure and are the only thing unit-tested. `strict` TypeScript, no `any`.
+
+---
+
+## Commands
+
+```bash
+npm run dev      # Vite dev server
+npm run lint     # ESLint 9 flat config
+npm test         # node --test on utils (formatters, filters, SOS event log, SITREP parser)
+npm run build    # tsc && vite build
 ```
 
 ---
 
-## 💻 Commands
+## Known limitations
 
-```bash
-# Start Vite development server
-npm run dev
-
-# Run automated unit tests
-npm test
-
-# Run TypeScript checks and production build
-npm run build
-```
+- **No authentication.** Firestore rules must be permissive for a signed-out client; do not treat
+  this build as access control.
+- **SOS history is reconstructed client-side.** `staging-SOS` only holds live beacon state, so
+  activation/resolution transitions are recorded in `localStorage` (500 events, per browser). A real
+  `sos-history` collection would be the correct source.
+- **Full-collection listeners.** Each section subscribes to every record for the org and sorts/filters
+  client-side. Fine at staging volume; needs `orderBy` + `limit` before it grows.
+- **Mock data ships in the bundle** (`src/lib/mockData.ts`), since the demo toggle is part of the UI.
+- **Print/PDF** depends on the browser's print pipeline; pagination has not been verified in a print preview.
+- **No error boundary** — a render error blanks the dashboard.

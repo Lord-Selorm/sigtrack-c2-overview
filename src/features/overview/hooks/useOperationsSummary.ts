@@ -86,6 +86,7 @@ export function useOperationsSummary({
 
   return {
     items: filteredItems,
+    rawItems,
     total: filteredItems.length,
     active: stats.active,
     internal: stats.internal,

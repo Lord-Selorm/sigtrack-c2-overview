@@ -1,7 +1,19 @@
-import type { OverviewData } from '@/types'
-import type { SosHistoryItem } from '@/features/overview/types/overview.types'
+import type {
+  BattleLogItem,
+  OperationItem,
+  ReportItem,
+  SitrepItem,
+  SosHistoryItem,
+} from '@/features/overview/types/overview.types'
 
-export const MOCK_OVERVIEW_DATA: OverviewData = {
+interface MockOverviewData {
+  sitreps: SitrepItem[]
+  reports: { inbox: ReportItem[]; sent: ReportItem[]; all: ReportItem[]; unreadCount: number }
+  operations: { all: OperationItem[]; active: number; internal: number; external: number }
+  battleLogs: BattleLogItem[]
+}
+
+export const MOCK_OVERVIEW_DATA: MockOverviewData = {
   // ── 1. SITREP (Situation Reports) ──────────────────────────────────────────
   sitreps: [
     {
@@ -167,7 +179,6 @@ EX STORM SHIELD FIELD INTEGRATION REPORT:
       dateTime: '090515Z NOV 26',
       createdAt: new Date(Date.now() - 3600000 * 1).toISOString(),
       operation: 'OP CONQUERED TRAIL',
-      participants: ['feHBrHLQq4RMvFno4SN5'],
     },
     {
       id: 'log-002',
@@ -188,7 +199,6 @@ EX STORM SHIELD FIELD INTEGRATION REPORT:
       dateTime: '082330Z NOV 26',
       createdAt: new Date(Date.now() - 3600000 * 7).toISOString(),
       operation: 'OP CALMLIFE',
-      participants: ['feHBrHLQq4RMvFno4SN5'],
     },
     {
       id: 'log-003',
@@ -209,7 +219,6 @@ EX STORM SHIELD FIELD INTEGRATION REPORT:
       dateTime: '081400Z NOV 26',
       createdAt: new Date(Date.now() - 3600000 * 16).toISOString(),
       operation: 'MISCELLANEOUS',
-      participants: [],
     },
     {
       id: 'log-004',
@@ -230,7 +239,6 @@ EX STORM SHIELD FIELD INTEGRATION REPORT:
       dateTime: '081100Z NOV 26',
       createdAt: new Date(Date.now() - 3600000 * 22).toISOString(),
       operation: 'ROUTINE',
-      participants: [],
     },
   ],
 

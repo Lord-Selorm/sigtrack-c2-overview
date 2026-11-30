@@ -7,6 +7,8 @@ import { EmptyState } from './states/EmptyState'
 import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
 import { HighlightText } from './HighlightText'
+import { moduleUrl, openModule } from '../utils/moduleLinks'
+import { isClosedStatus } from '../utils/analytics'
 
 interface SosHistorySummaryProps {
   sosHistory: SosHistoryItem[]
@@ -22,12 +24,10 @@ interface SosHistorySummaryProps {
 
 type SosStatusFilter = 'all' | 'active' | 'resolved' | 'cancelled'
 
-const CLOSED_STATUSES = ['resolved', 'closed', 'complete', 'completed', 'cancelled', 'canceled']
-
 function normalizedStatus(status: string): Exclude<SosStatusFilter, 'all'> {
   const value = (status || 'active').toLowerCase()
   if (value.includes('cancel')) return 'cancelled'
-  if (CLOSED_STATUSES.includes(value)) return 'resolved'
+  if (isClosedStatus(value)) return 'resolved'
   return 'active'
 }
 
@@ -85,11 +85,20 @@ export function SosHistorySummary({
     <SummaryCard
       title="SOS History"
       icon={Siren}
-      accentColor="text-rose-400"
+      accentColor="text-rose-400"
       badge={activeCount > 0
         ? <span className="badge-danger text-[11px] font-mono px-2 py-0.5 animate-pulse">{activeCount} active</span>
         : <span className="badge-muted text-[11px] font-mono px-2 py-0.5">{sosHistory.length} records</span>}
-      footer={<CardPagination currentPage={page} totalItems={displayedSos.length} pageSize={pageSize} onPageChange={setPage} moduleName="SOS History" />}
+      footer={
+        <CardPagination
+          currentPage={page}
+          totalItems={displayedSos.length}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          moduleName="SOS History"
+          onViewAll={openModule('sos')}
+        />
+      }
     >
       <div className="grid grid-cols-3 gap-2 mb-3 font-mono">
         {tiles.map((tile) => (
@@ -141,6 +150,7 @@ export function SosHistorySummary({
             {pagedSos.map((sos) => {
               const isExpanded = expandedId === sos.id
               const status = normalizedStatus(sos.status)
+              const recordUrl = moduleUrl('sos', sos.id)
               return (
                 <div key={sos.id} className="p-2.5 data-row-hover-effect rounded transition-colors cursor-pointer" onClick={() => setExpandedId((prev) => (prev === sos.id ? null : sos.id))}>
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-[13px]">
@@ -167,7 +177,7 @@ export function SosHistorySummary({
                     <div className="mt-2.5 pt-2.5 border-t border-[var(--border-color)]/60 bg-[var(--bg-primary)]/90 p-2.5 rounded text-xs space-y-2">
                       <div>
                         <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1"><AlertCircle size={11} className="text-amber-400" /> SOS Message:</span>
-                        <p className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-black/40 p-2 rounded text-[11px]">{sos.message || sos.incident || 'No message recorded'}</p>
+                        <p className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[11px]">{sos.message || sos.incident || 'No message recorded'}</p>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-[var(--border-color)]/40 text-[10px]">
                         <div><span className="text-[var(--text-muted)] uppercase">Triggered:</span> <span className="text-[var(--text-secondary)] font-semibold">{formatDateTime(sos.createdAt || sos.dateTime)}</span></div>
@@ -192,6 +202,18 @@ export function SosHistorySummary({
                           {sos.altitude && <div><span className="text-[var(--text-muted)] uppercase">Altitude:</span> <span className="text-[var(--text-secondary)] font-semibold">{Number(sos.altitude).toFixed(0)} m</span></div>}
                           {sos.bearing && <div><span className="text-[var(--text-muted)] uppercase">Bearing:</span> <span className="text-[var(--text-secondary)] font-semibold">{Number(sos.bearing).toFixed(0)}°</span></div>}
                         </div>
+                      )}
+
+                      {recordUrl && (
+                        <a
+                          href={recordUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-block text-[10px] font-mono text-[var(--accent-blue)] hover:underline"
+                        >
+                          Open record in SOS ↗
+                        </a>
                       )}
                     </div>
                   )}

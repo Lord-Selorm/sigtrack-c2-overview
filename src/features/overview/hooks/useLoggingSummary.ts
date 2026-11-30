@@ -4,6 +4,8 @@ import { subscribeBattleLogs } from '../services/overviewService'
 import { matchesQuery, isWithinTimeRange } from '../utils/filterUtils'
 import { MOCK_OVERVIEW_DATA } from '@/lib/mockData'
 
+const PRECEDENCE_RANK: Record<string, number> = { flash: 0, immediate: 1, priority: 2, routine: 3 }
+
 interface UseLoggingSummaryOptions {
   orgId?: string
   useMock?: boolean
@@ -60,7 +62,7 @@ export function useLoggingSummary({
   }, [orgId, useMock])
 
   const filteredItems = useMemo(() => {
-    return rawItems.filter((item) => {
+    const filtered = rawItems.filter((item) => {
       const matchesSearch = matchesQuery(
         searchQuery,
         item.command,
@@ -75,6 +77,13 @@ export function useLoggingSummary({
       const matchesTime = isWithinTimeRange(item.createdAt || item.dateTime, timeRange, dateRange)
       return matchesSearch && matchesTime
     })
+    // Signals default-sort by precedence (flash first), not merely recency.
+    return filtered.sort((a, b) => {
+      const rankA = PRECEDENCE_RANK[String(a.precedence ?? '').toLowerCase()] ?? 4
+      const rankB = PRECEDENCE_RANK[String(b.precedence ?? '').toLowerCase()] ?? 4
+      if (rankA !== rankB) return rankA - rankB
+      return new Date(b.createdAt || b.dateTime || 0).getTime() - new Date(a.createdAt || a.dateTime || 0).getTime()
+    })
   }, [rawItems, searchQuery, timeRange, dateRange])
 
   const statusCounts = useMemo(() => {
@@ -87,6 +96,7 @@ export function useLoggingSummary({
 
   return {
     items: filteredItems,
+    rawItems,
     totalCount: filteredItems.length,
     statusCounts,
     rawCount: rawItems.length,

@@ -6,6 +6,7 @@ import { EmptyState } from './states/EmptyState'
 import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
 import { HighlightText } from './HighlightText'
+import { moduleUrl, openModule } from '../utils/moduleLinks'
 
 interface OperationsSummaryProps {
   operations: OperationItem[]
@@ -70,6 +71,7 @@ export function OperationsSummary({
           pageSize={pageSize}
           onPageChange={setPage}
           moduleName="Operations"
+          onViewAll={openModule('operations')}
         />
       }
     >
@@ -123,6 +125,7 @@ export function OperationsSummary({
             {displayedOps.map((op, idx) => {
               const isExpanded = expandedId === op.id
               const serial = op.ser || (page - 1) * pageSize + idx + 1
+              const recordUrl = moduleUrl('operations', op.id)
 
               return (
                 <div
@@ -203,6 +206,18 @@ export function OperationsSummary({
                           </p>
                         </div>
                       </div>
+
+                      {recordUrl && (
+                        <a
+                          href={recordUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-block text-[10px] font-mono text-[var(--accent-blue)] hover:underline"
+                        >
+                          Open record in Operations ↗
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>
