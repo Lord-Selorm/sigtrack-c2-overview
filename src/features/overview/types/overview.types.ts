@@ -168,6 +168,9 @@ export interface SosHistorySummaryData {
 // ─── Filter Types ──────────────────────────────────────────────────────────
 
 export type TimeRangeFilter = '24h' | '7d' | '30d' | 'all' | 'custom'
+
+/** SOS section status filter — kept in the URL so shared views keep it. */
+export type SosStatusFilter = 'all' | 'active' | 'resolved' | 'cancelled'
 export type ModuleViewFilter = 'all' | 'sitrep' | 'operations' | 'logging' | 'reports' | 'sos'
 
 export interface DateRangeFilter {

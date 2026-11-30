@@ -164,6 +164,9 @@ export function OverviewPage({
     .reduce<Date | null>((max, d) => (max === null || d > max ? d : max), null)
 
   // ─── Derived analytics ────────────────────────────────────────────────────
+  // Value and note follow the active search + time range (the hooks expose the
+  // filtered sets); the sparkline and delta stay on raw records so the 7-day
+  // trend keeps its context when a filter narrows the view.
   const metrics = useMemo<MetricTile[]>(() => {
     const logSpark = dailySeries(logging.rawItems.map((l) => l.createdAt || l.dateTime))
     const sitrepSpark = dailySeries(sitrep.rawItems.map((s) => s.createdAt || s.dateTime))
@@ -171,23 +174,18 @@ export function OverviewPage({
     const reportSpark = dailySeries(reports.rawItems.map((r) => r.createdAt))
     const sosSpark = dailySeries(sosHistory.rawItems.map((s) => s.createdAt || s.dateTime))
 
-    const statusCounts = logging.rawItems.reduce<Record<string, number>>((acc, log) => {
-      const key = String(log.status ?? 'pending').toLowerCase()
-      acc[key] = (acc[key] ?? 0) + 1
-      return acc
-    }, {})
-    const high = statusCounts.high ?? 0
-    const activeOps = operations.rawItems.filter((op) => (op.status || 'Active') === 'Active').length
-    const externalOps = operations.rawItems.filter((op) => op.operationType === 'External').length
-    const unread = reports.rawItems.filter((report) => !report.read).length
-    const activeSos = sosHistory.rawItems.filter(isActiveSos).length
+    const filteredSitrepToday = dailySeries(sitrep.items.map((s) => s.createdAt || s.dateTime))
+    const sitrepToday = filteredSitrepToday[filteredSitrepToday.length - 1] ?? 0
+    const high = logging.statusCounts.high ?? 0
+    const unread = reports.unreadCount
+    const activeSos = sosHistory.activeCount
 
     return [
       {
         id: 'operations',
         label: 'OPERATIONS',
-        value: operations.rawItems.length,
-        note: `${activeOps} active · ${externalOps} external`,
+        value: operations.items.length,
+        note: `${operations.active} active · ${operations.external} external`,
         tone: 'warn',
         icon: Target,
         spark: opsSpark,
@@ -196,8 +194,8 @@ export function OverviewPage({
       {
         id: 'logging',
         label: 'INCIDENT LOGS',
-        value: logging.rawItems.length,
-        note: high > 0 ? compactMix(statusCounts, [['high', 'H'], ['medium', 'M'], ['low', 'L']]) || 'no severity' : 'no high severity',
+        value: logging.items.length,
+        note: high > 0 ? compactMix(logging.statusCounts, [['high', 'H'], ['medium', 'M'], ['low', 'L']]) || 'no severity' : 'no high severity',
         tone: high > 0 ? 'danger' : 'success',
         icon: BookOpen,
         spark: logSpark,
@@ -207,7 +205,7 @@ export function OverviewPage({
       {
         id: 'reports',
         label: 'REPORTS',
-        value: reports.rawItems.length,
+        value: reports.all.length,
         note: unread > 0 ? `${unread} unread` : 'all read',
         tone: unread > 0 ? 'info' : 'neutral',
         icon: Mail,
@@ -218,8 +216,8 @@ export function OverviewPage({
       {
         id: 'sitrep',
         label: 'SITREPS',
-        value: sitrep.rawItems.length,
-        note: `${sitrepSpark[sitrepSpark.length - 1] ?? 0} today`,
+        value: sitrep.items.length,
+        note: `${sitrepToday} today`,
         tone: 'info',
         icon: FileText,
         spark: sitrepSpark,
@@ -228,7 +226,7 @@ export function OverviewPage({
       {
         id: 'sos',
         label: 'SOS ALERTS',
-        value: sosHistory.rawItems.length,
+        value: sosHistory.items.length,
         note: activeSos > 0 ? `${activeSos} active` : 'none active',
         tone: activeSos > 0 ? 'danger' : 'neutral',
         icon: Siren,
@@ -237,7 +235,23 @@ export function OverviewPage({
         alert: activeSos > 0,
       },
     ]
-  }, [logging.rawItems, sitrep.rawItems, operations.rawItems, reports.rawItems, sosHistory.rawItems])
+  }, [
+    logging.rawItems,
+    logging.items,
+    logging.statusCounts,
+    sitrep.rawItems,
+    sitrep.items,
+    operations.rawItems,
+    operations.items,
+    operations.active,
+    operations.external,
+    reports.rawItems,
+    reports.all,
+    reports.unreadCount,
+    sosHistory.rawItems,
+    sosHistory.items,
+    sosHistory.activeCount,
+  ])
 
   // KPI tiles obey the same level privileges as the navigator
   const visibleMetrics = useMemo(
@@ -248,12 +262,12 @@ export function OverviewPage({
   const attention = useMemo(
     () =>
       buildAttention({
-        sos: sosHistory.rawItems,
-        logs: logging.rawItems,
-        reports: reports.rawItems,
-        operations: operations.rawItems,
+        sos: sosHistory.items,
+        logs: logging.items,
+        reports: reports.all,
+        operations: operations.items,
       }).filter((item) => allowedSections.some((section) => section.id === item.section)),
-    [sosHistory.rawItems, logging.rawItems, reports.rawItems, operations.rawItems, allowedSections]
+    [sosHistory.items, logging.items, reports.all, operations.items, allowedSections]
   )
 
   const presentationData = useMemo<PresentationData>(
@@ -462,6 +476,8 @@ export function OverviewPage({
                   error={sosHistory.error}
                   isFiltered={false}
                   searchQuery={view.searchQuery}
+                  status={view.sosStatus}
+                  onStatusChange={view.setSosStatus}
                 />
               )}
             </Suspense>

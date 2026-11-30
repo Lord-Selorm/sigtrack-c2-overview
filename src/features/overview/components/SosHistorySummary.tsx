@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Siren, MapPin, Clock, User, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react'
-import type { SosHistoryItem } from '../types/overview.types'
+import type { SosHistoryItem, SosStatusFilter } from '../types/overview.types'
 import { formatDate, formatDateTime } from '../utils/formatters'
 import { SummaryCard } from './SummaryCard'
 import { EmptyState } from './states/EmptyState'
@@ -20,9 +20,10 @@ interface SosHistorySummaryProps {
   isFiltered?: boolean
   pageSize?: number
   searchQuery?: string
+  /** Status pill selection — owned by the URL state so shared links keep it. */
+  status: SosStatusFilter
+  onStatusChange: (status: SosStatusFilter) => void
 }
-
-type SosStatusFilter = 'all' | 'active' | 'resolved' | 'cancelled'
 
 function normalizedStatus(status: string): Exclude<SosStatusFilter, 'all'> {
   const value = (status || 'active').toLowerCase()
@@ -47,8 +48,9 @@ export function SosHistorySummary({
   isFiltered = false,
   pageSize = 10,
   searchQuery = '',
+  status,
+  onStatusChange,
 }: SosHistorySummaryProps) {
-  const [statusFilter, setStatusFilter] = useState<SosStatusFilter>('all')
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [page, setPage] = useState<number>(1)
 
@@ -60,13 +62,13 @@ export function SosHistorySummary({
     { active: 0, resolved: 0, cancelled: 0 }
   )
 
-  const displayedSos = statusFilter === 'all'
+  const displayedSos = status === 'all'
     ? sosHistory
-    : sosHistory.filter((item) => normalizedStatus(item.status) === statusFilter)
+    : sosHistory.filter((item) => normalizedStatus(item.status) === status)
 
   useEffect(() => {
     setPage(1)
-  }, [statusFilter, sosHistory.length])
+  }, [status, sosHistory.length])
 
   const pagedSos = displayedSos.slice((page - 1) * pageSize, page * pageSize)
   const tiles = [
@@ -114,9 +116,9 @@ export function SosHistorySummary({
           <button
             key={filter.id}
             type="button"
-            onClick={() => setStatusFilter(filter.id)}
+            onClick={() => onStatusChange(filter.id)}
             className={`text-[10px] px-2 py-0.5 rounded transition-colors uppercase ${
-              statusFilter === filter.id
+              status === filter.id
                 ? 'bg-rose-600 text-white font-bold'
                 : 'bg-[var(--bg-primary)] text-[var(--text-secondary)] border border-[var(--border-color)] hover:text-[var(--text-primary)]'
             }`}

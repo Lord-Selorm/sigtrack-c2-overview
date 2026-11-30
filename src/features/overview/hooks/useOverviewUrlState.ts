@@ -1,12 +1,17 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import type { DateRangeFilter, TimeRangeFilter } from '../types/overview.types'
+import type { DateRangeFilter, SosStatusFilter, TimeRangeFilter } from '../types/overview.types'
 import { parseSection, type SectionType } from '../types/section'
 
 const TIME_RANGES: TimeRangeFilter[] = ['24h', '7d', '30d', 'all', 'custom']
+const SOS_STATUSES: SosStatusFilter[] = ['all', 'active', 'resolved', 'cancelled']
 
 function parseRange(value: string | null): TimeRangeFilter {
   return value && (TIME_RANGES as string[]).includes(value) ? (value as TimeRangeFilter) : 'all'
+}
+
+function parseSosStatus(value: string | null): SosStatusFilter {
+  return value && (SOS_STATUSES as string[]).includes(value) ? (value as SosStatusFilter) : 'all'
 }
 
 /**
@@ -23,6 +28,7 @@ export function useOverviewUrlState(fallbackSection: SectionType, initialMock = 
     endDate: params.get('to') ?? '',
   })
   const [section, setSection] = useState<SectionType>(parseSection(params.get('section')) ?? fallbackSection)
+  const [sosStatus, setSosStatus] = useState<SosStatusFilter>(parseSosStatus(params.get('status')))
   const [useMock, setUseMock] = useState(params.get('mock') === '1' || (initialMock && !params.has('mock')))
 
   useEffect(() => {
@@ -34,17 +40,19 @@ export function useOverviewUrlState(fallbackSection: SectionType, initialMock = 
       if (dateRange.endDate) next.set('to', dateRange.endDate)
     }
     if (section !== fallbackSection) next.set('section', section)
+    if (sosStatus !== 'all') next.set('status', sosStatus)
     if (useMock) next.set('mock', '1')
 
     const nextString = next.toString()
     if (nextString === params.toString()) return
     setParams(next, { replace: true })
-  }, [searchQuery, timeRange, dateRange, section, useMock, fallbackSection, params, setParams])
+  }, [searchQuery, timeRange, dateRange, section, sosStatus, useMock, fallbackSection, params, setParams])
 
   const resetFilters = useCallback(() => {
     setSearchQuery('')
     setTimeRange('all')
     setDateRange({ startDate: '', endDate: '' })
+    setSosStatus('all')
   }, [])
 
   return {
@@ -56,6 +64,8 @@ export function useOverviewUrlState(fallbackSection: SectionType, initialMock = 
     setDateRange,
     section,
     setSection,
+    sosStatus,
+    setSosStatus,
     useMock,
     setUseMock,
     resetFilters,
