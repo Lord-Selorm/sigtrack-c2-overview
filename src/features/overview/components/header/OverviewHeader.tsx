@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Wifi, WifiOff, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Database, Sparkles } from 'lucide-react'
+import { Wifi, WifiOff, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Database, Sparkles, Volume2, VolumeX } from 'lucide-react'
 import type { DateRangeFilter, OrgSession, TimeRangeFilter } from '../../types/overview.types'
 import { getMilitaryDTG } from '../../utils/formatters'
 import { CLASSIFICATION_MARKING, CLASSIFICATION_SHORT } from '../../types/branding'
@@ -20,6 +20,9 @@ interface OverviewHeaderProps {
   onDateRangeChange: (range: DateRangeFilter) => void
   theme: ThemeMode
   onThemeChange: (theme: ThemeMode) => void
+  /** 0–100; 0 mutes the SOS alarm. Persisted by the caller. */
+  alarmVolume: number
+  onAlarmVolumeChange: (volume: number) => void
   onResetFilters: () => void
 }
 
@@ -57,11 +60,21 @@ export function OverviewHeader({
   onDateRangeChange,
   theme,
   onThemeChange,
+  alarmVolume,
+  onAlarmVolumeChange,
   onResetFilters,
 }: OverviewHeaderProps) {
   const dtg = getMilitaryDTG()
   const [settingsOpen, setSettingsOpen] = useState(false)
   const settingsRef = useRef<HTMLDivElement>(null)
+
+  // Remember the last audible level so unmuting returns to it rather than a guess.
+  const lastVolume = useRef(alarmVolume > 0 ? alarmVolume : 70)
+  const isMuted = alarmVolume <= 0
+  const handleVolumeChange = (value: number) => {
+    if (value > 0) lastVolume.current = value
+    onAlarmVolumeChange(value)
+  }
 
   useEffect(() => {
     if (!settingsOpen) return
@@ -284,6 +297,45 @@ export function OverviewHeader({
                     </button>
                   )
                 })}
+              </div>
+
+              {/* SOS alarm volume */}
+              <div className="px-2.5 pt-1 pb-1 text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+                Alarm sound
+              </div>
+              <div className="mx-1 mb-1.5 px-2 py-1.5 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)]">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleVolumeChange(isMuted ? lastVolume.current : 0)}
+                    aria-label={isMuted ? 'Unmute SOS alarm' : 'Mute SOS alarm'}
+                    aria-pressed={isMuted}
+                    title={isMuted ? 'Unmute SOS alarm' : 'Mute SOS alarm'}
+                    className={`p-1 rounded border transition-colors shrink-0 ${
+                      isMuted
+                        ? 'text-[var(--text-muted)] bg-[var(--bg-tertiary)] border-[var(--border-color)]'
+                        : 'text-rose-400 bg-rose-500/10 border-rose-500/30 hover:bg-rose-500/20'
+                    }`}
+                  >
+                    {isMuted ? <VolumeX size={12} /> : <Volume2 size={12} />}
+                  </button>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={5}
+                    value={alarmVolume}
+                    onChange={(e) => handleVolumeChange(Number(e.target.value))}
+                    aria-label="SOS alarm volume"
+                    className="flex-1 h-1 accent-rose-500 cursor-pointer"
+                  />
+                  <span className="text-[10px] font-mono w-7 text-right text-[var(--text-secondary)]">
+                    {isMuted ? 'off' : `${alarmVolume}%`}
+                  </span>
+                </div>
+                <div className="text-[9px] font-mono leading-snug text-[var(--text-muted)] mt-1">
+                  Repeats every 60s until acknowledged. Set to off for demos.
+                </div>
               </div>
 
               {/* Data source */}

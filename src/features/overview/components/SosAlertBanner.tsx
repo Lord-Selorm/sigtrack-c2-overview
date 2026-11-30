@@ -1,4 +1,4 @@
-import { Check, Heart, MapPin, Siren } from 'lucide-react'
+import { Check, Heart, MapPin, Siren, VolumeX } from 'lucide-react'
 import type { SosHistoryItem } from '../types/overview.types'
 import { formatAge } from '../utils/analytics'
 
@@ -7,6 +7,8 @@ interface SosAlertBannerProps {
   onAcknowledge: (id: string) => void
   onAcknowledgeAll: () => void
   onOpenHistory: () => void
+  /** Sound is off in Settings — say so, so a silent banner is never mistaken for a quiet board. */
+  alarmMuted?: boolean
 }
 
 /**
@@ -14,7 +16,13 @@ interface SosAlertBannerProps {
  * Replaces the 20s toast: an unacknowledged activation stays on screen
  * (and keeps re-alerting) until someone explicitly clears it.
  */
-export function SosAlertBanner({ alerts, onAcknowledge, onAcknowledgeAll, onOpenHistory }: SosAlertBannerProps) {
+export function SosAlertBanner({
+  alerts,
+  onAcknowledge,
+  onAcknowledgeAll,
+  onOpenHistory,
+  alarmMuted = false,
+}: SosAlertBannerProps) {
   if (alerts.length === 0) return null
   const alert = alerts[0]
   const extra = alerts.length - 1
@@ -26,6 +34,14 @@ export function SosAlertBanner({ alerts, onAcknowledge, onAcknowledgeAll, onOpen
         <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-400">
           SOS active
         </span>
+        {alarmMuted && (
+          <span
+            title="Alarm sound is off in Settings — this activation is still live and needs acknowledgement."
+            className="flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border border-amber-500/50 bg-amber-500/15 text-amber-300"
+          >
+            <VolumeX size={9} /> Alarm muted
+          </span>
+        )}
       </div>
 
       <div className="flex items-center gap-x-3 gap-y-1 min-w-0 text-[11px] font-mono">

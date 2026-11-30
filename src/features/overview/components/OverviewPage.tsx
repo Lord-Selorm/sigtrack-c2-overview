@@ -25,6 +25,7 @@ import { PresentationMode } from './presentation/PresentationMode'
 import { PresentationPrint } from './presentation/PresentationPrint'
 import type { PresentationData } from './presentation/presentationData'
 import { downloadSectionCsv } from '../utils/csvExports'
+import { getSosAlarmVolume, setSosAlarmVolume } from '../utils/alertSound'
 
 // Tab modules are code-split — each chunk loads only when its tab is opened.
 const SitrepSummary = lazy(() => import('./SitrepSummary').then((m) => ({ default: m.SitrepSummary })))
@@ -58,7 +59,14 @@ export function OverviewPage({
     return saved === 'light' || saved === 'dark' ? saved : 'dark'
   })
   const [isPresenting, setIsPresenting] = useState<boolean>(false)
+  const [alarmVolume, setAlarmVolume] = useState<number>(() => getSosAlarmVolume())
   const [, setSyncTick] = useState(0)
+
+  // Persist immediately so a mute survives a reload and the next re-alert obeys it.
+  const handleAlarmVolumeChange = (volume: number) => {
+    setAlarmVolume(volume)
+    setSosAlarmVolume(volume)
+  }
 
   const { session: storedSession, features, isLoading: sessionLoading } = useAuthSession()
 
@@ -320,6 +328,8 @@ export function OverviewPage({
             onDateRangeChange={view.setDateRange}
             theme={theme}
             onThemeChange={setTheme}
+            alarmVolume={alarmVolume}
+            onAlarmVolumeChange={handleAlarmVolumeChange}
             onResetFilters={view.resetFilters}
           />
 
@@ -331,6 +341,7 @@ export function OverviewPage({
               onAcknowledge={acknowledgeSos}
               onAcknowledgeAll={acknowledgeAllSos}
               onOpenHistory={() => view.setSection('sos')}
+              alarmMuted={alarmVolume <= 0}
             />
           )}
 
