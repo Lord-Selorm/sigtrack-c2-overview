@@ -438,7 +438,18 @@ export function OverviewPage({
                 </div>
               }
             >
-              {view.section === 'overview' && <OverviewSummary onSelect={view.setSection} />}
+              {view.section === 'overview' && (
+                <OverviewSummary
+                  onSelect={view.setSection}
+                  counts={{
+                    operations: operations.items.length,
+                    logging: logging.items.length,
+                    reports: reports.all.length,
+                    sitrep: sitrep.items.length,
+                    sos: sosHistory.items.length,
+                  }}
+                />
+              )}
 
               {view.section === 'sitrep' && (
                 <SitrepSummary sitreps={sitrep.items} isLoading={sitrep.isLoading} error={sitrep.error} isFiltered={false} searchQuery={view.searchQuery} />
