@@ -240,6 +240,18 @@
   }
 }
 
+/* ── Bigger text pass ───────────────────────────────────────────────────────
+   The board text was too small. Scale the common text sizes up one tier,
+   without touching spacing, so the dense layout still fits. Unlayered so it
+   wins over the Tailwind utility classes. */
+.text-xs { font-size: 0.875rem; }
+.text-sm { font-size: 1rem; }
+.text-base { font-size: 1.125rem; }
+.text-lg { font-size: 1.25rem; }
+.text-\[10px\] { font-size: 0.875rem; }
+.text-\[11px\] { font-size: 0.9375rem; }
+.text-\[12px\] { font-size: 1rem; }
+
 /* ── Flat surface pass ─────────────────────────────────────────────────────
    This is an operations board, not a marketing page. Corners are square and
    surfaces do not float: no drop shadows, no glows. One set of rules here,
