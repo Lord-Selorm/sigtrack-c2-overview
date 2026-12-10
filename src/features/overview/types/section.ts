@@ -1,4 +1,4 @@
-export type SectionType = 'guide' | 'operations' | 'logging' | 'reports' | 'sitrep' | 'sos'
+export type SectionType = 'overview' | 'operations' | 'logging' | 'reports' | 'sitrep' | 'sos'
 
 export interface SectionMeta {
   id: SectionType
@@ -12,7 +12,7 @@ export interface SectionMeta {
 
 export const SECTIONS: SectionMeta[] = [
   // Always visible: explains the board. Not gated by a feature privilege.
-  { id: 'guide', label: 'GUIDE', short: 'GUIDE' },
+  { id: 'overview', label: 'OVERVIEW', short: 'OVERVIEW' },
   { id: 'operations', label: 'OPERATIONS', short: 'OPS', feature: 'enableOperations' },
   { id: 'logging', label: 'INCIDENT LOGS', short: 'LOGS', feature: 'enableEventLogging' },
   { id: 'reports', label: 'REPORTS', short: 'RPTS', feature: 'enableReporting' },

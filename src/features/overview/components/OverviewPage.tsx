@@ -22,7 +22,7 @@ import { FullDashboardSkeleton } from './states/DashboardSkeleton'
 import { CardLoading } from './states/CardStatus'
 import { ModuleErrorBoundary } from './states/ModuleErrorBoundary'
 import { SectionNavigator } from './SectionNavigator'
-import { GuideSummary } from './GuideSummary'
+import { OverviewSummary } from './OverviewSummary'
 import { PresentationMode } from './presentation/PresentationMode'
 import { PresentationPrint } from './presentation/PresentationPrint'
 import type { PresentationData } from './presentation/presentationData'
@@ -75,7 +75,7 @@ export function OverviewPage({
     () => SECTIONS.filter((section) => !section.feature || features[section.feature] !== false),
     [features]
   )
-  // A URL section we cannot show falls back to the first data tab, not the guide.
+  // A URL section we cannot show falls back to the first data tab, not the overview.
   const fallbackSection: SectionType =
     allowedSections.find((section) => section.feature)?.id ?? allowedSections[0]?.id ?? DEFAULT_SECTION
 
@@ -374,9 +374,9 @@ export function OverviewPage({
 
               {view.searchQuery && (
                 <div className="hidden md:flex flex-wrap items-center gap-1 min-w-0">
-                  {allowedSections.filter((section) => section.id !== 'guide').map((section) => {
+                  {allowedSections.filter((section) => section.id !== 'overview').map((section) => {
                     const counts: Record<SectionType, number> = {
-                      guide: 0,
+                      overview: 0,
                       operations: operations.items.length,
                       logging: logging.items.length,
                       reports: reports.totalCount,
@@ -413,10 +413,10 @@ export function OverviewPage({
               <button
                 type="button"
                 onClick={handleExportCsv}
-                disabled={view.section === 'guide'}
-                title={view.section === 'guide' ? 'The guide has no records to export' : 'Export current view as CSV'}
+                disabled={view.section === 'overview'}
+                title={view.section === 'overview' ? 'The overview has no records to export' : 'Export current view as CSV'}
                 className={`flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 rounded border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] transition-colors shrink-0 ${
-                  view.section === 'guide'
+                  view.section === 'overview'
                     ? 'opacity-50 cursor-not-allowed'
                     : 'hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40'
                 }`}
@@ -438,7 +438,7 @@ export function OverviewPage({
                 </div>
               }
             >
-              {view.section === 'guide' && <GuideSummary onSelect={view.setSection} />}
+              {view.section === 'overview' && <OverviewSummary onSelect={view.setSection} />}
 
               {view.section === 'sitrep' && (
                 <SitrepSummary sitreps={sitrep.items} isLoading={sitrep.isLoading} error={sitrep.error} isFiltered={false} searchQuery={view.searchQuery} />
