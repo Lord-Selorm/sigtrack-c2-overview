@@ -20,6 +20,7 @@ import { SosAlertBanner } from './SosAlertBanner'
 import { MockDataBanner } from './MockDataBanner'
 import { FullDashboardSkeleton } from './states/DashboardSkeleton'
 import { CardLoading } from './states/CardStatus'
+import { ModuleErrorBoundary } from './states/ModuleErrorBoundary'
 import { SectionNavigator } from './SectionNavigator'
 import { PresentationMode } from './presentation/PresentationMode'
 import { PresentationPrint } from './presentation/PresentationPrint'
@@ -179,6 +180,10 @@ export function OverviewPage({
     const unread = reports.unreadCount
     const activeSos = sosHistory.activeCount
 
+    // A tile knows why it has no number: still syncing, or loaded and empty.
+    const stateOf = (isLoading: boolean, count: number) =>
+      isLoading ? 'loading' as const : count === 0 ? 'empty' as const : 'ok' as const
+
     return [
       {
         id: 'operations',
@@ -187,6 +192,7 @@ export function OverviewPage({
         note: `${operations.active} active · ${operations.external} external`,
         tone: 'warn',
         icon: Target,
+        state: stateOf(operations.isLoading, operations.items.length),
       },
       {
         id: 'logging',
@@ -196,6 +202,7 @@ export function OverviewPage({
         tone: high > 0 ? 'danger' : 'success',
         icon: BookOpen,
         alert: high > 0,
+        state: stateOf(logging.isLoading, logging.items.length),
       },
       {
         id: 'reports',
@@ -205,6 +212,7 @@ export function OverviewPage({
         tone: unread > 0 ? 'info' : 'neutral',
         icon: Mail,
         alert: unread > 0,
+        state: stateOf(reports.isLoading, reports.all.length),
       },
       {
         id: 'sitrep',
@@ -213,6 +221,7 @@ export function OverviewPage({
         note: `${sitrepToday} today`,
         tone: 'info',
         icon: FileText,
+        state: stateOf(sitrep.isLoading, sitrep.items.length),
       },
       {
         id: 'sos',
@@ -222,19 +231,25 @@ export function OverviewPage({
         tone: activeSos > 0 ? 'danger' : 'neutral',
         icon: Siren,
         alert: activeSos > 0,
+        state: stateOf(sosHistory.isLoading, sosHistory.items.length),
       },
     ]
   }, [
     logging.items,
     logging.statusCounts,
+    logging.isLoading,
     sitrep.items,
+    sitrep.isLoading,
     operations.items,
     operations.active,
     operations.external,
+    operations.isLoading,
     reports.all,
     reports.unreadCount,
+    reports.isLoading,
     sosHistory.items,
     sosHistory.activeCount,
+    sosHistory.isLoading,
   ])
 
   // KPI tiles obey the same level privileges as the navigator
@@ -406,6 +421,7 @@ export function OverviewPage({
 
           {/* ── SINGLE SECTION CONTENT (NO SCROLL) ── */}
           <main className="flex-1 min-h-0 overflow-hidden px-4 lg:px-6 py-3">
+            <ModuleErrorBoundary key={view.section} title={`The ${view.section.toUpperCase()} panel`}>
             <Suspense
               fallback={
                 <div className="h-full flex items-center justify-center bg-[var(--bg-secondary)] border border-[var(--border-color)]">
@@ -468,6 +484,7 @@ export function OverviewPage({
                 />
               )}
             </Suspense>
+            </ModuleErrorBoundary>
           </main>
 
           {/* Footer */}
@@ -482,10 +499,12 @@ export function OverviewPage({
         </div>
 
         {isPresenting && (
-          <PresentationMode
-            data={presentationData}
-            onExit={() => setIsPresenting(false)}
-          />
+          <ModuleErrorBoundary title="The presentation deck">
+            <PresentationMode
+              data={presentationData}
+              onExit={() => setIsPresenting(false)}
+            />
+          </ModuleErrorBoundary>
         )}
       </div>
 

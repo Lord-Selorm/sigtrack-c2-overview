@@ -251,21 +251,6 @@ export function OverviewHeader({
 
               <div className="h-px bg-[var(--border-color)] mx-1 my-1" />
 
-              <div className="px-2.5 py-1.5 space-y-1.5">
-                {[
-                  ['ORGANIZATION', session.organizationName],
-                  ['TEAM', session.teamName],
-                  ['COMMAND LEVEL', `LVL ${session.levelName}`],
-                ].map(([label, value]) => (
-                  <div key={label} className="flex items-center justify-between gap-3">
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)]">{label}</span>
-                    <span className="text-[13px] font-mono text-[var(--text-secondary)] truncate max-w-[170px]">{value}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="h-px bg-[var(--border-color)] mx-1 my-1" />
-
               {/* Appearance */}
               <div className="px-2.5 pt-1.5 pb-1 text-[12px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
                 Appearance

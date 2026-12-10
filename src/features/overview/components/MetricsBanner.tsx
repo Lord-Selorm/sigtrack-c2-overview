@@ -4,6 +4,9 @@ import type { SectionType } from '../types/section'
 
 export type MetricTone = 'info' | 'warn' | 'danger' | 'success' | 'neutral'
 
+/** ok = has records, empty = loaded but no records, loading = first sync. */
+export type MetricState = 'ok' | 'loading' | 'empty'
+
 export interface MetricTile {
   id: SectionType
   label: string
@@ -12,6 +15,7 @@ export interface MetricTile {
   tone: MetricTone
   icon: ElementType
   alert?: boolean
+  state?: MetricState
 }
 
 interface MetricsBannerProps {
@@ -30,6 +34,8 @@ const toneStyles: Record<MetricTone, string> = {
 
 /**
  * KPI strip. Each tile is a jump target: label, count, one note.
+ * A tile with no records shows a dash and "no records" instead of a bare 0,
+ * so an empty module cannot be mistaken for a broken one.
  * Deliberately plain — no charts, no deltas, no icon boxes.
  */
 export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerProps) {
@@ -39,6 +45,12 @@ export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerP
         {tiles.map((tile) => {
           const Icon = tile.icon
           const isActive = activeSection === tile.id
+          const state = tile.state ?? 'ok'
+          const isEmpty = state === 'empty'
+          const isLoading = state === 'loading'
+          const valueText = isEmpty || isLoading ? '—' : tile.value
+          const noteText = isLoading ? 'syncing…' : isEmpty ? 'no records' : tile.note
+          const tone = isEmpty || isLoading ? 'neutral' : tile.tone
 
           return (
             <button
@@ -60,14 +72,22 @@ export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerP
               </div>
 
               <div className="flex items-baseline gap-1.5 mt-0.5">
-                <span className={`text-lg font-bold leading-none font-mono ${toneStyles[tile.tone]}`}>
-                  {tile.value}
+                <span
+                  className={`text-lg font-bold leading-none font-mono ${
+                    isEmpty || isLoading ? 'text-[var(--text-muted)]' : toneStyles[tone]
+                  }`}
+                >
+                  {valueText}
                 </span>
-                {tile.alert && <AlertTriangle size={9} className="text-rose-400 shrink-0" />}
+                {tile.alert && !isEmpty && !isLoading && <AlertTriangle size={9} className="text-rose-400 shrink-0" />}
               </div>
 
-              <div className="text-[11px] font-mono truncate mt-0.5 text-[var(--text-muted)]">
-                {tile.note}
+              <div
+                className={`text-[11px] font-mono truncate mt-0.5 ${
+                  isEmpty || isLoading ? 'text-[var(--text-muted)]/80' : 'text-[var(--text-muted)]'
+                }`}
+              >
+                {noteText}
               </div>
             </button>
           )
