@@ -107,7 +107,7 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
           </div>
         </div>
       ) : (
-        <div className="flex-1 min-h-0 flex items-center justify-center text-center text-sm font-mono text-[var(--text-muted)]">
+        <div className="flex-1 min-h-0 flex items-center justify-center text-center text-sm font-mono text-[var(--text-muted)] print:hidden">
           Use ← / → to walk through each module.
         </div>
       )}
