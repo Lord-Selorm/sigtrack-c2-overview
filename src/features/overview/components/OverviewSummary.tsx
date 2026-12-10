@@ -74,22 +74,22 @@ interface OverviewSummaryProps {
 function BoardMap() {
   return (
     <div className="border border-[var(--border-color)] bg-[var(--bg-primary)] p-4 h-full flex flex-col gap-2">
-      <div className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-[var(--text-muted)]">Board map</div>
+      <div className="text-base font-mono font-bold uppercase tracking-[0.3em] text-[var(--text-muted)]">Board map</div>
       <div className="flex flex-col gap-2 flex-1">
-        <div className="h-7 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center px-3 text-xs font-mono text-[var(--text-muted)]">Header · org · time · theme · alarm</div>
+        <div className="h-7 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center px-3 text-base font-mono text-[var(--text-muted)]">Header · org · time · theme · alarm</div>
         <div className="grid grid-cols-5 gap-1.5">
           {['OPS', 'LOGS', 'RPTS', 'SITR', 'SOS'].map((l) => (
-            <div key={l} className="h-10 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 flex items-center justify-center text-xs font-mono font-bold text-[var(--accent-blue)]">{l}</div>
+            <div key={l} className="h-10 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 flex items-center justify-center text-base font-mono font-bold text-[var(--accent-blue)]">{l}</div>
           ))}
         </div>
-        <div className="h-6 border border-amber-500/40 bg-amber-500/10 flex items-center px-3 text-xs font-mono text-amber-400">Attention queue</div>
-        <div className="h-6 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center px-3 text-xs font-mono text-[var(--text-muted)]">Search · [Ctrl+K]</div>
+        <div className="h-6 border border-amber-500/40 bg-amber-500/10 flex items-center px-3 text-base font-mono text-amber-400">Attention queue</div>
+        <div className="h-6 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center px-3 text-base font-mono text-[var(--text-muted)]">Search · [Ctrl+K]</div>
         <div className="grid grid-cols-6 gap-1.5">
           {['OVERVIEW', 'OPS', 'LOGS', 'RPTS', 'SITR', 'SOS'].map((l, i) => (
-            <div key={l} className={`h-6 border flex items-center justify-center text-[10px] font-mono ${i === 0 ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)] text-white font-bold' : 'border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-muted)]'}`}>{l}</div>
+            <div key={l} className={`h-6 border flex items-center justify-center text-sm font-mono ${i === 0 ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)] text-white font-bold' : 'border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-muted)]'}`}>{l}</div>
           ))}
         </div>
-        <div className="flex-1 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center justify-center text-xs font-mono text-[var(--text-muted)]">Module content (scrolls here)</div>
+        <div className="flex-1 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center justify-center text-base font-mono text-[var(--text-muted)]">Module content (scrolls here)</div>
       </div>
     </div>
   )
@@ -119,14 +119,14 @@ function OverviewCard({
       }`}
     >
       <div className="flex items-center gap-3">
-        <Icon size={22} className={accent.split(' ')[0]} />
-        <span className="text-base font-bold font-mono uppercase tracking-widest text-[var(--text-primary)] flex-1">{item.title}</span>
+        <Icon size={34} className={accent.split(' ')[0]} />
+        <span className="text-xl font-bold font-mono uppercase tracking-widest text-[var(--text-primary)] flex-1">{item.title}</span>
         {typeof count === 'number' && (
-          <span className="text-2xl font-bold font-mono tabular-nums text-[var(--text-primary)]">{count}</span>
+          <span className="text-4xl font-bold font-mono tabular-nums text-[var(--text-primary)]">{count}</span>
         )}
-        {clickable && <ArrowRight size={16} className="text-[var(--text-muted)] group-hover:text-[var(--accent-blue)] transition-colors" />}
+        {clickable && <ArrowRight size={24} className="text-[var(--text-muted)] group-hover:text-[var(--accent-blue)] transition-colors" />}
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] flex-1">{item.text}</p>
+      <p className="mt-3 text-lg leading-relaxed text-[var(--text-secondary)] flex-1">{item.text}</p>
     </Wrapper>
   )
 }
@@ -135,7 +135,7 @@ function SectionLabel({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-center gap-3">
       <span className="h-px flex-1 bg-[var(--border-color)]" />
-      <span className="text-sm font-mono font-bold uppercase tracking-[0.3em] text-[var(--text-muted)]">{children}</span>
+      <span className="text-lg font-mono font-bold uppercase tracking-[0.3em] text-[var(--text-muted)]">{children}</span>
       <span className="h-px flex-1 bg-[var(--border-color)]" />
     </div>
   )
@@ -152,13 +152,13 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
       {/* Header + pagination */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-[var(--accent-blue)]">Command &amp; control board</span>
+          <span className="text-base font-mono font-bold uppercase tracking-[0.3em] text-[var(--accent-blue)]">Command &amp; control board</span>
           <span className="h-2 w-2 bg-emerald-500" />
-          <span className="text-xs font-mono text-[var(--text-muted)]">live sync</span>
+          <span className="text-base font-mono text-[var(--text-muted)]">live sync</span>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={prev} className="p-1.5 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors" aria-label="Previous page">
-            <ChevronLeft size={18} />
+            <ChevronLeft size={28} />
           </button>
           <div className="flex items-center gap-1.5">
             {PAGE_TITLES.map((t, i) => (
@@ -171,13 +171,13 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
             ))}
           </div>
           <button onClick={next} className="p-1.5 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors" aria-label="Next page">
-            <ChevronRight size={18} />
+            <ChevronRight size={28} />
           </button>
-          <span className="text-xs font-mono text-[var(--text-muted)] tabular-nums ml-2">{page + 1} / {total}</span>
+          <span className="text-base font-mono text-[var(--text-muted)] tabular-nums ml-2">{page + 1} / {total}</span>
         </div>
       </div>
 
-      <div className="text-lg font-bold uppercase tracking-widest text-[var(--text-primary)]">{PAGE_TITLES[page]}</div>
+      <div className="text-2xl font-bold uppercase tracking-widest text-[var(--text-primary)]">{PAGE_TITLES[page]}</div>
 
       {/* Page content */}
       <div key={page} className="overview-page-enter flex-1 min-h-0 flex flex-col gap-3">
@@ -186,8 +186,8 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
             <div className="grid grid-cols-1 xl:grid-cols-5 gap-3 flex-1 min-h-0">
               <div className="xl:col-span-3 relative border border-[var(--border-color)] bg-[var(--bg-primary)] p-5 pl-6 flex flex-col gap-3">
                 <span className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--accent-blue)]" />
-                <h2 className="text-2xl font-bold uppercase tracking-widest text-[var(--text-primary)]">System overview</h2>
-                <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+                <h2 className="text-4xl font-bold uppercase tracking-widest text-[var(--text-primary)]">System overview</h2>
+                <p className="text-xl leading-relaxed text-[var(--text-secondary)]">
                   SigTrak C2 brings five modules onto one screen: operations, incident logs, reports, SITREPs and SOS
                   alerts. You see the counts first, then the records of the tab you pick. This page is a short visual tour
                   of the board.
@@ -197,8 +197,8 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
                     const Icon = m.icon
                     const accent = m.accent.split(' ')[0]
                     return (
-                      <span key={m.key} className="flex items-center gap-2 px-3 py-1.5 border border-[var(--border-color)] bg-[var(--bg-secondary)] text-sm font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-                        <Icon size={14} className={accent} />
+                      <span key={m.key} className="flex items-center gap-2 px-3 py-1.5 border border-[var(--border-color)] bg-[var(--bg-secondary)] text-lg font-mono uppercase tracking-wider text-[var(--text-secondary)]">
+                        <Icon size={22} className={accent} />
                         {m.title}
                         {counts?.[m.section as SectionType] !== undefined && (
                           <span className="text-[var(--text-primary)] font-bold">{counts[m.section as SectionType]}</span>
@@ -212,10 +212,10 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
                     const Icon = step.icon
                     return (
                       <div key={i} className="flex items-start gap-2">
-                        <span className="flex items-center justify-center h-6 w-6 shrink-0 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 text-xs font-mono font-bold text-[var(--accent-blue)]">{i + 1}</span>
+                        <span className="flex items-center justify-center h-6 w-6 shrink-0 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 text-base font-mono font-bold text-[var(--accent-blue)]">{i + 1}</span>
                         <div className="flex flex-col gap-1">
-                          <Icon size={14} className="text-[var(--text-muted)]" />
-                          <p className="text-xs leading-snug text-[var(--text-secondary)]">{step.text}</p>
+                          <Icon size={22} className="text-[var(--text-muted)]" />
+                          <p className="text-base leading-snug text-[var(--text-secondary)]">{step.text}</p>
                         </div>
                       </div>
                     )
@@ -264,7 +264,7 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
                 <OverviewCard key={item.key} item={item} onSelect={onSelect} />
               ))}
             </div>
-            <div className="pt-2 border-t border-[var(--border-color)] text-xs font-mono text-[var(--text-muted)] flex flex-wrap gap-x-4 gap-y-1">
+            <div className="pt-2 border-t border-[var(--border-color)] text-base font-mono text-[var(--text-muted)] flex flex-wrap gap-x-4 gap-y-1">
               <span>Shortcuts: Ctrl+K or / to search</span>
               <span>Esc to clear the search</span>
               <span>← → to move between tabs</span>
