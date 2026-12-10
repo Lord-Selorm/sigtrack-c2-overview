@@ -332,10 +332,19 @@
     print-color-adjust: exact;
   }
 
+  /* Flex column so the classification footer takes its space and the slide
+     shrinks to fit, instead of pushing the footer onto the next page. */
   .print-slide {
-    height: 175mm;
+    height: 174mm;
+    display: flex;
+    flex-direction: column;
     break-after: page;
     page-break-after: always;
+  }
+
+  .print-slide > section {
+    flex: 1 1 auto;
+    min-height: 0;
   }
 
   .print-slide:last-child {

@@ -49,7 +49,8 @@ export interface PresentationData {
   resolvedSosCount: number
 }
 
-const MAX_ROWS = 8
+// Six rows keep three-line cells inside one slide at the reading font size.
+const MAX_ROWS = 6
 const asKey = (value: unknown) => String(value ?? '').toLowerCase()
 
 export function buildPresentationSlides(data: PresentationData): PresentationSlideModel[] {
@@ -115,7 +116,7 @@ export function buildPresentationSlides(data: PresentationData): PresentationSli
         { label: 'Pending', value: pendingLogs, tone: 'warning' },
       ],
       columns: ['Date', 'Precedence', 'Status', 'Unit', 'Incident'],
-      widths: ['0.9fr', '1fr', '0.8fr', '1.4fr', '2.4fr'],
+      widths: ['0.8fr', '0.9fr', '0.7fr', '1.1fr', '4fr'],
       rows: data.battleLogs.slice(0, MAX_ROWS).map((log) => [
         formatDate(log.createdAt || log.dateTime),
         String(log.precedence || 'routine').toUpperCase(),
@@ -136,7 +137,7 @@ export function buildPresentationSlides(data: PresentationData): PresentationSli
         { label: 'Sent', value: data.sentCount, tone: 'success' },
       ],
       columns: ['Date', 'Subject', 'From / Originator', 'Status'],
-      widths: ['0.9fr', '2.4fr', '1.6fr', '0.9fr'],
+      widths: ['0.8fr', '3fr', '1.4fr', '0.8fr'],
       rows: data.reports.slice(0, MAX_ROWS).map((report) => [
         formatDate(report.createdAt),
         report.subject || '(Untitled report)',
@@ -151,7 +152,7 @@ export function buildPresentationSlides(data: PresentationData): PresentationSli
       total: data.sitreps.length,
       kpis: [{ label: 'SITREPs filed', value: data.sitreps.length, tone: 'info' }],
       columns: ['S/N', 'Date / Time', 'Command & Unit', 'Location', 'Incident'],
-      widths: ['0.5fr', '1.3fr', '1.4fr', '1fr', '2.4fr'],
+      widths: ['0.4fr', '1.2fr', '1.3fr', '0.9fr', '3.2fr'],
       rows: data.sitreps.slice(0, MAX_ROWS).map((sitrep, i) => {
         const parsed = parseSitrepMessage(sitrep.incident)
         return [
