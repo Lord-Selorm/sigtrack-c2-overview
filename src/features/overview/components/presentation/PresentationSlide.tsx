@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { PresentationSlideModel, PresentationTone } from './presentationData'
 import { CLASSIFICATION_SHORT } from '../../types/branding'
 
@@ -13,9 +14,11 @@ interface PresentationSlideProps {
   slide: PresentationSlideModel
   index: number
   total: number
+  /** Extra content for a slide without a table (the print brief passes a summary). */
+  children?: ReactNode
 }
 
-export function PresentationSlide({ slide, index, total }: PresentationSlideProps) {
+export function PresentationSlide({ slide, index, total, children }: PresentationSlideProps) {
   const columnCount = Math.max(slide.columns.length, 1)
   const template =
     slide.widths && slide.widths.length === slide.columns.length
@@ -109,9 +112,11 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
           </div>
         </div>
       ) : (
-        <div className="flex-1 min-h-0 flex items-center justify-center text-center text-sm font-mono text-[var(--text-muted)] print:hidden">
-          Use ← / → to walk through each module.
-        </div>
+        children ?? (
+          <div className="flex-1 min-h-0 flex items-center justify-center text-center text-sm font-mono text-[var(--text-muted)] print:hidden">
+            Use ← / → to walk through each module.
+          </div>
+        )
       )}
     </section>
   )
