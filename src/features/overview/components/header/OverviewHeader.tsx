@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Wifi, WifiOff, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Database, Sparkles, Volume2, VolumeX } from 'lucide-react'
+import { Wifi, WifiOff, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Database, FlaskConical, Volume2, VolumeX } from 'lucide-react'
 import type { DateRangeFilter, OrgSession, TimeRangeFilter } from '../../types/overview.types'
 import { getMilitaryDTG } from '../../utils/formatters'
 import { CLASSIFICATION_MARKING, CLASSIFICATION_SHORT } from '../../types/branding'
@@ -102,7 +102,7 @@ export function OverviewHeader({
           <img
             src={logoUrl}
             alt="SigTrack"
-            className="h-10 w-auto object-contain bg-transparent brightness-110 contrast-125 drop-shadow-lg"
+            className="h-9 w-auto object-contain bg-transparent"
             onError={(e) => {
               e.currentTarget.style.display = 'none'
             }}
@@ -189,7 +189,7 @@ export function OverviewHeader({
         </div>
 
         <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-xs font-mono">
-          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isLive ? 'bg-blue-400 animate-pulse' : 'bg-amber-400'}`} />
+          <span className={`w-1.5 h-1.5 shrink-0 ${isLive ? 'bg-blue-400' : 'bg-amber-400'}`} />
           {isLive ? (
             <span
               className="text-blue-400 font-semibold text-[11px] flex items-center gap-1"
@@ -223,7 +223,7 @@ export function OverviewHeader({
           </button>
 
           {settingsOpen && (
-            <div className="absolute right-0 top-11 w-72 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] shadow-2xl shadow-black/50 p-1.5 z-[60] max-h-[80vh] overflow-y-auto">
+            <div className="absolute right-0 top-11 w-72 border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] p-1.5 z-[60] max-h-[80vh] overflow-y-auto">
               {/* Identity */}
               <div className="flex items-center gap-3 px-2.5 py-2.5">
                 <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold text-white border-2 border-blue-500/40 shrink-0">
@@ -367,7 +367,7 @@ export function OverviewHeader({
                       : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]'
                   }`}
                 >
-                  <Sparkles size={12} /> Mock
+                  <FlaskConical size={12} /> Mock
                 </button>
               </div>
               <div className="px-2.5 pt-1.5 text-[9px] font-mono leading-snug text-[var(--text-muted)]">

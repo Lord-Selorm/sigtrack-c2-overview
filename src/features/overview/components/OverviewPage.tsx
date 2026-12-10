@@ -4,7 +4,7 @@ import { useAuthSession } from '@/hooks/useAuthSession'
 import type { OrgSession } from '../types/overview.types'
 import { SECTIONS, DEFAULT_SECTION, type SectionMeta, type SectionType } from '../types/section'
 import { CLASSIFICATION_MARKING } from '../types/branding'
-import { buildAttention, compactMix, dailySeries, isActiveSos, trendDelta } from '../utils/analytics'
+import { buildAttention, compactMix, dailySeries, isActiveSos } from '../utils/analytics'
 import { useOverviewUrlState } from '../hooks/useOverviewUrlState'
 import { useSosAlerts } from '../hooks/useSosAlerts'
 import { useSitrepSummary } from '../hooks/useSitrepSummary'
@@ -33,8 +33,6 @@ const OperationsSummary = lazy(() => import('./OperationsSummary').then((m) => (
 const LoggingSummary = lazy(() => import('./LoggingSummary').then((m) => ({ default: m.LoggingSummary })))
 const ReportsSummary = lazy(() => import('./ReportsSummary').then((m) => ({ default: m.ReportsSummary })))
 const SosHistorySummary = lazy(() => import('./SosHistorySummary').then((m) => ({ default: m.SosHistorySummary })))
-import logoUrl from '@/assets/sigtrack-logo.png'
-
 export interface OverviewPageProps {
   organizationId?: string
   organizationName?: string
@@ -172,16 +170,9 @@ export function OverviewPage({
     .reduce<Date | null>((max, d) => (max === null || d > max ? d : max), null)
 
   // ─── Derived analytics ────────────────────────────────────────────────────
-  // Value and note follow the active search + time range (the hooks expose the
-  // filtered sets); the sparkline and delta stay on raw records so the 7-day
-  // trend keeps its context when a filter narrows the view.
+  // Values and notes follow the active search + time range (the hooks expose
+  // the filtered sets).
   const metrics = useMemo<MetricTile[]>(() => {
-    const logSpark = dailySeries(logging.rawItems.map((l) => l.createdAt || l.dateTime))
-    const sitrepSpark = dailySeries(sitrep.rawItems.map((s) => s.createdAt || s.dateTime))
-    const opsSpark = dailySeries(operations.rawItems.map((o) => o.createdAt))
-    const reportSpark = dailySeries(reports.rawItems.map((r) => r.createdAt))
-    const sosSpark = dailySeries(sosHistory.rawItems.map((s) => s.createdAt || s.dateTime))
-
     const filteredSitrepToday = dailySeries(sitrep.items.map((s) => s.createdAt || s.dateTime))
     const sitrepToday = filteredSitrepToday[filteredSitrepToday.length - 1] ?? 0
     const high = logging.statusCounts.high ?? 0
@@ -196,8 +187,6 @@ export function OverviewPage({
         note: `${operations.active} active · ${operations.external} external`,
         tone: 'warn',
         icon: Target,
-        spark: opsSpark,
-        delta: trendDelta(opsSpark),
       },
       {
         id: 'logging',
@@ -206,8 +195,6 @@ export function OverviewPage({
         note: high > 0 ? compactMix(logging.statusCounts, [['high', 'H'], ['medium', 'M'], ['low', 'L']]) || 'no severity' : 'no high severity',
         tone: high > 0 ? 'danger' : 'success',
         icon: BookOpen,
-        spark: logSpark,
-        delta: trendDelta(logSpark),
         alert: high > 0,
       },
       {
@@ -217,8 +204,6 @@ export function OverviewPage({
         note: unread > 0 ? `${unread} unread` : 'all read',
         tone: unread > 0 ? 'info' : 'neutral',
         icon: Mail,
-        spark: reportSpark,
-        delta: trendDelta(reportSpark),
         alert: unread > 0,
       },
       {
@@ -228,8 +213,6 @@ export function OverviewPage({
         note: `${sitrepToday} today`,
         tone: 'info',
         icon: FileText,
-        spark: sitrepSpark,
-        delta: trendDelta(sitrepSpark),
       },
       {
         id: 'sos',
@@ -238,25 +221,18 @@ export function OverviewPage({
         note: activeSos > 0 ? `${activeSos} active` : 'none active',
         tone: activeSos > 0 ? 'danger' : 'neutral',
         icon: Siren,
-        spark: sosSpark,
-        delta: trendDelta(sosSpark),
         alert: activeSos > 0,
       },
     ]
   }, [
-    logging.rawItems,
     logging.items,
     logging.statusCounts,
-    sitrep.rawItems,
     sitrep.items,
-    operations.rawItems,
     operations.items,
     operations.active,
     operations.external,
-    reports.rawItems,
     reports.all,
     reports.unreadCount,
-    sosHistory.rawItems,
     sosHistory.items,
     sosHistory.activeCount,
   ])
@@ -432,7 +408,7 @@ export function OverviewPage({
           <main className="flex-1 min-h-0 overflow-hidden px-4 lg:px-6 py-3">
             <Suspense
               fallback={
-                <div className="h-full flex items-center justify-center bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl">
+                <div className="h-full flex items-center justify-center bg-[var(--bg-secondary)] border border-[var(--border-color)]">
                   <CardLoading label="Loading module…" />
                 </div>
               }
@@ -511,14 +487,6 @@ export function OverviewPage({
             onExit={() => setIsPresenting(false)}
           />
         )}
-
-        {/* Background watermark logo — behind all content */}
-        <img
-          src={logoUrl}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 m-auto h-[75vh] w-auto object-contain opacity-[0.14] select-none"
-        />
       </div>
 
       <PresentationPrint data={presentationData} />

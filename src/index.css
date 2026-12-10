@@ -92,7 +92,7 @@
     border-color: var(--border-color);
     border-width: 1px;
     border-style: solid;
-    border-radius: 0.75rem;
+    border-radius: 2px;
   }
 
   /* ── Status badges ── */
@@ -104,8 +104,8 @@
     border-style: solid;
     font-size: 10px;
     font-weight: 600;
-    padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
+    padding: 0.125rem 0.4rem;
+    border-radius: 2px;
     font-family: ui-monospace, monospace;
   }
   .badge-warning {
@@ -116,8 +116,8 @@
     border-style: solid;
     font-size: 10px;
     font-weight: 600;
-    padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
+    padding: 0.125rem 0.4rem;
+    border-radius: 2px;
     font-family: ui-monospace, monospace;
   }
   .badge-danger {
@@ -128,8 +128,8 @@
     border-style: solid;
     font-size: 10px;
     font-weight: 600;
-    padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
+    padding: 0.125rem 0.4rem;
+    border-radius: 2px;
     font-family: ui-monospace, monospace;
   }
   .badge-muted {
@@ -140,8 +140,8 @@
     border-style: solid;
     font-size: 10px;
     font-weight: 500;
-    padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
+    padding: 0.125rem 0.4rem;
+    border-radius: 2px;
     font-family: ui-monospace, monospace;
   }
   .badge-blue {
@@ -152,8 +152,8 @@
     border-style: solid;
     font-size: 10px;
     font-weight: 600;
-    padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
+    padding: 0.125rem 0.4rem;
+    border-radius: 2px;
     font-family: ui-monospace, monospace;
   }
 
@@ -230,7 +230,7 @@
     font-size: 0.875rem;
     font-weight: 600;
     padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
+    border-radius: 2px;
     transition-property: background-color;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transition-duration: 150ms;
@@ -238,6 +238,31 @@
   .btn-primary:hover {
     background-color: var(--accent-blue-hover);
   }
+}
+
+/* ── Flat surface pass ─────────────────────────────────────────────────────
+   This is an operations board, not a marketing page. Corners are square and
+   surfaces do not float: no drop shadows, no glows. One set of rules here,
+   so each component keeps plain Tailwind classes instead of repeating the
+   same overrides. Declared unlayered so it wins over the utility classes. */
+.rounded-sm,
+.rounded,
+.rounded-md,
+.rounded-lg,
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl,
+.rounded-full {
+  border-radius: 2px;
+}
+
+.shadow,
+.shadow-sm,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl {
+  box-shadow: none;
 }
 
 /* ── Light theme: readable accent tints on light surfaces ── */

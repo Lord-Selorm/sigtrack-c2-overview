@@ -1,7 +1,6 @@
 import type { ElementType } from 'react'
 import { AlertTriangle } from 'lucide-react'
 import type { SectionType } from '../types/section'
-import { Sparkline } from './Sparkline'
 
 export type MetricTone = 'info' | 'warn' | 'danger' | 'success' | 'neutral'
 
@@ -12,9 +11,6 @@ export interface MetricTile {
   note: string
   tone: MetricTone
   icon: ElementType
-  spark: number[]
-  /** Change vs yesterday (today's count − yesterday's count). */
-  delta: number
   alert?: boolean
 }
 
@@ -24,17 +20,17 @@ interface MetricsBannerProps {
   onSelect: (section: SectionType) => void
 }
 
-const toneStyles: Record<MetricTone, { value: string; iconBox: string }> = {
-  info: { value: 'text-sky-400', iconBox: 'bg-sky-500/10 border-sky-500/20 text-sky-400' },
-  warn: { value: 'text-amber-400', iconBox: 'bg-amber-500/10 border-amber-500/20 text-amber-400' },
-  danger: { value: 'text-rose-400', iconBox: 'bg-rose-500/10 border-rose-500/20 text-rose-400' },
-  success: { value: 'text-emerald-400', iconBox: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' },
-  neutral: { value: 'text-[var(--text-primary)]', iconBox: 'bg-[var(--bg-tertiary)]/40 border-[var(--border-color)] text-[var(--text-secondary)]' },
+const toneStyles: Record<MetricTone, string> = {
+  info: 'text-sky-400',
+  warn: 'text-amber-400',
+  danger: 'text-rose-400',
+  success: 'text-emerald-400',
+  neutral: 'text-[var(--text-primary)]',
 }
 
 /**
- * KPI strip. Each tile is a jump target, carries a 7-day sparkline,
- * a day-over-day delta and a severity/composition note.
+ * KPI strip. Each tile is a jump target: label, count, one note.
+ * Deliberately plain — no charts, no deltas, no icon boxes.
  */
 export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerProps) {
   return (
@@ -42,9 +38,7 @@ export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerP
       <div className="flex items-stretch divide-x divide-[var(--border-color)] overflow-x-auto">
         {tiles.map((tile) => {
           const Icon = tile.icon
-          const tone = toneStyles[tile.tone]
           const isActive = activeSection === tile.id
-          const deltaLabel = tile.delta === 0 ? '—' : `${tile.delta > 0 ? '+' : ''}${tile.delta}`
 
           return (
             <button
@@ -52,46 +46,29 @@ export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerP
               type="button"
               onClick={() => onSelect(tile.id)}
               title={`Open ${tile.label}`}
-              className={`flex-1 flex items-center gap-3 px-4 lg:px-6 py-2.5 min-w-[118px] sm:min-w-0 text-left transition-colors group ${
-                isActive ? 'bg-[var(--bg-tertiary)]/40' : 'hover:bg-[var(--bg-tertiary)]/20'
+              className={`flex-1 min-w-[104px] px-3 lg:px-4 py-2 text-left transition-colors ${
+                isActive
+                  ? 'bg-[var(--bg-tertiary)]'
+                  : 'hover:bg-[var(--bg-secondary)]'
               }`}
             >
-              <div className={`p-1.5 rounded-lg border shrink-0 ${tone.iconBox}`}>
-                <Icon size={14} />
+              <div className="flex items-center gap-1.5 min-w-0">
+                <Icon size={10} className="text-[var(--text-muted)] shrink-0" />
+                <span className="text-[9px] uppercase font-bold tracking-widest text-[var(--text-muted)] font-mono truncate">
+                  {tile.label}
+                </span>
               </div>
 
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[9px] uppercase font-bold tracking-widest text-[var(--text-muted)] font-mono truncate">
-                    {tile.label}
-                  </span>
-                </div>
-
-                <div className="flex items-baseline gap-1.5">
-                  <span className={`text-xl font-bold leading-none font-mono ${tone.value}`}>{tile.value}</span>
-                  <span
-                    className={`text-[9px] font-mono shrink-0 ${
-                      tile.delta > 0 ? 'text-emerald-400' : tile.delta < 0 ? 'text-rose-400' : 'text-[var(--text-muted)]'
-                    }`}
-                    title="Change vs yesterday"
-                  >
-                    {deltaLabel}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1 mt-0.5 min-w-0">
-                  {tile.alert && <AlertTriangle size={8} className="text-rose-400 shrink-0 animate-pulse" />}
-                  <span
-                    className={`text-[9px] font-mono truncate ${
-                      tile.alert ? 'text-rose-400 font-bold' : 'text-[var(--text-muted)]'
-                    }`}
-                  >
-                    {tile.note}
-                  </span>
-                </div>
+              <div className="flex items-baseline gap-1.5 mt-0.5">
+                <span className={`text-lg font-bold leading-none font-mono ${toneStyles[tile.tone]}`}>
+                  {tile.value}
+                </span>
+                {tile.alert && <AlertTriangle size={9} className="text-rose-400 shrink-0" />}
               </div>
 
-              <Sparkline values={tile.spark} tone={tone.value} className="h-6 w-10 shrink-0 opacity-70 hidden sm:block" />
+              <div className="text-[9px] font-mono truncate mt-0.5 text-[var(--text-muted)]">
+                {tile.note}
+              </div>
             </button>
           )
         })}

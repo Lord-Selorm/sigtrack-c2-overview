@@ -75,24 +75,19 @@ export function OperationsSummary({
         />
       }
     >
-      {/* 4 Operations KPI Summary Tiles */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 font-mono">
-        <div className="p-2 rounded bg-[var(--bg-primary)] border border-[var(--border-color)] text-center">
-          <div className="text-lg font-bold text-[var(--text-primary)]">{operations.length}</div>
-          <div className="text-[9px] text-[var(--text-muted)] font-bold uppercase tracking-wider">TOTAL OPS</div>
-        </div>
-        <div className="p-2 rounded bg-[var(--bg-primary)] border border-emerald-500/30 text-center">
-          <div className="text-lg font-bold text-emerald-400">{active}</div>
-          <div className="text-[9px] text-emerald-500 font-bold uppercase tracking-wider">ACTIVE</div>
-        </div>
-        <div className="p-2 rounded bg-[var(--bg-primary)] border border-sky-500/30 text-center">
-          <div className="text-lg font-bold text-sky-400">{internal}</div>
-          <div className="text-[9px] text-sky-500 font-bold uppercase tracking-wider">INTERNAL</div>
-        </div>
-        <div className="p-2 rounded bg-[var(--bg-primary)] border border-amber-500/30 text-center">
-          <div className="text-lg font-bold text-amber-400">{external}</div>
-          <div className="text-[9px] text-amber-500 font-bold uppercase tracking-wider">EXTERNAL</div>
-        </div>
+      {/* Operations totals — one plain line, no stat boxes */}
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5 pb-2 border-b border-[var(--border-color)] font-mono text-[11px]">
+        {[
+          { label: 'TOTAL', value: operations.length, className: 'text-[var(--text-primary)]' },
+          { label: 'ACTIVE', value: active, className: 'text-emerald-400' },
+          { label: 'INTERNAL', value: internal, className: 'text-sky-400' },
+          { label: 'EXTERNAL', value: external, className: 'text-amber-400' },
+        ].map((stat) => (
+          <span key={stat.label} className="flex items-baseline gap-1">
+            <span className={`font-bold ${stat.className}`}>{stat.value}</span>
+            <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)]">{stat.label}</span>
+          </span>
+        ))}
       </div>
 
       {isLoading ? (

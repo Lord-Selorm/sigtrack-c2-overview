@@ -29,7 +29,7 @@ export function AttentionQueue({ items, onSelect }: AttentionQueueProps) {
     <div className="shrink-0 flex items-stretch gap-2 px-4 lg:px-6 py-1.5 bg-[var(--bg-secondary)] border-b border-[var(--border-color)] overflow-x-auto">
       <div className="flex items-center gap-1.5 shrink-0 pr-2 border-r border-[var(--border-color)]">
         {items.some((item) => item.kind === 'sos') ? (
-          <Siren size={12} className="text-rose-400 animate-pulse" />
+          <Siren size={12} className="text-rose-400" />
         ) : (
           <AlertTriangle size={12} className="text-amber-400" />
         )}
@@ -48,7 +48,7 @@ export function AttentionQueue({ items, onSelect }: AttentionQueueProps) {
               type="button"
               onClick={() => onSelect(item.section)}
               title={`${item.title} · ${item.detail} · ${formatAge(item.at)} ago`}
-              className="group flex items-center gap-1.5 shrink-0 max-w-[320px] rounded-md border border-[var(--border-color)] bg-[var(--bg-primary)] pl-1.5 pr-2 py-0.5 hover:border-[var(--accent-blue)]/50 transition-colors"
+              className="group flex items-center gap-1.5 shrink-0 max-w-[320px] border border-[var(--border-color)] bg-[var(--bg-primary)] pl-1.5 pr-2 py-0.5 hover:border-[var(--accent-blue)]/50 transition-colors"
             >
               <span className={`text-[9px] font-mono font-bold px-1 py-0.5 rounded border ${style.chip}`}>
                 {style.label}

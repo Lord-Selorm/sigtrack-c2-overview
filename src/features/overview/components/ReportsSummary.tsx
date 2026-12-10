@@ -57,7 +57,7 @@ export function ReportsSummary({
       accentColor="text-purple-400"
       badge={
         unreadCount > 0 ? (
-          <span className="badge-warning text-[10px] font-mono px-2 py-0.5 animate-pulse">{unreadCount} unread</span>
+          <span className="badge-warning text-[10px] font-mono px-2 py-0.5">{unreadCount} unread</span>
         ) : (
           <span className="badge-muted text-[10px] font-mono px-2 py-0.5">{inbox.length} in / {sent.length} out</span>
         )

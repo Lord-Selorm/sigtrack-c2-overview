@@ -26,7 +26,7 @@ Supporting collections: `staging-config` (organisation refs used in queries) and
 
 ## What the dashboard does
 
-- **KPI strip** — one tile per module: total, 7-day sparkline, day-over-day delta, composition
+- **KPI strip** — one tile per module: label, total and one composition note
   (`1H · 1M · 1L`, `3 active · 1 external`). Tiles are click targets.
 - **Attention strip** — exception-first queue: active SOS → flash/immediate signals → high-severity
   logs → unread reports → dormant operations, with age and jump-to-section.
@@ -68,7 +68,7 @@ src/
 ├── features/overview/
 │   ├── components/            # presentational + page shell
 │   │   ├── OverviewPage.tsx   # page composition: state, hooks, layout
-│   │   ├── AttentionQueue.tsx  MetricsBanner.tsx  Sparkline.tsx
+│   │   ├── AttentionQueue.tsx  MetricsBanner.tsx
 │   │   ├── SitrepSummary.tsx  OperationsSummary.tsx  LoggingSummary.tsx
 │   │   ├── ReportsSummary.tsx SosHistorySummary.tsx
 │   │   ├── SummaryCard.tsx    # shared card shell (header/body/footer)

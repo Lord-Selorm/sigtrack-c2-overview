@@ -89,7 +89,7 @@ export function SosHistorySummary({
       icon={Siren}
       accentColor="text-rose-400"
       badge={activeCount > 0
-        ? <span className="badge-danger text-[11px] font-mono px-2 py-0.5 animate-pulse">{activeCount} active</span>
+        ? <span className="badge-danger text-[11px] font-mono px-2 py-0.5">{activeCount} active</span>
         : <span className="badge-muted text-[11px] font-mono px-2 py-0.5">{sosHistory.length} records</span>}
       footer={
         <CardPagination
@@ -102,12 +102,12 @@ export function SosHistorySummary({
         />
       }
     >
-      <div className="grid grid-cols-3 gap-2 mb-3 font-mono">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5 pb-2 border-b border-[var(--border-color)] font-mono text-[11px]">
         {tiles.map((tile) => (
-          <div key={tile.label} className={`p-2 rounded bg-[var(--bg-primary)] border ${tile.border} text-center`}>
-            <div className={`text-lg font-bold ${tile.valueClass}`}>{tile.value}</div>
-            <div className="text-[9px] text-[var(--text-muted)] font-bold uppercase tracking-wider">{tile.label}</div>
-          </div>
+          <span key={tile.label} className="flex items-baseline gap-1">
+            <span className={`font-bold ${tile.valueClass}`}>{tile.value}</span>
+            <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)]">{tile.label}</span>
+          </span>
         ))}
       </div>
 
