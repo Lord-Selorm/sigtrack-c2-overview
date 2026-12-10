@@ -30,7 +30,7 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
             <span className="text-[10px] font-mono uppercase tracking-[0.35em] text-[var(--accent-blue)]">
               Slide {index + 1} of {total}
             </span>
-            <span className="text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border border-amber-500/40 text-amber-400 bg-amber-500/10">
+            <span className="text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 border border-amber-500/40 text-amber-400 bg-amber-500/10">
               {CLASSIFICATION_SHORT}
             </span>
           </div>
@@ -38,30 +38,27 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
             {slide.title}
           </h2>
         </div>
-        <div className="text-right shrink-0">
-          <div className="text-3xl lg:text-5xl font-bold font-mono leading-none text-[var(--accent-blue)]">
+        <div className="text-right shrink-0 flex items-baseline gap-1.5">
+          <span className="text-xl font-bold font-mono leading-none text-[var(--text-primary)]">
             {slide.total}
-          </div>
-          <div className="text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
-            records in view
-          </div>
+          </span>
+          <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+            total in view
+          </span>
         </div>
       </header>
 
       {slide.kpis.length > 0 && (
-        <div className="shrink-0 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
+        <div className="shrink-0 flex flex-wrap items-baseline gap-x-6 gap-y-1 pb-3 border-b border-[var(--border-color)] font-mono">
           {slide.kpis.map((kpi) => (
-            <div
-              key={kpi.label}
-              className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-3"
-            >
-              <div className={`text-3xl lg:text-4xl font-bold font-mono leading-none ${toneClasses[kpi.tone ?? 'neutral']}`}>
+            <span key={kpi.label} className="flex items-baseline gap-1.5">
+              <span className={`text-base lg:text-xl font-bold leading-none ${toneClasses[kpi.tone ?? 'neutral']}`}>
                 {kpi.value}
-              </div>
-              <div className="mt-1 text-[10px] lg:text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)] truncate">
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)] truncate">
                 {kpi.label}
-              </div>
-            </div>
+              </span>
+            </span>
           ))}
         </div>
       )}
@@ -79,7 +76,7 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
             ))}
           </div>
 
-          <div className="flex-1 min-h-0 overflow-hidden divide-y divide-[var(--border-color)]/60">
+          <div className="flex-1 min-h-0 overflow-hidden divide-y divide-[var(--border-color)]">
             {slide.rows.length === 0 ? (
               <div className="h-full flex items-center justify-center text-sm font-mono text-[var(--text-muted)]">
                 No records match the current filters
@@ -88,7 +85,7 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
               slide.rows.map((row, rowIndex) => (
                 <div
                   key={rowIndex}
-                  className="grid gap-2 sm:gap-4 px-3 py-2.5 lg:py-4 items-center text-[11px] sm:text-[13px] lg:text-[15px]"
+                  className="grid gap-2 sm:gap-4 px-3 py-2 items-center text-[11px] sm:text-[13px] lg:text-[14px]"
                   style={{ gridTemplateColumns: template }}
                 >
                   {row.map((cell, cellIndex) => (

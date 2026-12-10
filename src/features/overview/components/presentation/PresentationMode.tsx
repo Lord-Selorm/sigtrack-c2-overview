@@ -99,10 +99,10 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
             <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[var(--accent-blue)] font-bold shrink-0">
               Presentation
             </span>
-            <span
-              title={CLASSIFICATION_MARKING}
-              className="text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border border-amber-500/40 text-amber-400 bg-amber-500/10 shrink-0"
-            >
+                          <span
+                title={CLASSIFICATION_MARKING}
+                className="text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 border border-amber-500/40 text-amber-400 bg-amber-500/10 shrink-0"
+              >
               {CLASSIFICATION_SHORT}
             </span>
             <span className="hidden md:inline text-[11px] font-mono text-[var(--text-muted)] truncate">
@@ -184,7 +184,7 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
                 onClick={() => setIndex(i)}
                 aria-label={`Go to slide ${i + 1}: ${s.label}`}
                 title={s.label}
-                className={`h-1.5 rounded-full transition-all ${
+                className={`h-1 transition-colors ${
                   i === index ? 'w-8 bg-[var(--accent-blue)]' : 'w-3 bg-[var(--border-color)] hover:bg-[var(--text-muted)]'
                 }`}
               />
