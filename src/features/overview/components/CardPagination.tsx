@@ -27,7 +27,7 @@ export function CardPagination({
     <div className="shrink-0 px-3 py-2 border-t border-[var(--border-color)] bg-[var(--bg-tertiary)]/90 flex items-center justify-between gap-2 text-xs font-mono select-none">
       {/* Left: Range and Count */}
       <div className="flex items-center gap-2 min-w-0">
-        <span className="text-[11px] text-[var(--text-secondary)] truncate">
+        <span className="text-[13px] text-[var(--text-secondary)] truncate">
           Showing <strong className="text-[var(--text-primary)]">{startItem}–{endItem}</strong> of{' '}
           <strong className="text-emerald-400">{totalItems.toLocaleString()}</strong>
         </span>
@@ -35,7 +35,7 @@ export function CardPagination({
           <button
             type="button"
             onClick={onViewAll}
-            className="hidden sm:inline-flex items-center gap-1 text-[10px] text-sky-400 hover:text-sky-300 ml-1.5 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1 text-[12px] text-sky-400 hover:text-sky-300 ml-1.5 transition-colors"
             title={`Open dedicated ${moduleName || 'module'} page`}
           >
             <span>View all in {moduleName}</span>
@@ -46,7 +46,7 @@ export function CardPagination({
 
       {/* Right: Prev / Next Controls */}
       <div className="flex items-center gap-1.5 shrink-0">
-        <span className="text-[10px] text-[var(--text-muted)] mr-1 hidden sm:inline">
+        <span className="text-[12px] text-[var(--text-muted)] mr-1 hidden sm:inline">
           {currentPage}/{totalPages}
         </span>
         <button

@@ -8,7 +8,7 @@ export function FullDashboardSkeleton({ message = 'Connecting to SigTrak tactica
   return (
     <div className="h-screen w-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] font-mono flex flex-col">
       {/* Skeleton Header */}
-      <header className="h-14 shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-secondary)] px-6 flex items-center justify-between">
+      <header className="h-16 shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-secondary)] px-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-[var(--bg-tertiary)] animate-pulse" />
           <div className="h-4 w-24 bg-[var(--bg-tertiary)] rounded animate-pulse" />
@@ -38,7 +38,7 @@ export function FullDashboardSkeleton({ message = 'Connecting to SigTrak tactica
         <Loader2 size={28} className="text-[var(--accent-blue)] animate-spin" />
         <div className="text-center">
           <p className="text-sm font-bold text-[var(--accent-blue)] tracking-widest uppercase">SIGTRACK C2</p>
-          <p className="text-[11px] text-[var(--text-muted)] mt-1 font-mono">{message}</p>
+          <p className="text-[13px] text-[var(--text-muted)] mt-1 font-mono">{message}</p>
         </div>
       </div>
     </div>

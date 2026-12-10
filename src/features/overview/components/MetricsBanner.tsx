@@ -46,7 +46,7 @@ export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerP
               type="button"
               onClick={() => onSelect(tile.id)}
               title={`Open ${tile.label}`}
-              className={`flex-1 min-w-[104px] px-3 lg:px-4 py-2 text-left transition-colors ${
+              className={`flex-1 min-w-[132px] px-3 lg:px-4 py-2.5 text-left transition-colors ${
                 isActive
                   ? 'bg-[var(--bg-tertiary)]'
                   : 'hover:bg-[var(--bg-secondary)]'
@@ -54,7 +54,7 @@ export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerP
             >
               <div className="flex items-center gap-1.5 min-w-0">
                 <Icon size={10} className="text-[var(--text-muted)] shrink-0" />
-                <span className="text-[9px] uppercase font-bold tracking-widest text-[var(--text-muted)] font-mono truncate">
+                <span className="text-[11px] uppercase font-bold tracking-widest text-[var(--text-muted)] font-mono truncate">
                   {tile.label}
                 </span>
               </div>
@@ -66,7 +66,7 @@ export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerP
                 {tile.alert && <AlertTriangle size={9} className="text-rose-400 shrink-0" />}
               </div>
 
-              <div className="text-[9px] font-mono truncate mt-0.5 text-[var(--text-muted)]">
+              <div className="text-[11px] font-mono truncate mt-0.5 text-[var(--text-muted)]">
                 {tile.note}
               </div>
             </button>

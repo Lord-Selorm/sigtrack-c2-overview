@@ -57,9 +57,9 @@ export function ReportsSummary({
       accentColor="text-purple-400"
       badge={
         unreadCount > 0 ? (
-          <span className="badge-warning text-[10px] font-mono px-2 py-0.5">{unreadCount} unread</span>
+          <span className="badge-warning text-[12px] font-mono px-2 py-0.5">{unreadCount} unread</span>
         ) : (
-          <span className="badge-muted text-[10px] font-mono px-2 py-0.5">{inbox.length} in / {sent.length} out</span>
+          <span className="badge-muted text-[12px] font-mono px-2 py-0.5">{inbox.length} in / {sent.length} out</span>
         )
       }
       footer={
@@ -130,7 +130,7 @@ export function ReportsSummary({
         />
       ) : (
         <div className="space-y-1.5 font-mono">
-          <div className="hidden sm:grid grid-cols-12 gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-3 py-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/80 rounded">
+          <div className="hidden sm:grid grid-cols-12 gap-2 text-[12px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-3 py-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/80 rounded">
             <span className="col-span-5">Subject</span>
             <span className="col-span-3">From / Originator</span>
             <span className="col-span-2">Status</span>
@@ -153,29 +153,29 @@ export function ReportsSummary({
                   }`}
                   onClick={() => toggleExpand(r.id)}
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-[13px]">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-sm">
                     <div className="sm:col-span-5 font-bold text-[var(--text-primary)] flex items-center gap-2 truncate">
                       <Mail size={13} className={`shrink-0 ${!r.read ? 'text-purple-400' : 'text-[var(--text-muted)]'}`} />
                       <span className="truncate"><HighlightText text={r.subject || '(Untitled report)'} query={searchQuery} /></span>
                       {replyCount > 0 && (
-                        <span className="badge-muted text-[9px] px-1 py-0 flex items-center gap-0.5 shrink-0">
+                        <span className="badge-muted text-[11px] px-1 py-0 flex items-center gap-0.5 shrink-0">
                           <MessageSquare size={8} /> {replyCount}
                         </span>
                       )}
                     </div>
 
-                    <div className="sm:col-span-3 text-[var(--text-secondary)] text-[11px] truncate flex items-center gap-1">
+                    <div className="sm:col-span-3 text-[var(--text-secondary)] text-[13px] truncate flex items-center gap-1">
                       <User size={10} className="text-[var(--text-muted)] shrink-0" />
                       <span className="truncate font-semibold"><HighlightText text={r.from || r.originator || 'Unknown'} query={searchQuery} /></span>
                     </div>
 
                     <div className="sm:col-span-2">
-                      <span className={r.read ? 'badge-muted text-[10px]' : 'badge-warning text-[10px]'}>
+                      <span className={r.read ? 'badge-muted text-[12px]' : 'badge-warning text-[12px]'}>
                         {r.read ? 'Read' : 'New Unread'}
                       </span>
                     </div>
 
-                    <div className="sm:col-span-2 flex items-center justify-end gap-1.5 text-[var(--text-muted)] text-[10px]">
+                    <div className="sm:col-span-2 flex items-center justify-end gap-1.5 text-[var(--text-muted)] text-[12px]">
                       <span className="flex items-center gap-1 truncate">
                         <Clock size={10} className="shrink-0" />
                         {formatDate(r.createdAt)}
@@ -189,8 +189,8 @@ export function ReportsSummary({
                   {isExpanded && (
                     <div className="mt-2.5 pt-2.5 border-t border-[var(--border-color)]/60 bg-[var(--bg-primary)]/90 p-2.5 rounded text-xs space-y-2">
                       <div>
-                        <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Report Message:</span>
-                        <div className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[11px]">
+                        <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Report Message:</span>
+                        <div className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[13px]">
                           {r.content || 'No text content provided.'}
                         </div>
                         {recordUrl && (
@@ -199,7 +199,7 @@ export function ReportsSummary({
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-block mt-1 text-[10px] font-mono text-[var(--accent-blue)] hover:underline"
+                            className="inline-block mt-1 text-[12px] font-mono text-[var(--accent-blue)] hover:underline"
                           >
                             Open record in Reports ↗
                           </a>
@@ -208,9 +208,9 @@ export function ReportsSummary({
 
                       {replyCount > 0 && (
                         <div className="pt-2 border-t border-[var(--border-color)]/40 space-y-1">
-                          <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Replies ({replyCount}):</span>
+                          <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Replies ({replyCount}):</span>
                           {r.replies?.map((rep) => (
-                            <div key={rep.id} className="bg-[var(--bg-secondary)] p-2 rounded text-[10px] text-[var(--text-secondary)]">
+                            <div key={rep.id} className="bg-[var(--bg-secondary)] p-2 rounded text-[12px] text-[var(--text-secondary)]">
                               <span className="font-bold text-purple-300">{rep.from}</span>: {rep.content}
                             </div>
                           ))}

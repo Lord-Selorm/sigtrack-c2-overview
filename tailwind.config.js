@@ -34,8 +34,8 @@ export default {
         'sigtrack-border': 'var(--border-color)',
       },
       fontFamily: {
-        sans: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'Courier New', 'monospace'],
+        sans: ['"Barlow"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'Courier New', 'monospace'],
       },
     },
   },

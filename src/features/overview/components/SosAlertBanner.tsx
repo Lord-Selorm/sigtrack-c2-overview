@@ -31,20 +31,20 @@ export function SosAlertBanner({
     <div className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 px-4 lg:px-6 py-1.5 bg-rose-600/15 border-b border-rose-500/60">
       <div className="flex items-center gap-1.5 shrink-0">
         <Siren size={13} className="text-rose-400 animate-pulse" />
-        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-400">
+        <span className="text-[12px] font-mono font-bold uppercase tracking-widest text-rose-400">
           SOS active
         </span>
         {alarmMuted && (
           <span
             title="Alarm sound is off in Settings — this activation is still live and needs acknowledgement."
-            className="flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border border-amber-500/50 bg-amber-500/15 text-amber-300"
+            className="flex items-center gap-1 text-[11px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border border-amber-500/50 bg-amber-500/15 text-amber-300"
           >
             <VolumeX size={9} /> Alarm muted
           </span>
         )}
       </div>
 
-      <div className="flex items-center gap-x-3 gap-y-1 min-w-0 text-[11px] font-mono">
+      <div className="flex items-center gap-x-3 gap-y-1 min-w-0 text-[13px] font-mono">
         <span className="font-bold text-[var(--text-primary)] truncate max-w-[180px]">
           {alert.personnelName || alert.callSign || 'Unknown personnel'}
         </span>
@@ -70,7 +70,7 @@ export function SosAlertBanner({
           <button
             type="button"
             onClick={onAcknowledgeAll}
-            className="text-[10px] font-mono text-[var(--text-secondary)] border border-[var(--border-color)] rounded px-1.5 py-0.5 hover:text-[var(--text-primary)]"
+            className="text-[12px] font-mono text-[var(--text-secondary)] border border-[var(--border-color)] rounded px-1.5 py-0.5 hover:text-[var(--text-primary)]"
           >
             +{extra} more · ack all
           </button>
@@ -78,14 +78,14 @@ export function SosAlertBanner({
         <button
           type="button"
           onClick={onOpenHistory}
-          className="text-[10px] font-mono text-rose-300 border border-rose-500/40 rounded px-1.5 py-0.5 hover:bg-rose-500/10"
+          className="text-[12px] font-mono text-rose-300 border border-rose-500/40 rounded px-1.5 py-0.5 hover:bg-rose-500/10"
         >
           Open SOS
         </button>
         <button
           type="button"
           onClick={() => onAcknowledge(alert.id)}
-          className="flex items-center gap-1 text-[10px] font-mono font-bold text-white bg-rose-600 hover:bg-rose-500 rounded px-1.5 py-0.5"
+          className="flex items-center gap-1 text-[12px] font-mono font-bold text-white bg-rose-600 hover:bg-rose-500 rounded px-1.5 py-0.5"
         >
           <Check size={10} /> Acknowledge
         </button>

@@ -27,10 +27,10 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
       <header className="shrink-0 flex items-end justify-between gap-4 border-b border-[var(--border-color)] pb-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono uppercase tracking-[0.35em] text-[var(--accent-blue)]">
+            <span className="text-[12px] font-mono uppercase tracking-[0.35em] text-[var(--accent-blue)]">
               Slide {index + 1} of {total}
             </span>
-            <span className="text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 border border-amber-500/40 text-amber-400 bg-amber-500/10">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 border border-amber-500/40 text-amber-400 bg-amber-500/10">
               {CLASSIFICATION_SHORT}
             </span>
           </div>
@@ -42,7 +42,7 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
           <span className="text-xl font-bold font-mono leading-none text-[var(--text-primary)]">
             {slide.total}
           </span>
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+          <span className="text-[12px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
             total in view
           </span>
         </div>
@@ -55,7 +55,7 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
               <span className={`text-base lg:text-xl font-bold leading-none ${toneClasses[kpi.tone ?? 'neutral']}`}>
                 {kpi.value}
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)] truncate">
+              <span className="text-[12px] font-bold uppercase tracking-widest text-[var(--text-muted)] truncate">
                 {kpi.label}
               </span>
             </span>
@@ -66,7 +66,7 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
       {slide.columns.length > 0 ? (
         <div className="flex-1 min-h-0 flex flex-col">
           <div
-            className="grid gap-2 sm:gap-4 px-3 py-2 text-[9px] sm:text-[10px] lg:text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]"
+            className="grid gap-2 sm:gap-4 px-3 py-2 text-[11px] sm:text-[12px] lg:text-[15px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]"
             style={{ gridTemplateColumns: template }}
           >
             {slide.columns.map((column) => (
@@ -85,7 +85,7 @@ export function PresentationSlide({ slide, index, total }: PresentationSlideProp
               slide.rows.map((row, rowIndex) => (
                 <div
                   key={rowIndex}
-                  className="grid gap-2 sm:gap-4 px-3 py-2 items-center text-[11px] sm:text-[13px] lg:text-[14px]"
+                  className="grid gap-2 sm:gap-4 px-3 py-2 lg:py-3 items-center text-[13px] sm:text-sm lg:text-xl"
                   style={{ gridTemplateColumns: template }}
                 >
                   {row.map((cell, cellIndex) => (

@@ -95,14 +95,14 @@ export function OverviewHeader({
   }, [settingsOpen])
 
   return (
-    <header className="relative z-40 h-14 shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 lg:px-6 flex items-center justify-between gap-3">
+    <header className="relative z-40 h-16 shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 lg:px-6 flex items-center justify-between gap-3">
       {/* LEFT: Logo + Org Info */}
       <div className="flex items-center gap-3 min-w-0">
         <div className="flex items-center gap-2.5 shrink-0">
           <img
             src={logoUrl}
             alt="SigTrack"
-            className="h-9 w-auto object-contain bg-transparent"
+            className="h-10 w-auto object-contain bg-transparent"
             onError={(e) => {
               e.currentTarget.style.display = 'none'
             }}
@@ -115,12 +115,12 @@ export function OverviewHeader({
         <div className="hidden md:block h-6 w-px bg-[var(--border-color)]" />
 
         <div className="hidden md:flex items-center gap-2">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--accent-blue)] font-bold">
+          <span className="text-[13px] font-mono uppercase tracking-widest text-[var(--accent-blue)] font-bold">
             Overview
           </span>
           <span
             title={CLASSIFICATION_MARKING}
-            className="text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border border-amber-500/40 text-amber-400 bg-amber-500/10"
+            className="text-[11px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border border-amber-500/40 text-amber-400 bg-amber-500/10"
           >
             {CLASSIFICATION_SHORT}
           </span>
@@ -129,13 +129,13 @@ export function OverviewHeader({
         <div className="hidden lg:block h-6 w-px bg-[var(--border-color)]" />
 
         <div className="hidden lg:flex items-center gap-1.5">
-          <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30 truncate max-w-[180px]">
+          <span className="text-[13px] font-mono px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30 truncate max-w-[180px]">
             {session.organizationName}
           </span>
-          <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border border-[var(--border-color)] truncate max-w-[130px]">
+          <span className="text-[13px] font-mono px-2.5 py-0.5 rounded-full bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border border-[var(--border-color)] truncate max-w-[130px]">
             {session.teamName}
           </span>
-          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg-tertiary)] text-[var(--text-muted)] border border-[var(--border-color)]">
+          <span className="text-[13px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg-tertiary)] text-[var(--text-muted)] border border-[var(--border-color)]">
             LVL {session.levelName}
           </span>
         </div>
@@ -147,7 +147,7 @@ export function OverviewHeader({
           <select
             value={timeRange}
             onChange={(e) => onTimeRangeChange(e.target.value as TimeRangeFilter)}
-            className="appearance-none text-[11px] font-mono bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--text-secondary)] rounded-lg px-3 py-1.5 pr-7 focus:outline-none focus:border-[var(--accent-blue)]/50 transition-colors cursor-pointer"
+            className="appearance-none text-[13px] font-mono bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--text-secondary)] rounded-lg px-3 py-1.5 pr-7 focus:outline-none focus:border-[var(--accent-blue)]/50 transition-colors cursor-pointer"
           >
             {TIME_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -165,16 +165,16 @@ export function OverviewHeader({
               value={dateRange.startDate}
               max={dateRange.endDate || undefined}
               onChange={(e) => onDateRangeChange({ ...dateRange, startDate: e.target.value })}
-              className="text-[11px] font-mono bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--text-secondary)] rounded-lg px-2 py-1.5 focus:outline-none focus:border-[var(--accent-blue)]/50"
+              className="text-[13px] font-mono bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--text-secondary)] rounded-lg px-2 py-1.5 focus:outline-none focus:border-[var(--accent-blue)]/50"
               aria-label="Start date"
             />
-            <span className="text-[10px] text-[var(--text-muted)] uppercase">to</span>
+            <span className="text-[12px] text-[var(--text-muted)] uppercase">to</span>
             <input
               type="date"
               value={dateRange.endDate}
               min={dateRange.startDate || undefined}
               onChange={(e) => onDateRangeChange({ ...dateRange, endDate: e.target.value })}
-              className="text-[11px] font-mono bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--text-secondary)] rounded-lg px-2 py-1.5 focus:outline-none focus:border-[var(--accent-blue)]/50"
+              className="text-[13px] font-mono bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--text-secondary)] rounded-lg px-2 py-1.5 focus:outline-none focus:border-[var(--accent-blue)]/50"
               aria-label="End date"
             />
           </div>
@@ -183,8 +183,8 @@ export function OverviewHeader({
         <div className="hidden lg:flex items-center gap-1.5 pl-2 border-l border-[var(--border-color)] font-mono">
           <Clock size={12} className="text-[var(--accent-blue)]/70" />
           <div>
-            <div className="text-[9px] text-[var(--text-muted)] uppercase tracking-widest leading-none">ZULU</div>
-            <div className="text-[11px] font-bold text-[var(--accent-blue)] tracking-wider">{dtg}</div>
+            <div className="text-[11px] text-[var(--text-muted)] uppercase tracking-widest leading-none">ZULU</div>
+            <div className="text-[13px] font-bold text-[var(--accent-blue)] tracking-wider">{dtg}</div>
           </div>
         </div>
 
@@ -192,7 +192,7 @@ export function OverviewHeader({
           <span className={`w-1.5 h-1.5 shrink-0 ${isLive ? 'bg-blue-400' : 'bg-amber-400'}`} />
           {isLive ? (
             <span
-              className="text-blue-400 font-semibold text-[11px] flex items-center gap-1"
+              className="text-blue-400 font-semibold text-[13px] flex items-center gap-1"
               title={lastUpdated ? `Last sync ${lastUpdated.toLocaleTimeString()}` : 'Waiting for first sync…'}
             >
               <Wifi size={11} /> LIVE
@@ -201,7 +201,7 @@ export function OverviewHeader({
               )}
             </span>
           ) : (
-            <span className="text-amber-400 font-semibold text-[11px] flex items-center gap-1">
+            <span className="text-amber-400 font-semibold text-[13px] flex items-center gap-1">
               <WifiOff size={11} /> MOCK
             </span>
           )}
@@ -223,21 +223,21 @@ export function OverviewHeader({
           </button>
 
           {settingsOpen && (
-            <div className="absolute right-0 top-11 w-72 border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] p-1.5 z-[60] max-h-[80vh] overflow-y-auto">
+            <div className="absolute right-0 top-14 w-72 border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] p-1.5 z-[60] max-h-[80vh] overflow-y-auto">
               {/* Identity */}
               <div className="flex items-center gap-3 px-2.5 py-2.5">
                 <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold text-white border-2 border-blue-500/40 shrink-0">
                   {(session.teamName || 'U').slice(0, 2).toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[13px] font-bold text-[var(--text-primary)] truncate">{session.teamName}</div>
-                  <div className="text-[11px] text-[var(--text-muted)] truncate">{session.organizationName}</div>
+                  <div className="text-sm font-bold text-[var(--text-primary)] truncate">{session.teamName}</div>
+                  <div className="text-[13px] text-[var(--text-muted)] truncate">{session.organizationName}</div>
                   <div className="flex items-center gap-1.5 mt-1">
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                    <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/30">
                       LVL {session.levelName}
                     </span>
                     <span
-                      className={`text-[9px] font-mono px-1.5 py-0.5 rounded border ${
+                      className={`text-[11px] font-mono px-1.5 py-0.5 rounded border ${
                         isLive
                           ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                           : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
@@ -258,8 +258,8 @@ export function OverviewHeader({
                   ['COMMAND LEVEL', `LVL ${session.levelName}`],
                 ].map(([label, value]) => (
                   <div key={label} className="flex items-center justify-between gap-3">
-                    <span className="text-[9px] font-mono uppercase tracking-widest text-[var(--text-muted)]">{label}</span>
-                    <span className="text-[11px] font-mono text-[var(--text-secondary)] truncate max-w-[170px]">{value}</span>
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)]">{label}</span>
+                    <span className="text-[13px] font-mono text-[var(--text-secondary)] truncate max-w-[170px]">{value}</span>
                   </div>
                 ))}
               </div>
@@ -267,7 +267,7 @@ export function OverviewHeader({
               <div className="h-px bg-[var(--border-color)] mx-1 my-1" />
 
               {/* Appearance */}
-              <div className="px-2.5 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="px-2.5 pt-1.5 pb-1 text-[12px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
                 Appearance
               </div>
               <div role="radiogroup" aria-label="Theme" className="flex gap-1 p-1 mx-1 mb-1.5 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)]">
@@ -281,7 +281,7 @@ export function OverviewHeader({
                       role="radio"
                       aria-checked={active}
                       onClick={() => onThemeChange(value)}
-                      className={`flex-1 flex items-center justify-center gap-2 px-1 py-1.5 rounded-md border text-[11px] font-mono whitespace-nowrap transition-colors ${
+                      className={`flex-1 flex items-center justify-center gap-2 px-1 py-1.5 rounded-md border text-[13px] font-mono whitespace-nowrap transition-colors ${
                         active
                           ? 'border-[var(--accent-blue)]/60 bg-[var(--accent-blue)]/15 text-[var(--accent-blue)] font-bold'
                           : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-primary)]'
@@ -300,7 +300,7 @@ export function OverviewHeader({
               </div>
 
               {/* SOS alarm volume */}
-              <div className="px-2.5 pt-1 pb-1 text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="px-2.5 pt-1 pb-1 text-[12px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
                 Alarm sound
               </div>
               <div className="mx-1 mb-1.5 px-2 py-1.5 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)]">
@@ -329,17 +329,17 @@ export function OverviewHeader({
                     aria-label="SOS alarm volume"
                     className="flex-1 h-1 accent-rose-500 cursor-pointer"
                   />
-                  <span className="text-[10px] font-mono w-7 text-right text-[var(--text-secondary)]">
+                  <span className="text-[12px] font-mono w-7 text-right text-[var(--text-secondary)]">
                     {isMuted ? 'off' : `${alarmVolume}%`}
                   </span>
                 </div>
-                <div className="text-[9px] font-mono leading-snug text-[var(--text-muted)] mt-1">
+                <div className="text-[11px] font-mono leading-snug text-[var(--text-muted)] mt-1">
                   Repeats every 60s until acknowledged. Set to off for demos.
                 </div>
               </div>
 
               {/* Data source */}
-              <div className="px-2.5 pt-1 pb-1 text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="px-2.5 pt-1 pb-1 text-[12px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
                 Data source
               </div>
               <div role="radiogroup" aria-label="Data source" className="flex gap-1 p-1 mx-1 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)]">
@@ -348,7 +348,7 @@ export function OverviewHeader({
                   role="radio"
                   aria-checked={!useMock}
                   onClick={() => onUseMockChange(false)}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md border text-[11px] font-mono transition-colors ${
+                  className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md border text-[13px] font-mono transition-colors ${
                     !useMock
                       ? 'border-[var(--accent-blue)]/50 bg-[var(--accent-blue)]/15 text-[var(--accent-blue)] font-bold'
                       : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]'
@@ -361,7 +361,7 @@ export function OverviewHeader({
                   role="radio"
                   aria-checked={useMock}
                   onClick={() => onUseMockChange(true)}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md border text-[11px] font-mono transition-colors ${
+                  className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md border text-[13px] font-mono transition-colors ${
                     useMock
                       ? 'border-amber-500/50 bg-amber-500/15 text-amber-400 font-bold'
                       : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]'
@@ -370,7 +370,7 @@ export function OverviewHeader({
                   <FlaskConical size={12} /> Mock
                 </button>
               </div>
-              <div className="px-2.5 pt-1.5 text-[9px] font-mono leading-snug text-[var(--text-muted)]">
+              <div className="px-2.5 pt-1.5 text-[11px] font-mono leading-snug text-[var(--text-muted)]">
                 Mock shows synthetic training records and is marked across the dashboard.
               </div>
 
@@ -379,7 +379,7 @@ export function OverviewHeader({
               <button
                 type="button"
                 onClick={onResetFilters}
-                className="w-full flex items-center gap-2 px-2.5 py-2 text-[11px] font-mono rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors"
+                className="w-full flex items-center gap-2 px-2.5 py-2 text-[13px] font-mono rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors"
               >
                 <RefreshCw size={12} />
                 Reset Filters
@@ -390,15 +390,15 @@ export function OverviewHeader({
                   setSettingsOpen(false)
                   window.location.reload()
                 }}
-                className="w-full flex items-center gap-2 px-2.5 py-2 text-[11px] font-mono rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors"
+                className="w-full flex items-center gap-2 px-2.5 py-2 text-[13px] font-mono rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors"
               >
                 <RefreshCw size={12} />
                 Refresh Dashboard
               </button>
 
               <div className="px-2.5 py-1.5 mt-1 border-t border-[var(--border-color)] text-center">
-                <div className="text-[9px] font-mono text-[var(--text-muted)]">SIGTRAK C2 OVERVIEW · v0.2.0</div>
-                <div className="text-[8px] font-mono uppercase tracking-widest text-amber-400/80">{CLASSIFICATION_MARKING}</div>
+                <div className="text-[11px] font-mono text-[var(--text-muted)]">SIGTRAK C2 OVERVIEW · v0.2.0</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-amber-400/80">{CLASSIFICATION_MARKING}</div>
               </div>
             </div>
           )}

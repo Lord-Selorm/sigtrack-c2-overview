@@ -33,10 +33,10 @@ export function AttentionQueue({ items, onSelect }: AttentionQueueProps) {
         ) : (
           <AlertTriangle size={12} className="text-amber-400" />
         )}
-        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[var(--text-primary)]">
+        <span className="text-[12px] font-mono font-bold uppercase tracking-widest text-[var(--text-primary)]">
           Attention
         </span>
-        <span className="text-[10px] font-mono text-[var(--text-muted)]">{items.length}</span>
+        <span className="text-[12px] font-mono text-[var(--text-muted)]">{items.length}</span>
       </div>
 
       <div className="flex items-center gap-1.5 min-w-0">
@@ -50,13 +50,13 @@ export function AttentionQueue({ items, onSelect }: AttentionQueueProps) {
               title={`${item.title} · ${item.detail} · ${formatAge(item.at)} ago`}
               className="group flex items-center gap-1.5 shrink-0 max-w-[320px] border border-[var(--border-color)] bg-[var(--bg-primary)] pl-1.5 pr-2 py-0.5 hover:border-[var(--accent-blue)]/50 transition-colors"
             >
-              <span className={`text-[9px] font-mono font-bold px-1 py-0.5 rounded border ${style.chip}`}>
+              <span className={`text-[11px] font-mono font-bold px-1 py-0.5 rounded border ${style.chip}`}>
                 {style.label}
               </span>
-              <span className="text-[11px] font-mono text-[var(--text-secondary)] truncate max-w-[190px]">
+              <span className="text-[13px] font-mono text-[var(--text-secondary)] truncate max-w-[190px]">
                 {item.title.replace(/^[A-Z ]+— /, '')}
               </span>
-              <span className="text-[9px] font-mono text-[var(--text-muted)] shrink-0">{formatAge(item.at)}</span>
+              <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">{formatAge(item.at)}</span>
               <ChevronRight size={10} className="text-[var(--text-muted)] group-hover:text-[var(--accent-blue)] shrink-0" />
             </button>
           )

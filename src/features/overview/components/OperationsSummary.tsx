@@ -22,9 +22,9 @@ interface OperationsSummaryProps {
 }
 
 const statusBadgeClasses: Record<string, string> = {
-  Active: 'badge-normal text-[10px] font-mono',
-  Dormant: 'badge-warning text-[10px] font-mono',
-  Completed: 'badge-muted text-[10px] font-mono',
+  Active: 'badge-normal text-[12px] font-mono',
+  Dormant: 'badge-warning text-[12px] font-mono',
+  Completed: 'badge-muted text-[12px] font-mono',
 }
 
 export function OperationsSummary({
@@ -59,9 +59,9 @@ export function OperationsSummary({
       accentColor="text-amber-400"
       badge={
         active > 0 ? (
-          <span className="badge-normal text-[11px] font-mono px-2 py-0.5">{active} active</span>
+          <span className="badge-normal text-[13px] font-mono px-2 py-0.5">{active} active</span>
         ) : (
-          <span className="badge-muted text-[11px] font-mono px-2 py-0.5">0 active</span>
+          <span className="badge-muted text-[13px] font-mono px-2 py-0.5">0 active</span>
         )
       }
       footer={
@@ -76,7 +76,7 @@ export function OperationsSummary({
       }
     >
       {/* Operations totals — one plain line, no stat boxes */}
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5 pb-2 border-b border-[var(--border-color)] font-mono text-[11px]">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5 pb-2 border-b border-[var(--border-color)] font-mono text-[13px]">
         {[
           { label: 'TOTAL', value: operations.length, className: 'text-[var(--text-primary)]' },
           { label: 'ACTIVE', value: active, className: 'text-emerald-400' },
@@ -85,7 +85,7 @@ export function OperationsSummary({
         ].map((stat) => (
           <span key={stat.label} className="flex items-baseline gap-1">
             <span className={`font-bold ${stat.className}`}>{stat.value}</span>
-            <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)]">{stat.label}</span>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">{stat.label}</span>
           </span>
         ))}
       </div>
@@ -107,7 +107,7 @@ export function OperationsSummary({
       ) : (
         <div className="space-y-1.5 font-mono">
           {/* Responsive Table Header */}
-          <div className="hidden sm:grid grid-cols-12 gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-3 py-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/80 rounded">
+          <div className="hidden sm:grid grid-cols-12 gap-2 text-[12px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-3 py-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/80 rounded">
             <span className="col-span-1">SER</span>
             <span className="col-span-4">Type of Ops</span>
             <span className="col-span-2">Status</span>
@@ -125,10 +125,10 @@ export function OperationsSummary({
               return (
                 <div
                   key={op.id}
-                  className="p-2.5 data-row-hover-effect rounded transition-colors cursor-pointer"
+                  className="p-3 data-row-hover-effect rounded transition-colors cursor-pointer"
                   onClick={() => toggleExpand(op.id)}
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-[13px]">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-sm">
                     <div className="sm:col-span-1 font-bold text-amber-400 text-xs">#{serial}</div>
 
                     <div className="sm:col-span-4 font-bold text-[var(--text-primary)] flex items-center gap-1.5 truncate">
@@ -137,18 +137,18 @@ export function OperationsSummary({
                     </div>
 
                     <div className="sm:col-span-2">
-                      <span className={statusBadgeClasses[op.status] ?? 'badge-muted text-[10px]'}>
+                      <span className={statusBadgeClasses[op.status] ?? 'badge-muted text-[12px]'}>
                         {op.status || 'Active'}
                       </span>
                     </div>
 
-                    <div className="sm:col-span-2 text-[var(--text-secondary)] text-[11px] flex items-center gap-1">
+                    <div className="sm:col-span-2 text-[var(--text-secondary)] text-[13px] flex items-center gap-1">
                       <Layers size={11} className="text-[var(--text-muted)] shrink-0" />
                       <span>{op.operationType || 'Internal'}</span>
                     </div>
 
                     <div className="sm:col-span-3 flex items-center justify-between gap-1">
-                      <div className="text-[11px] text-[var(--text-secondary)] truncate">
+                      <div className="text-[13px] text-[var(--text-secondary)] truncate">
                         <HighlightText
                           text={
                             op.comdUnit.length > 0
@@ -174,29 +174,29 @@ export function OperationsSummary({
                     <div className="mt-2.5 pt-2.5 border-t border-[var(--border-color)]/60 bg-[var(--bg-primary)]/90 p-2.5 rounded text-xs space-y-2">
                       {op.description && (
                         <div>
-                          <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+                          <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
                             Description:
                           </span>
-                          <p className="text-[var(--text-secondary)] mt-0.5 text-[11px]">{op.description}</p>
+                          <p className="text-[var(--text-secondary)] mt-0.5 text-[13px]">{op.description}</p>
                         </div>
                       )}
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                         <div>
-                          <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1">
+                          <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1">
                             <Shield size={11} className="text-amber-400" />
                             Command / Units:
                           </span>
-                          <p className="text-[var(--text-secondary)] text-[11px] mt-0.5">
+                          <p className="text-[var(--text-secondary)] text-[13px] mt-0.5">
                             {op.comdUnit.length > 0 ? op.comdUnit.join(', ') : 'None assigned'}
                           </p>
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1">
+                          <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1">
                             <MapPin size={11} className="text-rose-400" />
                             Deployment Locations:
                           </span>
-                          <p className="text-[var(--text-secondary)] text-[11px] mt-0.5">
+                          <p className="text-[var(--text-secondary)] text-[13px] mt-0.5">
                             {op.deplLoc.length > 0 ? op.deplLoc.join(', ') : 'None listed'}
                           </p>
                         </div>
@@ -208,7 +208,7 @@ export function OperationsSummary({
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-block text-[10px] font-mono text-[var(--accent-blue)] hover:underline"
+                          className="inline-block text-[12px] font-mono text-[var(--accent-blue)] hover:underline"
                         >
                           Open record in Operations ↗
                         </a>

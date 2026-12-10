@@ -370,7 +370,7 @@ export function OverviewPage({
                         type="button"
                         onClick={() => view.setSection(section.id)}
                         title={`Jump to ${section.label} (${counts[section.id]} matches)`}
-                        className={`text-[10px] font-mono px-2 py-1 rounded border transition-colors ${
+                        className={`text-[12px] font-mono px-2 py-1 rounded border transition-colors ${
                           view.section === section.id
                             ? 'bg-[var(--accent-blue)]/15 text-[var(--accent-blue)] border-[var(--accent-blue)]/40 font-bold'
                             : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--text-primary)]'
@@ -387,7 +387,7 @@ export function OverviewPage({
                 type="button"
                 onClick={() => setIsPresenting(true)}
                 title="Presentation mode — walk through the data as slides"
-                className="flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-1.5 rounded border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40 transition-colors shrink-0"
+                className="flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 rounded border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40 transition-colors shrink-0"
               >
                 <MonitorPlay size={11} /> PRESENT
               </button>
@@ -395,7 +395,7 @@ export function OverviewPage({
                 type="button"
                 onClick={handleExportCsv}
                 title="Export current view as CSV"
-                className="flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-1.5 rounded border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40 transition-colors shrink-0"
+                className="flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 rounded border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40 transition-colors shrink-0"
               >
                 <Download size={11} /> CSV
               </button>
@@ -471,7 +471,7 @@ export function OverviewPage({
           </main>
 
           {/* Footer */}
-          <div className="flex flex-wrap items-center justify-center gap-2 py-1.5 text-[10px] text-[var(--text-muted)] font-mono border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
+          <div className="flex flex-wrap items-center justify-center gap-2 py-1.5 text-[12px] text-[var(--text-muted)] font-mono border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
             <RefreshCw size={10} />
             <span>
               {view.useMock ? 'Mock feed' : 'Live Firestore sync'} · staging-sigtrackweb · {session.organizationName}

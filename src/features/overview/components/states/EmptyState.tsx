@@ -20,7 +20,7 @@ export function EmptyState({
         {message}
       </p>
       {subMessage && (
-        <p className="text-[11px] font-mono text-[var(--text-muted)] mt-1 max-w-xs">
+        <p className="text-[13px] font-mono text-[var(--text-muted)] mt-1 max-w-xs">
           {subMessage}
         </p>
       )}
@@ -28,7 +28,7 @@ export function EmptyState({
         <button
           type="button"
           onClick={onResetFilters}
-          className="mt-3 text-[11px] font-mono text-emerald-400 hover:text-emerald-300 underline"
+          className="mt-3 text-[13px] font-mono text-emerald-400 hover:text-emerald-300 underline"
         >
           Clear filters
         </button>

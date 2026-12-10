@@ -50,9 +50,9 @@ export function SitrepSummary({
       accentColor="text-sky-400"
       badge={
         sitreps.length > 0 ? (
-          <span className="badge-normal text-[11px] font-mono px-2 py-0.5">{sitreps.length} reports</span>
+          <span className="badge-normal text-[13px] font-mono px-2 py-0.5">{sitreps.length} reports</span>
         ) : (
-          <span className="badge-muted text-[11px] font-mono px-2 py-0.5">0 filed</span>
+          <span className="badge-muted text-[13px] font-mono px-2 py-0.5">0 filed</span>
         )
       }
       footer={
@@ -83,7 +83,7 @@ export function SitrepSummary({
       ) : (
         <div className="space-y-1.5 font-mono">
           {/* Responsive Table Header */}
-          <div className="hidden sm:grid grid-cols-12 gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-3 py-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/80 rounded">
+          <div className="hidden sm:grid grid-cols-12 gap-2 text-[12px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-3 py-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/80 rounded">
             <span className="col-span-1">S/N</span>
             <span className="col-span-3">Date / Time</span>
             <span className="col-span-3">Command &amp; Unit</span>
@@ -102,15 +102,15 @@ export function SitrepSummary({
               return (
                 <div
                   key={s.id}
-                  className="p-2.5 data-row-hover-effect rounded transition-colors cursor-pointer"
+                  className="p-3 data-row-hover-effect rounded transition-colors cursor-pointer"
                   onClick={() => toggleExpand(s.id)}
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-start text-[13px]">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-start text-sm">
                     <div className="sm:col-span-1 font-bold text-sky-400 text-xs">
                       #{serial}
                     </div>
 
-                    <div className="sm:col-span-3 text-[var(--text-secondary)] text-[11px]">
+                    <div className="sm:col-span-3 text-[var(--text-secondary)] text-[13px]">
                       {formatDateTimeOrRaw(s.dateTime || s.createdAt)}
                     </div>
 
@@ -120,7 +120,7 @@ export function SitrepSummary({
                         <span className="truncate"><HighlightText text={s.unit || s.command || 'Unit'} query={searchQuery} /></span>
                       </div>
                       {s.command && s.command !== s.unit && (
-                        <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
+                        <div className="text-[12px] text-[var(--text-muted)] truncate mt-0.5">
                           Cmd: <HighlightText text={s.command} query={searchQuery} />
                         </div>
                       )}
@@ -132,7 +132,7 @@ export function SitrepSummary({
                     </div>
 
                     <div className="sm:col-span-3 flex items-center justify-between gap-1 min-w-0">
-                      <div className="text-[var(--text-secondary)] truncate text-[11px]">
+                      <div className="text-[var(--text-secondary)] truncate text-[13px]">
                         <HighlightText text={parsed.points[0] || parsed.title || s.action || '—'} query={searchQuery} />
                       </div>
                       <button
@@ -148,16 +148,16 @@ export function SitrepSummary({
                   {isExpanded && (
                     <div className="mt-2.5 pt-2.5 border-t border-[var(--border-color)]/60 bg-[var(--bg-primary)]/90 p-2.5 rounded text-xs space-y-2">
                       <div>
-                        <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+                        <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
                           Incident Details:
                         </span>
                         {parsed.points.length > 0 || parsed.headers.length > 0 || parsed.title ? (
                           <div className="mt-1 space-y-1.5">
                             {parsed.title && (
-                              <div className="text-[11px] font-bold text-sky-300">{parsed.title}</div>
+                              <div className="text-[13px] font-bold text-sky-300">{parsed.title}</div>
                             )}
                             {parsed.headers.length > 0 && (
-                              <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px]">
+                              <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[12px]">
                                 {parsed.headers.map((h) => (
                                   <span key={h.label}>
                                     <span className="text-[var(--text-muted)] uppercase">{h.label}:</span>{' '}
@@ -167,18 +167,18 @@ export function SitrepSummary({
                               </div>
                             )}
                             {parsed.points.length > 0 && (
-                              <ol className="list-decimal list-inside space-y-0.5 text-[11px] text-[var(--text-primary)]">
+                              <ol className="list-decimal list-inside space-y-0.5 text-[13px] text-[var(--text-primary)]">
                                 {parsed.points.map((point, i) => (
                                   <li key={i}>{point}</li>
                                 ))}
                               </ol>
                             )}
                             {parsed.body.map((line, i) => (
-                              <p key={i} className="text-[11px] text-[var(--text-secondary)]">{line}</p>
+                              <p key={i} className="text-[13px] text-[var(--text-secondary)]">{line}</p>
                             ))}
                           </div>
                         ) : (
-                          <p className="text-[var(--text-primary)] mt-0.5 whitespace-pre-line text-[11px]">
+                          <p className="text-[var(--text-primary)] mt-0.5 whitespace-pre-line text-[13px]">
                             {s.incident || 'None reported'}
                           </p>
                         )}
@@ -186,19 +186,19 @@ export function SitrepSummary({
 
                       {s.action && (
                         <div>
-                          <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+                          <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
                             Action Taken:
                           </span>
-                          <p className="text-emerald-400 mt-0.5 text-[11px]">{s.action}</p>
+                          <p className="text-emerald-400 mt-0.5 text-[13px]">{s.action}</p>
                         </div>
                       )}
 
                       {s.remark && (
                         <div>
-                          <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+                          <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
                             Remarks:
                           </span>
-                          <p className="text-[var(--text-secondary)] mt-0.5 text-[11px]">{s.remark}</p>
+                          <p className="text-[var(--text-secondary)] mt-0.5 text-[13px]">{s.remark}</p>
                         </div>
                       )}
 
@@ -208,7 +208,7 @@ export function SitrepSummary({
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-block text-[10px] font-mono text-[var(--accent-blue)] hover:underline"
+                          className="inline-block text-[12px] font-mono text-[var(--accent-blue)] hover:underline"
                         >
                           Open record in SITREP ↗
                         </a>

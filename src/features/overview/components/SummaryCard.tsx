@@ -26,7 +26,7 @@ export function SummaryCard({
           {/* Accent left bar */}
           <div className={`w-0.5 h-4 rounded-full bg-current ${accentColor} shrink-0`} />
           <Icon size={14} className={`${accentColor} shrink-0`} />
-          <span className={`text-[11px] font-bold font-mono uppercase tracking-widest truncate ${accentColor}`}>
+          <span className={`text-[13px] font-bold font-mono uppercase tracking-widest truncate ${accentColor}`}>
             {title}
           </span>
         </div>

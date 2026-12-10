@@ -19,7 +19,7 @@ export function PresentationPrint({ data }: PresentationPrintProps) {
       {slides.map((slide, index) => (
         <section key={slide.id} className="print-slide px-2 py-1" style={{ breakAfter: 'page' }}>
           <PresentationSlide slide={slide} index={index} total={slides.length} />
-          <div className="mt-1 text-[8px] font-mono uppercase tracking-widest text-black/60">
+          <div className="mt-1 text-[10px] font-mono uppercase tracking-widest text-black/60">
             {CLASSIFICATION_MARKING} · {data.organizationName} · {data.teamName} · {index + 1}/{slides.length}
           </div>
         </section>

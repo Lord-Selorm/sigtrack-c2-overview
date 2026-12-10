@@ -40,7 +40,7 @@ export function SectionNavigator({ currentSection, onSectionChange, sections = S
               type="button"
               onClick={() => onSectionChange(section.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`px-3 sm:px-4 py-1.5 rounded-md text-[11px] font-bold font-mono transition-all whitespace-nowrap ${
+              className={`px-3 sm:px-4 py-1.5 rounded-md text-[13px] font-bold font-mono transition-all whitespace-nowrap ${
                 isActive
                   ? 'bg-[var(--accent-blue)] text-white shadow'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]'

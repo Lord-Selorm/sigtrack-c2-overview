@@ -96,22 +96,22 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
       {!kiosk && (
         <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-2 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[var(--accent-blue)] font-bold shrink-0">
+            <span className="text-[12px] font-mono uppercase tracking-[0.3em] text-[var(--accent-blue)] font-bold shrink-0">
               Presentation
             </span>
                           <span
                 title={CLASSIFICATION_MARKING}
-                className="text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 border border-amber-500/40 text-amber-400 bg-amber-500/10 shrink-0"
+                className="text-[11px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 border border-amber-500/40 text-amber-400 bg-amber-500/10 shrink-0"
               >
               {CLASSIFICATION_SHORT}
             </span>
-            <span className="hidden md:inline text-[11px] font-mono text-[var(--text-muted)] truncate">
+            <span className="hidden md:inline text-[13px] font-mono text-[var(--text-muted)] truncate">
               {data.organizationName} · {data.teamName} · LVL {data.levelName}
             </span>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="hidden xl:inline text-[10px] font-mono text-[var(--text-muted)] mr-1">
+            <span className="hidden xl:inline text-[12px] font-mono text-[var(--text-muted)] mr-1">
               ← → · K kiosk · A auto · F full · Esc exit
             </span>
             <button
@@ -153,7 +153,7 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
             <button
               type="button"
               onClick={onExit}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border-color)] text-[11px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border-color)] text-[13px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] transition-colors"
             >
               <X size={13} /> Exit
             </button>
@@ -171,7 +171,7 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
             type="button"
             onClick={prev}
             disabled={index === 0}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-color)] text-[11px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-color)] text-[13px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
           >
             <ChevronLeft size={14} /> Prev
           </button>
@@ -192,17 +192,17 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-[10px] font-mono text-[var(--text-muted)] hidden sm:inline tracking-widest">
+            <span className="text-[12px] font-mono text-[var(--text-muted)] hidden sm:inline tracking-widest">
               {getMilitaryDTG()}
             </span>
-            <span className="text-[11px] font-mono text-[var(--text-secondary)]">
+            <span className="text-[13px] font-mono text-[var(--text-secondary)]">
               {index + 1} / {total}
             </span>
             <button
               type="button"
               onClick={next}
               disabled={index === total - 1}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-color)] text-[11px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-color)] text-[13px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             >
               Next <ChevronRight size={14} />
             </button>
@@ -211,7 +211,7 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
       )}
 
       {kiosk && (
-        <div className="shrink-0 flex items-center justify-between px-6 py-1.5 text-[9px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
           <span>{CLASSIFICATION_MARKING}</span>
           <span>{index + 1} / {total} · K to show controls</span>
         </div>

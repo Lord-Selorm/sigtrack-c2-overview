@@ -21,10 +21,10 @@ interface LoggingSummaryProps {
 }
 
 const statusPillClasses: Record<string, string> = {
-  high: 'badge-danger text-[10px] font-mono',
-  medium: 'badge-warning text-[10px] font-mono',
-  low: 'badge-normal text-[10px] font-mono',
-  pending: 'badge-muted text-[10px] font-mono',
+  high: 'badge-danger text-[12px] font-mono',
+  medium: 'badge-warning text-[12px] font-mono',
+  low: 'badge-normal text-[12px] font-mono',
+  pending: 'badge-muted text-[12px] font-mono',
 }
 
 const precedenceClasses: Record<string, string> = {
@@ -69,9 +69,9 @@ export function LoggingSummary({
       accentColor="text-emerald-400"
       badge={
         battleLogs.length > 0 ? (
-          <span className="badge-normal text-[11px] font-mono px-2 py-0.5">{battleLogs.length} logged</span>
+          <span className="badge-normal text-[13px] font-mono px-2 py-0.5">{battleLogs.length} logged</span>
         ) : (
-          <span className="badge-muted text-[11px] font-mono px-2 py-0.5">0 events</span>
+          <span className="badge-muted text-[13px] font-mono px-2 py-0.5">0 events</span>
         )
       }
       footer={
@@ -90,7 +90,7 @@ export function LoggingSummary({
         <button
           type="button"
           onClick={() => setFilterStatus('all')}
-          className={`text-[10px] px-2 py-0.5 rounded transition-colors ${
+          className={`text-[12px] px-2 py-0.5 rounded transition-colors ${
             filterStatus === 'all'
               ? 'bg-emerald-600 text-white font-bold'
               : 'bg-[var(--bg-primary)] text-[var(--text-secondary)] border border-[var(--border-color)] hover:text-[var(--text-primary)]'
@@ -103,7 +103,7 @@ export function LoggingSummary({
             key={st}
             type="button"
             onClick={() => setFilterStatus(st)}
-            className={`text-[10px] px-2 py-0.5 rounded transition-colors uppercase ${
+            className={`text-[12px] px-2 py-0.5 rounded transition-colors uppercase ${
               filterStatus === st
                 ? 'bg-emerald-600 text-white font-bold'
                 : 'bg-[var(--bg-primary)] text-[var(--text-secondary)] border border-[var(--border-color)] hover:text-[var(--text-primary)]'
@@ -126,7 +126,7 @@ export function LoggingSummary({
         />
       ) : (
         <div className="space-y-1.5 font-mono">
-          <div className="hidden sm:grid grid-cols-12 gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-3 py-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/80 rounded">
+          <div className="hidden sm:grid grid-cols-12 gap-2 text-[12px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-3 py-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/80 rounded">
             <span className="col-span-2">Precedence</span>
             <span className="col-span-2">Status</span>
             <span className="col-span-3">Command &amp; Unit</span>
@@ -144,18 +144,18 @@ export function LoggingSummary({
               return (
                 <div
                   key={log.id}
-                  className="p-2.5 data-row-hover-effect rounded transition-colors cursor-pointer"
+                  className="p-3 data-row-hover-effect rounded transition-colors cursor-pointer"
                   onClick={() => toggleExpand(log.id)}
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-[13px]">
-                    <div className="sm:col-span-2 uppercase text-[10px]">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-sm">
+                    <div className="sm:col-span-2 uppercase text-[12px]">
                       <span className={precedenceClasses[precKey] ?? 'text-[var(--text-secondary)]'}>
                         {log.precedence || 'ROUTINE'}
                       </span>
                     </div>
 
                     <div className="sm:col-span-2">
-                      <span className={statusPillClasses[statusKey] ?? 'badge-muted text-[10px]'}>
+                      <span className={statusPillClasses[statusKey] ?? 'badge-muted text-[12px]'}>
                         {statusKey}
                       </span>
                     </div>
@@ -166,18 +166,18 @@ export function LoggingSummary({
                         <span className="truncate"><HighlightText text={log.unit || log.command || 'Unit'} query={searchQuery} /></span>
                       </div>
                       {log.location && (
-                        <div className="text-[10px] text-[var(--text-muted)] truncate flex items-center gap-1 mt-0.5">
+                        <div className="text-[12px] text-[var(--text-muted)] truncate flex items-center gap-1 mt-0.5">
                           <MapPin size={9} className="text-rose-400 shrink-0" />
                           <span className="truncate"><HighlightText text={log.location} query={searchQuery} /></span>
                         </div>
                       )}
                     </div>
 
-                    <div className="sm:col-span-3 text-[var(--text-secondary)] truncate text-[11px]">
+                    <div className="sm:col-span-3 text-[var(--text-secondary)] truncate text-[13px]">
                       <HighlightText text={log.incident || log.action || '—'} query={searchQuery} />
                     </div>
 
-                    <div className="sm:col-span-2 flex items-center justify-end gap-1.5 text-[var(--text-muted)] text-[10px]">
+                    <div className="sm:col-span-2 flex items-center justify-end gap-1.5 text-[var(--text-muted)] text-[12px]">
                       <span className="flex items-center gap-1 truncate">
                         <Clock size={10} className="shrink-0" />
                         {formatDate(log.createdAt || log.dateTime)}
@@ -191,22 +191,22 @@ export function LoggingSummary({
                   {isExpanded && (
                     <div className="mt-2.5 pt-2.5 border-t border-[var(--border-color)]/60 bg-[var(--bg-primary)]/90 p-2.5 rounded text-xs space-y-2">
                       <div>
-                        <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1">
+                        <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1">
                           <AlertCircle size={11} className="text-amber-400" /> Full Incident:
                         </span>
-                        <p className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[11px]">
+                        <p className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[13px]">
                           {log.incident || 'None recorded'}
                         </p>
                       </div>
 
                       {log.action && (
                         <div>
-                          <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Action Taken:</span>
-                          <p className="text-emerald-400 mt-0.5 text-[11px]">{log.action}</p>
+                          <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Action Taken:</span>
+                          <p className="text-emerald-400 mt-0.5 text-[13px]">{log.action}</p>
                         </div>
                       )}
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-[var(--border-color)]/40 text-[10px]">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-[var(--border-color)]/40 text-[12px]">
                         <div><span className="text-[var(--text-muted)] uppercase">Class:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.securityClassification || 'Restricted'}</span></div>
                         {log.drafterName && <div><span className="text-[var(--text-muted)] uppercase">Drafter:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.drafterName}</span></div>}
                         {log.drafterTel && <div><span className="text-[var(--text-muted)] uppercase">Tel:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.drafterTel}</span></div>}
@@ -218,7 +218,7 @@ export function LoggingSummary({
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-block text-[10px] font-mono text-[var(--accent-blue)] hover:underline"
+                          className="inline-block text-[12px] font-mono text-[var(--accent-blue)] hover:underline"
                         >
                           Open record in Signal Messaging ↗
                         </a>
