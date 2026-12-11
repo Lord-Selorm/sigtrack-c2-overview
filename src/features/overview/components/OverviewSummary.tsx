@@ -148,7 +148,7 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
   const next = () => setPage((p) => (p + 1) % total)
 
   return (
-    <div className="h-full overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-color)] p-4 flex flex-col gap-3">
+    <div className="h-full overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-color)] p-4 flex flex-col gap-3 overview-page-enter">
       {/* Header + pagination */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
