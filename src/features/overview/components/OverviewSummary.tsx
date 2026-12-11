@@ -64,7 +64,7 @@ const QUICK_START: { icon: ElementType; text: string }[] = [
   { icon: MonitorPlay, text: 'Use PRESENT to walk through the data as slides, or CSV to export the open tab.' },
 ]
 
-const PAGE_TITLES = ['Overview', 'Reading the board', 'The five modules', 'Tools and controls']
+const PAGE_TITLES = ['Overview', 'Reading the board', 'The five modules', 'Tools and controls', 'Quick start']
 
 interface OverviewSummaryProps {
   onSelect: (section: SectionType) => void
@@ -207,20 +207,7 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
                     )
                   })}
                 </div>
-                <div className="mt-auto grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
-                  {QUICK_START.map((step, i) => {
-                    const Icon = step.icon
-                    return (
-                      <div key={i} className="flex items-start gap-3 p-3 border border-[var(--border-color)] bg-[var(--bg-secondary)]">
-                        <span className="flex items-center justify-center h-9 w-9 shrink-0 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 text-lg font-mono font-bold text-[var(--accent-blue)]">{i + 1}</span>
-                        <div className="flex items-center gap-2 flex-1">
-                          <Icon size={20} className="text-[var(--text-muted)] shrink-0" />
-                          <p className="text-base leading-snug text-[var(--text-secondary)]">{step.text}</p>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
+
               </div>
               <div className="xl:col-span-2 min-h-0">
                 <BoardMap />
@@ -268,6 +255,26 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
               <span>Shortcuts: Ctrl+K or / to search</span>
               <span>Esc to clear the search</span>
               <span>← → to move between tabs</span>
+            </div>
+          </div>
+        )}
+
+        {page === 4 && (
+          <div className="flex flex-col gap-3 flex-1 min-h-0">
+            <SectionLabel>Quick start</SectionLabel>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 flex-1 min-h-0">
+              {QUICK_START.map((step, i) => {
+                const Icon = step.icon
+                return (
+                  <div key={i} className="flex items-start gap-3 p-4 border border-[var(--border-color)] bg-[var(--bg-primary)] h-full">
+                    <span className="flex items-center justify-center h-9 w-9 shrink-0 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 text-lg font-mono font-bold text-[var(--accent-blue)]">{i + 1}</span>
+                    <div className="flex items-center gap-2 flex-1">
+                      <Icon size={20} className="text-[var(--text-muted)] shrink-0" />
+                      <p className="text-base leading-snug text-[var(--text-secondary)]">{step.text}</p>
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           </div>
         )}
