@@ -76,17 +76,17 @@ function BoardMap() {
     <div className="border border-[var(--border-color)] bg-[var(--bg-primary)] p-4 h-full flex flex-col gap-2">
       <div className="text-base font-mono font-bold uppercase tracking-[0.3em] text-[var(--text-muted)]">Board map</div>
       <div className="flex flex-col gap-2 flex-1">
-        <div className="h-7 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center px-3 text-base font-mono text-[var(--text-muted)]">Header · org · time · theme · alarm</div>
+        <div className="h-9 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center px-3 text-base font-mono text-[var(--text-muted)]">Header · org · time · theme · alarm</div>
         <div className="grid grid-cols-5 gap-1.5">
           {['OPS', 'LOGS', 'RPTS', 'SITR', 'SOS'].map((l) => (
-            <div key={l} className="h-10 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 flex items-center justify-center text-base font-mono font-bold text-[var(--accent-blue)]">{l}</div>
+            <div key={l} className="h-12 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 flex items-center justify-center text-base font-mono font-bold text-[var(--accent-blue)]">{l}</div>
           ))}
         </div>
-        <div className="h-6 border border-amber-500/40 bg-amber-500/10 flex items-center px-3 text-base font-mono text-amber-400">Attention queue</div>
-        <div className="h-6 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center px-3 text-base font-mono text-[var(--text-muted)]">Search · [Ctrl+K]</div>
+        <div className="h-8 border border-amber-500/40 bg-amber-500/10 flex items-center px-3 text-base font-mono text-amber-400">Attention queue</div>
+        <div className="h-8 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center px-3 text-base font-mono text-[var(--text-muted)]">Search · [Ctrl+K]</div>
         <div className="grid grid-cols-6 gap-1.5">
           {['OVERVIEW', 'OPS', 'LOGS', 'RPTS', 'SITR', 'SOS'].map((l, i) => (
-            <div key={l} className={`h-6 border flex items-center justify-center text-sm font-mono ${i === 0 ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)] text-white font-bold' : 'border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-muted)]'}`}>{l}</div>
+            <div key={l} className={`h-7 border flex items-center justify-center text-sm font-mono ${i === 0 ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)] text-white font-bold' : 'border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-muted)]'}`}>{l}</div>
           ))}
         </div>
         <div className="flex-1 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center justify-center text-base font-mono text-[var(--text-muted)]">Module content (scrolls here)</div>
@@ -207,14 +207,14 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
                     )
                   })}
                 </div>
-                <div className="mt-auto grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-2">
+                <div className="mt-auto grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                   {QUICK_START.map((step, i) => {
                     const Icon = step.icon
                     return (
-                      <div key={i} className="flex items-start gap-2">
-                        <span className="flex items-center justify-center h-6 w-6 shrink-0 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 text-base font-mono font-bold text-[var(--accent-blue)]">{i + 1}</span>
-                        <div className="flex flex-col gap-1">
-                          <Icon size={22} className="text-[var(--text-muted)]" />
+                      <div key={i} className="flex items-start gap-3 p-3 border border-[var(--border-color)] bg-[var(--bg-secondary)]">
+                        <span className="flex items-center justify-center h-9 w-9 shrink-0 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 text-lg font-mono font-bold text-[var(--accent-blue)]">{i + 1}</span>
+                        <div className="flex items-center gap-2 flex-1">
+                          <Icon size={20} className="text-[var(--text-muted)] shrink-0" />
                           <p className="text-base leading-snug text-[var(--text-secondary)]">{step.text}</p>
                         </div>
                       </div>
