@@ -95,7 +95,7 @@ export function OverviewHeader({
   }, [settingsOpen])
 
   return (
-    <header className="relative z-40 h-16 shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 lg:px-6 flex items-center justify-between gap-3">
+    <header className="relative z-40 h-14 shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 lg:px-6 flex items-center justify-between gap-3">
       {/* LEFT: Logo + Org Info */}
       <div className="flex items-center gap-3 min-w-0">
         <div className="flex items-center gap-2.5 shrink-0">

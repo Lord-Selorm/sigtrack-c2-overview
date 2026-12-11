@@ -16,7 +16,7 @@ export function SectionNavigator({ currentSection, onSectionChange, sections = S
   const canGoNext = currentIndex >= 0 && currentIndex < sections.length - 1
 
   return (
-    <div className="flex items-center justify-between px-4 py-2 bg-[var(--bg-secondary)] border-b border-[var(--border-color)]">
+    <div className="flex items-center justify-between px-4 py-1.5 bg-[var(--bg-secondary)] border-b border-[var(--border-color)]">
       <button
         type="button"
         onClick={() => canGoPrev && onSectionChange(sections[currentIndex - 1].id)}

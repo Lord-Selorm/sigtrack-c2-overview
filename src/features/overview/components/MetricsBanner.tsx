@@ -58,7 +58,7 @@ export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerP
               type="button"
               onClick={() => onSelect(tile.id)}
               title={`Open ${tile.label}`}
-              className={`flex-1 min-w-[132px] px-3 lg:px-4 py-2.5 text-left transition-colors ${
+              className={`flex-1 min-w-[132px] px-3 lg:px-4 py-1.5 text-left transition-colors ${
                 isActive
                   ? 'bg-[var(--bg-tertiary)]'
                   : 'hover:bg-[var(--bg-secondary)]'

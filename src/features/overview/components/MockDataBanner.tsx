@@ -7,7 +7,7 @@ interface MockDataBannerProps {
 /** Persistent warning so synthetic data can never be briefed as live. */
 export function MockDataBanner({ onExit }: MockDataBannerProps) {
   return (
-    <div className="shrink-0 flex items-center gap-2 px-4 lg:px-6 py-1 bg-amber-500/15 border-b border-amber-500/40">
+    <div className="shrink-0 flex items-center gap-2 px-4 lg:px-6 py-0.5 bg-amber-500/15 border-b border-amber-500/40">
       <AlertTriangle size={12} className="text-amber-400 shrink-0" />
       <span className="text-[12px] font-mono font-bold uppercase tracking-widest text-amber-400">
         Mock data — not live

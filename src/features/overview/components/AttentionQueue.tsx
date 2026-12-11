@@ -26,7 +26,7 @@ export function AttentionQueue({ items, onSelect }: AttentionQueueProps) {
   if (items.length === 0) return null
 
   return (
-    <div className="shrink-0 flex items-stretch gap-2 px-4 lg:px-6 py-1.5 bg-[var(--bg-secondary)] border-b border-[var(--border-color)] overflow-x-auto">
+    <div className="shrink-0 flex items-stretch gap-2 px-4 lg:px-6 py-1 bg-[var(--bg-secondary)] border-b border-[var(--border-color)] overflow-x-auto">
       <div className="flex items-center gap-1.5 shrink-0 pr-2 border-r border-[var(--border-color)]">
         {items.some((item) => item.kind === 'sos') ? (
           <Siren size={12} className="text-rose-400" />

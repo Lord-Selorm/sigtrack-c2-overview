@@ -344,7 +344,7 @@ export function OverviewPage({
           <AttentionQueue items={attention} onSelect={view.setSection} />
 
           {/* ── SEARCH / ACTIONS BAR ── */}
-          <div className="shrink-0 px-4 lg:px-6 py-2 bg-[var(--bg-secondary)] border-b border-[var(--border-color)]">
+          <div className="shrink-0 px-4 lg:px-6 py-1 bg-[var(--bg-secondary)] border-b border-[var(--border-color)]">
             <div className="flex items-center gap-3">
               <div className="flex-1 relative">
                 <input
@@ -510,7 +510,7 @@ export function OverviewPage({
           </main>
 
           {/* Footer */}
-          <div className="flex flex-wrap items-center justify-center gap-2 py-1.5 text-[12px] text-[var(--text-muted)] font-mono border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
+          <div className="flex flex-wrap items-center justify-center gap-2 py-1 text-[12px] text-[var(--text-muted)] font-mono border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
             <RefreshCw size={10} />
             <span>
               {view.useMock ? 'Mock feed' : 'Live Firestore sync'} · staging-sigtrackweb · {session.organizationName}

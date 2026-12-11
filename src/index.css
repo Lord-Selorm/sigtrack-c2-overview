@@ -248,9 +248,11 @@
 .text-sm { font-size: 1rem; }
 .text-base { font-size: 1.125rem; }
 .text-lg { font-size: 1.25rem; }
-.text-\[10px\] { font-size: 0.875rem; }
-.text-\[11px\] { font-size: 0.9375rem; }
-.text-\[12px\] { font-size: 1rem; }
+.text-\[10px\] { font-size: 0.75rem; }
+.text-\[11px\] { font-size: 0.8125rem; }
+.text-\[12px\] { font-size: 0.875rem; }
+.text-\[13px\] { font-size: 0.9375rem; }
+.text-\[15px\] { font-size: 1rem; }
 
 /* ── Flat surface pass ─────────────────────────────────────────────────────
    This is an operations board, not a marketing page. Corners are square and
