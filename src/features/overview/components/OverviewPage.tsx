@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo, lazy, Suspense } from 'react'
 import { RefreshCw, Download, MonitorPlay, FileText, Target, BookOpen, Mail, Siren } from 'lucide-react'
 import { useAuthSession } from '@/hooks/useAuthSession'
-import logoUrl from '@/assets/sigtrack-logo.png'
 import type { OrgSession } from '../types/overview.types'
 import { SECTIONS, DEFAULT_SECTION, type SectionMeta, type SectionType } from '../types/section'
 import { CLASSIFICATION_MARKING } from '../types/branding'
@@ -530,15 +529,6 @@ export function OverviewPage({
           </ModuleErrorBoundary>
         )}
 
-        {/* Watermark — faint SigTrak crest over the board */}
-        {!isPresenting && (
-          <img
-            src={logoUrl}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-30 m-auto h-[72vh] w-auto object-contain opacity-[0.05] select-none"
-          />
-        )}
       </div>
 
       <PresentationPrint data={presentationData} />
