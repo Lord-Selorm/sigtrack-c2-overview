@@ -131,6 +131,7 @@ export function OperationsSummary({
               return (
                 <div
                   key={op.id}
+                  data-card-row
                   className="p-3 data-row-hover-effect rounded transition-colors cursor-pointer"
                   onClick={() => toggleExpand(op.id)}
                 >

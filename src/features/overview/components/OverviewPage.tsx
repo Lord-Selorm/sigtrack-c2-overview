@@ -344,7 +344,7 @@ export function OverviewPage({
           <AttentionQueue items={attention} onSelect={view.setSection} />
 
           {/* ── SEARCH / ACTIONS BAR ── */}
-          <div className="shrink-0 px-4 lg:px-6 py-1 bg-[var(--bg-secondary)] border-b border-[var(--border-color)]">
+          <div data-actions-bar className="shrink-0 px-4 lg:px-6 py-1 bg-[var(--bg-secondary)] border-b border-[var(--border-color)]">
             <div className="flex items-center gap-3">
               <div className="flex-1 relative">
                 <input
@@ -429,7 +429,7 @@ export function OverviewPage({
           <SectionNavigator currentSection={view.section} sections={allowedSections} onSectionChange={view.setSection} />
 
           {/* ── SINGLE SECTION CONTENT (NO SCROLL) ── */}
-          <main className="flex-1 min-h-0 overflow-hidden px-4 lg:px-6 py-3">
+          <main data-board-main className="flex-1 min-h-0 overflow-hidden px-4 lg:px-6 py-3">
             <ModuleErrorBoundary key={view.section} title={`The ${view.section.toUpperCase()} panel`}>
             <Suspense
               fallback={

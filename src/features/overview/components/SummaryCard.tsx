@@ -22,7 +22,7 @@ export function SummaryCard({
   return (
     <div className="bg-[var(--bg-secondary)] border border-[var(--border-color)] overflow-hidden flex flex-col h-full">
       {/* Card Header — matches real SigTrack panel headers */}
-      <div className={`flex items-center justify-between gap-2 px-4 py-3 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/60 shrink-0`}>
+      <div data-card-head className={`flex items-center justify-between gap-2 px-4 py-3 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/60 shrink-0`}>
         <div className="flex items-center gap-2 min-w-0">
           {/* Accent left bar */}
           <div className={`w-0.5 h-4 rounded-full bg-current ${accentColor} shrink-0`} />
@@ -51,7 +51,7 @@ export function SummaryCard({
 
       {/* Card Footer */}
       {footer && (
-        <div className="border-t border-[var(--border-color)] bg-[var(--bg-primary)]/40 shrink-0">
+        <div data-card-foot className="border-t border-[var(--border-color)] bg-[var(--bg-primary)]/40 shrink-0">
           {footer}
         </div>
       )}

@@ -24,8 +24,9 @@ export function useFitPageSize(rowsRef: RefObject<HTMLElement | null>, itemCount
       const rowH = firstRow.getBoundingClientRect().height
       if (rowH <= 0) return
       const top = rowsEl.getBoundingClientRect().top - body.getBoundingClientRect().top
-      // 16px is the bottom padding of the card body.
-      const available = body.clientHeight - top - 16
+      // The card body keeps a bottom padding, which the rows must not overlap.
+      const paddingBottom = parseFloat(getComputedStyle(body).paddingBottom) || 0
+      const available = body.clientHeight - top - paddingBottom
       setFit(Math.max(1, Math.floor(available / rowH)))
     }
 

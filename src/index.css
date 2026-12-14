@@ -254,6 +254,125 @@
 .text-\[13px\] { font-size: 0.9375rem; }
 .text-\[15px\] { font-size: 1rem; }
 
+/* ── Short screen pass ──────────────────────────────────────────────────────
+   On a 1366×768 screen the fixed bars leave too little room for the card, so
+   only one row fits on a page and the tutorial text is cut off. Below 820px
+   of height the bars and cards lose their padding, and the tutorial text drops
+   one size, so a page of rows and every tutorial page still fit on one screen.
+   Declared unlayered so it wins over the utility classes. */
+@media (max-height: 820px) {
+  /* Board bars */
+  [data-kpi] {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+  [data-kpi] .text-lg {
+    font-size: 1.05rem;
+  }
+  [data-attention-bar] {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+  [data-actions-bar] {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  [data-actions-bar] input {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  [data-tabs-bar] {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+  [data-tabs-bar] button {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+  [data-board-main] {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  /* Module cards */
+  [data-card-head] {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  [data-card-body] {
+    padding: 8px;
+  }
+  [data-card-foot] > div {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  [data-card-row] {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  [data-card-tags] {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+  }
+  [data-card-filters] {
+    margin-bottom: 4px;
+  }
+
+  /* Overview tutorial pages */
+  .overview-board {
+    padding: 8px;
+    gap: 6px;
+  }
+  .overview-board .text-4xl {
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .overview-board .text-2xl {
+    font-size: 1.15rem;
+  }
+  .overview-board .text-xl {
+    font-size: 0.9rem;
+  }
+  .overview-board .text-lg {
+    font-size: 0.8rem;
+  }
+  .overview-board .text-base {
+    font-size: 0.72rem;
+  }
+  .overview-board .text-sm {
+    font-size: 0.68rem;
+  }
+  .overview-board svg {
+    width: 16px;
+    height: 16px;
+  }
+  .overview-board .p-5 {
+    padding: 8px 8px 8px 12px;
+  }
+  .overview-board .p-4 {
+    padding: 6px;
+  }
+  .overview-board .gap-3 {
+    gap: 6px;
+  }
+  .overview-board .mt-3 {
+    margin-top: 4px;
+  }
+  .overview-board .leading-relaxed {
+    line-height: 1.3;
+  }
+  .overview-board .h-9 {
+    height: 20px;
+  }
+  .overview-board .h-12 {
+    height: 26px;
+  }
+  .overview-board .h-8,
+  .overview-board .h-7 {
+    height: 20px;
+  }
+}
+
 /* ── Flat surface pass ─────────────────────────────────────────────────────
    This is an operations board, not a marketing page. Corners are square and
    surfaces do not float: no drop shadows, no glows. One set of rules here,

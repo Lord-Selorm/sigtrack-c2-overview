@@ -108,7 +108,7 @@ export function SosHistorySummary({
         />
       }
     >
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5 pb-2 border-b border-[var(--border-color)] font-mono text-[13px]">
+      <div data-card-tags className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5 pb-2 border-b border-[var(--border-color)] font-mono text-[13px]">
         {tiles.map((tile) => (
           <span key={tile.label} className="flex items-baseline gap-1">
             <span className={`font-bold ${tile.valueClass}`}>{tile.value}</span>
@@ -117,7 +117,7 @@ export function SosHistorySummary({
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 mb-2.5 font-mono">
+      <div data-card-filters className="flex flex-wrap items-center gap-1.5 mb-2.5 font-mono">
         {filters.map((filter) => (
           <button
             key={filter.id}
@@ -160,7 +160,7 @@ export function SosHistorySummary({
               const status = normalizedStatus(sos.status)
               const recordUrl = moduleUrl('sos', sos.id)
               return (
-                <div key={sos.id} className="p-3 data-row-hover-effect rounded transition-colors cursor-pointer" onClick={() => setExpandedId((prev) => (prev === sos.id ? null : sos.id))}>
+                <div key={sos.id} data-card-row className="p-3 data-row-hover-effect rounded transition-colors cursor-pointer" onClick={() => setExpandedId((prev) => (prev === sos.id ? null : sos.id))}>
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-sm">
                     <div className="sm:col-span-2"><span className={statusPillClasses[status]}>{status}</span></div>
                     <div className="sm:col-span-3 min-w-0">

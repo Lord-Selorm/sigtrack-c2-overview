@@ -108,6 +108,7 @@ export function SitrepSummary({
               return (
                 <div
                   key={s.id}
+                  data-card-row
                   className="p-3 data-row-hover-effect rounded transition-colors cursor-pointer"
                   onClick={() => toggleExpand(s.id)}
                 >

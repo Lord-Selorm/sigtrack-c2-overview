@@ -150,6 +150,7 @@ export function LoggingSummary({
               return (
                 <div
                   key={log.id}
+                  data-card-row
                   className="p-3 data-row-hover-effect rounded transition-colors cursor-pointer"
                   onClick={() => toggleExpand(log.id)}
                 >
