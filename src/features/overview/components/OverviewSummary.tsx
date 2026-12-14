@@ -89,7 +89,7 @@ function BoardMap() {
             <div key={l} className={`h-7 border flex items-center justify-center text-sm font-mono ${i === 0 ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)] text-white font-bold' : 'border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-muted)]'}`}>{l}</div>
           ))}
         </div>
-        <div className="flex-1 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center justify-center text-base font-mono text-[var(--text-muted)]">Module content (scrolls here)</div>
+        <div className="flex-1 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center justify-center text-base font-mono text-[var(--text-muted)]">Module content (one page)</div>
       </div>
     </div>
   )
