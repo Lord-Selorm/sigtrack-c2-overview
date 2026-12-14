@@ -183,8 +183,8 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
       <div key={page} className="overview-page-enter flex-1 min-h-0 flex flex-col gap-3">
         {page === 0 && (
           <>
-            <div className="grid grid-cols-1 xl:grid-cols-5 gap-3 flex-1 min-h-0">
-              <div className="xl:col-span-3 relative border border-[var(--border-color)] bg-[var(--bg-primary)] p-5 pl-6 flex flex-col gap-3">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 flex-1 min-h-0">
+              <div className="lg:col-span-3 relative border border-[var(--border-color)] bg-[var(--bg-primary)] p-5 pl-6 flex flex-col gap-3">
                 <span className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--accent-blue)]" />
                 <h2 className="text-4xl font-bold uppercase tracking-widest text-[var(--text-primary)]">System overview</h2>
                 <p className="text-xl leading-relaxed text-[var(--text-secondary)]">
@@ -209,7 +209,7 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
                 </div>
 
               </div>
-              <div className="xl:col-span-2 min-h-0">
+              <div className="lg:col-span-2 min-h-0">
                 <BoardMap />
               </div>
             </div>
@@ -230,7 +230,7 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
         {page === 2 && (
           <div className="flex flex-col gap-3 flex-1 min-h-0">
             <SectionLabel>The five modules</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3 flex-1 min-h-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 flex-1 min-h-0">
               {MODULES.map((item) => (
                 <OverviewCard
                   key={item.key}
@@ -246,7 +246,7 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
         {page === 3 && (
           <div className="flex flex-col gap-3 flex-1 min-h-0">
             <SectionLabel>Tools and controls</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 flex-1 min-h-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 flex-1 min-h-0">
               {TOOLS.map((item) => (
                 <OverviewCard key={item.key} item={item} onSelect={onSelect} />
               ))}
@@ -262,7 +262,7 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
         {page === 4 && (
           <div className="flex flex-col gap-3 flex-1 min-h-0">
             <SectionLabel>Quick start</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 flex-1 min-h-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 flex-1 min-h-0">
               {QUICK_START.map((step, i) => {
                 const Icon = step.icon
                 return (

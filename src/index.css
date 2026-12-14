@@ -317,7 +317,10 @@
   [data-card-filters] {
     margin-bottom: 4px;
   }
+}
 
+/* Short or narrow screens use the same compact tutorial, so the cards still fit. */
+@media (max-height: 940px), (max-width: 1100px) {
   /* Overview tutorial pages */
   .overview-board {
     padding: 8px;
