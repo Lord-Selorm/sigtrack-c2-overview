@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Wifi, WifiOff, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Database, FlaskConical, Volume2, VolumeX } from 'lucide-react'
+import { Wifi, WifiOff, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Database, FlaskConical, Volume2, VolumeX, X } from 'lucide-react'
 import type { DateRangeFilter, OrgSession, TimeRangeFilter } from '../../types/overview.types'
 import { getMilitaryDTG } from '../../utils/formatters'
 import { CLASSIFICATION_MARKING, CLASSIFICATION_SHORT } from '../../types/branding'
@@ -223,39 +223,54 @@ export function OverviewHeader({
           </button>
 
           {settingsOpen && (
-            <div className="absolute right-0 top-14 w-72 border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] p-1.5 z-[60] max-h-[80vh] overflow-y-auto">
+            <div className="absolute right-0 top-12 w-[340px] max-h-[calc(100dvh-5rem)] overflow-y-auto border border-[var(--border-color)] bg-[var(--bg-secondary)] z-[60]">
+              {/* Panel header */}
+              <div className="flex items-center justify-between h-9 pl-3 pr-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-0.5 h-4 bg-[var(--accent-blue)] shrink-0" />
+                  <Settings size={13} className="text-[var(--accent-blue)] shrink-0" />
+                  <span className="text-[12px] font-mono font-bold uppercase tracking-widest text-[var(--text-primary)]">Settings</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSettingsOpen(false)}
+                  aria-label="Close settings"
+                  className="p-1 border border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-color)]"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+
               {/* Identity */}
-              <div className="flex items-center gap-3 px-2.5 py-2.5">
-                <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-sm font-bold text-white border-2 border-blue-500/40 shrink-0">
+              <div className="flex items-center gap-3 px-3 py-3 border-b border-[var(--border-color)]">
+                <div className="w-11 h-11 shrink-0 border border-[var(--border-color)] bg-[var(--bg-primary)] flex items-center justify-center text-[15px] font-mono font-bold text-[var(--accent-blue)]">
                   {(session.teamName || 'U').slice(0, 2).toUpperCase()}
                 </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-bold text-[var(--text-primary)] truncate">{session.teamName}</div>
-                  <div className="text-[13px] text-[var(--text-muted)] truncate">{session.organizationName}</div>
-                  <div className="flex items-center gap-1.5 mt-1">
-                    <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                <div className="min-w-0 flex-1">
+                  <div className="text-[14px] font-bold text-[var(--text-primary)] truncate leading-tight">{session.teamName}</div>
+                  <div className="text-[12px] font-mono text-[var(--text-muted)] truncate mt-0.5">{session.organizationName}</div>
+                  <div className="flex items-center gap-1.5 mt-1.5">
+                    <span className="text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)]">
                       LVL {session.levelName}
                     </span>
                     <span
-                      className={`text-[11px] font-mono px-1.5 py-0.5 rounded border ${
+                      className={`text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 border ${
                         isLive
-                          ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                          : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+                          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
+                          : 'border-amber-500/40 bg-amber-500/10 text-amber-400'
                       }`}
                     >
-                      {isLive ? 'LINK LIVE' : 'MOCK FEED'}
+                      {isLive ? 'Live link' : 'Mock feed'}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="h-px bg-[var(--border-color)] mx-1 my-1" />
-
               {/* Appearance */}
-              <div className="px-2.5 pt-1.5 pb-1 text-[12px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="px-3 pt-3 pb-1.5 text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)]">
                 Appearance
               </div>
-              <div role="radiogroup" aria-label="Theme" className="flex gap-1 p-1 mx-1 mb-1.5 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)]">
+              <div role="radiogroup" aria-label="Theme" className="mx-3 grid grid-cols-2 gap-1.5 mb-3">
                 {THEME_OPTIONS.map(({ value, label, preview }) => {
                   const active = theme === value
                   const Icon = value === 'dark' ? Moon : Sun
@@ -266,17 +281,17 @@ export function OverviewHeader({
                       role="radio"
                       aria-checked={active}
                       onClick={() => onThemeChange(value)}
-                      className={`flex-1 flex items-center justify-center gap-2 px-1 py-1.5 rounded-md border text-[13px] font-mono whitespace-nowrap transition-colors ${
+                      className={`flex items-center justify-center gap-2 py-1.5 border text-[13px] font-mono whitespace-nowrap transition-colors ${
                         active
-                          ? 'border-[var(--accent-blue)]/60 bg-[var(--accent-blue)]/15 text-[var(--accent-blue)] font-bold'
-                          : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-primary)]'
+                          ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)]/15 text-[var(--accent-blue)] font-bold'
+                          : 'border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50'
                       }`}
                     >
                       <span
-                        className={`flex items-center justify-center w-5 h-5 rounded border ${preview} shrink-0`}
+                        className={`flex items-center justify-center w-5 h-5 border ${preview} shrink-0`}
                         aria-hidden="true"
                       >
-                        <Icon size={10} className={value === 'dark' ? 'text-slate-300' : 'text-slate-500'} />
+                        <Icon size={11} className={value === 'dark' ? 'text-slate-300' : 'text-slate-500'} />
                       </span>
                       {label}
                     </button>
@@ -285,10 +300,10 @@ export function OverviewHeader({
               </div>
 
               {/* SOS alarm volume */}
-              <div className="px-2.5 pt-1 pb-1 text-[12px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
-                Alarm sound
+              <div className="px-3 pt-2.5 pb-1.5 border-t border-[var(--border-color)] text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)]">
+                SOS alarm sound
               </div>
-              <div className="mx-1 mb-1.5 px-2 py-1.5 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)]">
+              <div className="px-3 pb-3">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -296,13 +311,13 @@ export function OverviewHeader({
                     aria-label={isMuted ? 'Unmute SOS alarm' : 'Mute SOS alarm'}
                     aria-pressed={isMuted}
                     title={isMuted ? 'Unmute SOS alarm' : 'Mute SOS alarm'}
-                    className={`p-1 rounded border transition-colors shrink-0 ${
+                    className={`w-8 h-7 flex items-center justify-center border transition-colors shrink-0 ${
                       isMuted
-                        ? 'text-[var(--text-muted)] bg-[var(--bg-tertiary)] border-[var(--border-color)]'
-                        : 'text-rose-400 bg-rose-500/10 border-rose-500/30 hover:bg-rose-500/20'
+                        ? 'border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                        : 'border-rose-500/40 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20'
                     }`}
                   >
-                    {isMuted ? <VolumeX size={12} /> : <Volume2 size={12} />}
+                    {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
                   </button>
                   <input
                     type="range"
@@ -314,76 +329,78 @@ export function OverviewHeader({
                     aria-label="SOS alarm volume"
                     className="flex-1 h-1 accent-rose-500 cursor-pointer"
                   />
-                  <span className="text-[12px] font-mono w-7 text-right text-[var(--text-secondary)]">
-                    {isMuted ? 'off' : `${alarmVolume}%`}
+                  <span className="text-[12px] font-mono w-9 text-right tabular-nums text-[var(--text-secondary)]">
+                    {isMuted ? 'OFF' : `${alarmVolume}%`}
                   </span>
                 </div>
-                <div className="text-[11px] font-mono leading-snug text-[var(--text-muted)] mt-1">
+                <p className="text-[11px] font-mono leading-snug text-[var(--text-muted)] mt-1.5">
                   Repeats every 60s until acknowledged. Set to off for demos.
-                </div>
+                </p>
               </div>
 
               {/* Data source */}
-              <div className="px-2.5 pt-1 pb-1 text-[12px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="px-3 pt-2.5 pb-1.5 border-t border-[var(--border-color)] text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)]">
                 Data source
               </div>
-              <div role="radiogroup" aria-label="Data source" className="flex gap-1 p-1 mx-1 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)]">
+              <div className="px-3 pb-3">
+                <div role="radiogroup" aria-label="Data source" className="grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={!useMock}
+                    onClick={() => onUseMockChange(false)}
+                    className={`flex items-center justify-center gap-1.5 py-1.5 border text-[13px] font-mono transition-colors ${
+                      !useMock
+                        ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)]/15 text-[var(--accent-blue)] font-bold'
+                        : 'border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50'
+                    }`}
+                  >
+                    <Database size={13} /> Live
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={useMock}
+                    onClick={() => onUseMockChange(true)}
+                    className={`flex items-center justify-center gap-1.5 py-1.5 border text-[13px] font-mono transition-colors ${
+                      useMock
+                        ? 'border-amber-500/60 bg-amber-500/15 text-amber-400 font-bold'
+                        : 'border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-amber-500/50'
+                    }`}
+                  >
+                    <FlaskConical size={13} /> Mock
+                  </button>
+                </div>
+                <p className="text-[11px] font-mono leading-snug text-[var(--text-muted)] mt-1.5">
+                  Mock shows synthetic training records and is marked across the dashboard.
+                </p>
+              </div>
+
+              {/* Actions */}
+              <div className="px-3 py-2.5 border-t border-[var(--border-color)] grid grid-cols-1 gap-1.5">
                 <button
                   type="button"
-                  role="radio"
-                  aria-checked={!useMock}
-                  onClick={() => onUseMockChange(false)}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md border text-[13px] font-mono transition-colors ${
-                    !useMock
-                      ? 'border-[var(--accent-blue)]/50 bg-[var(--accent-blue)]/15 text-[var(--accent-blue)] font-bold'
-                      : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]'
-                  }`}
+                  onClick={onResetFilters}
+                  className="flex items-center gap-2 w-full px-2.5 py-2 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[13px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50 transition-colors"
                 >
-                  <Database size={12} /> Live
+                  <RefreshCw size={13} /> Reset Filters
                 </button>
                 <button
                   type="button"
-                  role="radio"
-                  aria-checked={useMock}
-                  onClick={() => onUseMockChange(true)}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md border text-[13px] font-mono transition-colors ${
-                    useMock
-                      ? 'border-amber-500/50 bg-amber-500/15 text-amber-400 font-bold'
-                      : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]'
-                  }`}
+                  onClick={() => {
+                    setSettingsOpen(false)
+                    window.location.reload()
+                  }}
+                  className="flex items-center gap-2 w-full px-2.5 py-2 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[13px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50 transition-colors"
                 >
-                  <FlaskConical size={12} /> Mock
+                  <RefreshCw size={13} /> Refresh Dashboard
                 </button>
               </div>
-              <div className="px-2.5 pt-1.5 text-[11px] font-mono leading-snug text-[var(--text-muted)]">
-                Mock shows synthetic training records and is marked across the dashboard.
-              </div>
 
-              <div className="h-px bg-[var(--border-color)] mx-1 my-1.5" />
-
-              <button
-                type="button"
-                onClick={onResetFilters}
-                className="w-full flex items-center gap-2 px-2.5 py-2 text-[13px] font-mono rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors"
-              >
-                <RefreshCw size={12} />
-                Reset Filters
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSettingsOpen(false)
-                  window.location.reload()
-                }}
-                className="w-full flex items-center gap-2 px-2.5 py-2 text-[13px] font-mono rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors"
-              >
-                <RefreshCw size={12} />
-                Refresh Dashboard
-              </button>
-
-              <div className="px-2.5 py-1.5 mt-1 border-t border-[var(--border-color)] text-center">
+              {/* Footer */}
+              <div className="px-3 py-2 border-t border-[var(--border-color)] bg-[var(--bg-primary)] text-center">
                 <div className="text-[11px] font-mono text-[var(--text-muted)]">SIGTRAK C2 OVERVIEW · v0.2.0</div>
-                <div className="text-[10px] font-mono uppercase tracking-widest text-amber-400/80">{CLASSIFICATION_MARKING}</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-amber-400/80 mt-0.5">{CLASSIFICATION_MARKING}</div>
               </div>
             </div>
           )}
