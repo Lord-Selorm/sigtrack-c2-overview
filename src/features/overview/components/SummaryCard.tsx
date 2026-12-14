@@ -38,13 +38,14 @@ export function SummaryCard({
 
       {/* Card Body - scrollable */}
       <div className="relative flex-1 min-h-0 overflow-y-auto p-4">
-        {/* In-card watermark */}
-        <img
-          src={logoUrl}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-[72%] w-auto -translate-x-1/2 translate-y-[18%] object-contain opacity-[0.07] select-none"
-        />
+        {/* In-card watermark — clipped so it never adds scroll to the card */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+          <img
+            src={logoUrl}
+            alt=""
+            className="absolute bottom-1 left-1/2 h-[25%] w-auto -translate-x-1/2 object-contain opacity-[0.10] select-none"
+          />
+        </div>
         <div className="relative z-10">{children}</div>
       </div>
 
