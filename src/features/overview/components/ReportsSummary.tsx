@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Mail, Inbox, Send, Clock, User, ChevronDown, ChevronUp, MessageSquare } from 'lucide-react'
 import type { ReportItem } from '../types/overview.types'
 import { formatDate } from '../utils/formatters'
@@ -8,6 +8,7 @@ import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
 import { HighlightText } from './HighlightText'
 import { moduleUrl, openModule } from '../utils/moduleLinks'
+import { useFitPageSize } from '../hooks/useFitPageSize'
 
 interface ReportsSummaryProps {
   inbox: ReportItem[]
@@ -37,6 +38,7 @@ export function ReportsSummary({
   const [activeTab, setActiveTab] = useState<'inbox' | 'sent' | 'all'>('inbox')
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [page, setPage] = useState<number>(1)
+  const rowsRef = useRef<HTMLDivElement>(null)
 
   const currentList = activeTab === 'inbox' ? inbox : activeTab === 'sent' ? sent : all
 
@@ -48,7 +50,11 @@ export function ReportsSummary({
     setExpandedId((prev) => (prev === id ? null : id))
   }
 
-  const pagedReports = currentList.slice((page - 1) * pageSize, page * pageSize)
+  const fitSize = useFitPageSize(rowsRef, currentList.length)
+  const effectivePageSize = Math.max(1, Math.min(pageSize, fitSize))
+  const totalPages = Math.max(1, Math.ceil(currentList.length / effectivePageSize))
+  const safePage = Math.min(page, totalPages)
+  const pagedReports = currentList.slice((safePage - 1) * effectivePageSize, safePage * effectivePageSize)
 
   return (
     <SummaryCard
@@ -64,9 +70,9 @@ export function ReportsSummary({
       }
       footer={
         <CardPagination
-          currentPage={page}
+          currentPage={safePage}
           totalItems={currentList.length}
-          pageSize={pageSize}
+          pageSize={effectivePageSize}
           onPageChange={setPage}
           moduleName="Reports"
           onViewAll={openModule('reports')}
@@ -137,7 +143,7 @@ export function ReportsSummary({
             <span className="col-span-2 text-right">Date</span>
           </div>
 
-          <div className="divide-y divide-[var(--border-color)]/60">
+          <div ref={rowsRef} className="divide-y divide-[var(--border-color)]/60">
             {pagedReports.map((r) => {
               const isExpanded = expandedId === r.id
               const replyCount = r.replies?.length ?? 0
@@ -187,7 +193,17 @@ export function ReportsSummary({
                   </div>
 
                   {isExpanded && (
-                    <div className="mt-2.5 pt-2.5 border-t border-[var(--border-color)]/60 bg-[var(--bg-primary)]/90 p-2.5 rounded text-xs space-y-2">
+                    <div
+                      className="absolute inset-0 z-20 overflow-y-auto rounded border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-xs space-y-2"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setExpandedId(null)}
+                        className="text-[12px] font-mono text-[var(--accent-blue)] hover:underline"
+                      >
+                        ← Back to list
+                      </button>
                       <div>
                         <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Report Message:</span>
                         <div className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[13px]">

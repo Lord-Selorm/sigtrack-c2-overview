@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Siren, MapPin, Clock, User, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react'
 import type { SosHistoryItem, SosStatusFilter } from '../types/overview.types'
 import { formatDate, formatDateTime } from '../utils/formatters'
@@ -8,6 +8,7 @@ import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
 import { HighlightText } from './HighlightText'
 import { moduleUrl, openModule } from '../utils/moduleLinks'
+import { useFitPageSize } from '../hooks/useFitPageSize'
 import { isClosedStatus } from '../utils/analytics'
 
 interface SosHistorySummaryProps {
@@ -53,6 +54,7 @@ export function SosHistorySummary({
 }: SosHistorySummaryProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [page, setPage] = useState<number>(1)
+  const rowsRef = useRef<HTMLDivElement>(null)
 
   const statusCounts = sosHistory.reduce<Record<Exclude<SosStatusFilter, 'all'>, number>>(
     (acc, item) => {
@@ -70,7 +72,11 @@ export function SosHistorySummary({
     setPage(1)
   }, [status, sosHistory.length])
 
-  const pagedSos = displayedSos.slice((page - 1) * pageSize, page * pageSize)
+  const fitSize = useFitPageSize(rowsRef, displayedSos.length)
+  const effectivePageSize = Math.max(1, Math.min(pageSize, fitSize))
+  const totalPages = Math.max(1, Math.ceil(displayedSos.length / effectivePageSize))
+  const safePage = Math.min(page, totalPages)
+  const pagedSos = displayedSos.slice((safePage - 1) * effectivePageSize, safePage * effectivePageSize)
   const tiles = [
     { label: 'TOTAL SOS', value: sosHistory.length, valueClass: 'text-[var(--text-primary)]', border: 'border-[var(--border-color)]' },
     { label: 'ACTIVE', value: activeCount, valueClass: 'text-rose-400', border: 'border-rose-500/30' },
@@ -93,9 +99,9 @@ export function SosHistorySummary({
         : <span className="badge-muted text-[13px] font-mono px-2 py-0.5">{sosHistory.length} records</span>}
       footer={
         <CardPagination
-          currentPage={page}
+          currentPage={safePage}
           totalItems={displayedSos.length}
-          pageSize={pageSize}
+          pageSize={effectivePageSize}
           onPageChange={setPage}
           moduleName="SOS History"
           onViewAll={openModule('sos')}
@@ -148,7 +154,7 @@ export function SosHistorySummary({
             <span className="col-span-2 text-right">Date</span>
           </div>
 
-          <div className="divide-y divide-[var(--border-color)]/60">
+          <div ref={rowsRef} className="divide-y divide-[var(--border-color)]/60">
             {pagedSos.map((sos) => {
               const isExpanded = expandedId === sos.id
               const status = normalizedStatus(sos.status)
@@ -176,7 +182,17 @@ export function SosHistorySummary({
                   </div>
 
                   {isExpanded && (
-                    <div className="mt-2.5 pt-2.5 border-t border-[var(--border-color)]/60 bg-[var(--bg-primary)]/90 p-2.5 rounded text-xs space-y-2">
+                    <div
+                      className="absolute inset-0 z-20 overflow-y-auto rounded border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-xs space-y-2"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setExpandedId(null)}
+                        className="text-[12px] font-mono text-[var(--accent-blue)] hover:underline"
+                      >
+                        ← Back to list
+                      </button>
                       <div>
                         <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1"><AlertCircle size={11} className="text-amber-400" /> SOS Message:</span>
                         <p className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[13px]">{sos.message || sos.incident || 'No message recorded'}</p>
