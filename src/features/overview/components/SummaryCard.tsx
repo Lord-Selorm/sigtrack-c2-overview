@@ -43,7 +43,7 @@ export function SummaryCard({
           <img
             src={logoUrl}
             alt=""
-            className="absolute bottom-1 left-1/2 h-[25%] w-auto -translate-x-1/2 object-contain opacity-[0.10] select-none"
+            className="absolute inset-0 m-auto h-[85%] w-auto object-contain opacity-[0.08] select-none"
           />
         </div>
         <div className="relative z-10 h-full">{children}</div>
