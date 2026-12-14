@@ -43,7 +43,7 @@ export function SummaryCard({
           src={logoUrl}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 m-auto h-[80%] w-auto object-contain opacity-[0.09] select-none"
+          className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-[72%] w-auto -translate-x-1/2 translate-y-[18%] object-contain opacity-[0.07] select-none"
         />
         <div className="relative z-10">{children}</div>
       </div>
