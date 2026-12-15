@@ -16,12 +16,12 @@ interface OverviewDashboardProps {
   onSelect: (section: SectionType) => void
 }
 
-const MODULE_CHIPS: { section: SectionType; label: string; icon: typeof Target; color: string }[] = [
-  { section: 'operations', label: 'Operations', icon: Target, color: 'text-blue-400' },
-  { section: 'logging', label: 'Logs', icon: BookOpen, color: 'text-amber-400' },
-  { section: 'reports', label: 'Reports', icon: Mail, color: 'text-violet-400' },
-  { section: 'sitrep', label: 'SITREP', icon: FileText, color: 'text-cyan-400' },
-  { section: 'sos', label: 'SOS', icon: Siren, color: 'text-rose-400' },
+const MODULE_CHIPS: { section: SectionType; label: string; name: string; icon: typeof Target; color: string }[] = [
+  { section: 'operations', label: 'Ops', name: 'Operations', icon: Target, color: 'text-blue-400' },
+  { section: 'logging', label: 'Logs', name: 'Incident logs', icon: BookOpen, color: 'text-amber-400' },
+  { section: 'reports', label: 'Rpts', name: 'Reports', icon: Mail, color: 'text-violet-400' },
+  { section: 'sitrep', label: 'SITREP', name: 'SITREP', icon: FileText, color: 'text-cyan-400' },
+  { section: 'sos', label: 'SOS', name: 'SOS history', icon: Siren, color: 'text-rose-400' },
 ]
 
 function Panel({ title, right, className = '', children }: { title: string; right?: ReactNode; className?: string; children: ReactNode }) {
@@ -39,7 +39,7 @@ function Panel({ title, right, className = '', children }: { title: string; righ
 function HBars({ rows }: { rows: { label: string; value: number; bar: string; display?: string }[] }) {
   const max = Math.max(1, ...rows.map((r) => r.value))
   return (
-    <div className="flex h-full flex-col justify-center gap-1">
+    <div data-ov-bars className="flex h-full flex-col justify-center gap-1">
       {rows.map((row) => (
         <div key={row.label} className="flex items-center gap-2">
           <span className="w-[68px] shrink-0 truncate text-[10px] font-mono uppercase tracking-wide text-[var(--text-secondary)]" title={row.label}>
@@ -75,7 +75,7 @@ function ActivityChart({ activity }: { activity: OverviewStats['activity'] }) {
           return (
             <div key={i} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-0.5" title={`${day.label}: ${day.logs} logs, ${day.sitreps} SITREPs`}>
               <span className="text-[10px] font-mono tabular-nums text-[var(--text-muted)]">{total > 0 ? total : ''}</span>
-              <div className="relative w-full max-w-[38px] flex-1 min-h-0">
+              <div className="relative w-full max-w-[44px] flex-1 min-h-0">
                 {day.logs > 0 && (
                   <span
                     className="absolute bottom-0 left-0 right-0 bg-[var(--accent-blue)]"
@@ -113,7 +113,7 @@ function AboutPanel({ counts, onSelect }: { counts: Partial<Record<SectionType, 
       <p className="text-[12px] leading-snug text-[var(--text-secondary)]">
         Counts and charts follow the search, time and date filters at the top. Your command level sets which tabs you see.
       </p>
-      <div data-ov-chips className="mt-auto flex flex-wrap gap-1 pt-1">
+      <div data-ov-chips className="mt-auto hidden xl:flex flex-wrap gap-1 pt-1">
         {MODULE_CHIPS.map((chip) => {
           const Icon = chip.icon
           return (
@@ -121,7 +121,7 @@ function AboutPanel({ counts, onSelect }: { counts: Partial<Record<SectionType, 
               key={chip.section}
               type="button"
               onClick={() => onSelect(chip.section)}
-              title={`Open ${chip.label}`}
+              title={`Open ${chip.name}`}
               className="group flex items-center gap-1 border border-[var(--border-color)] bg-[var(--bg-secondary)] px-1.5 py-1 text-[10px] font-mono uppercase tracking-wide text-[var(--text-secondary)] hover:border-[var(--accent-blue)]/50 hover:text-[var(--text-primary)] transition-colors"
             >
               <Icon size={12} className={chip.color} />
@@ -180,7 +180,7 @@ export function OverviewDashboard({ stats, counts, onSelect }: OverviewDashboard
             ]}
           />
         </Panel>
-        <Panel title="Operations status" className="max-sm:hidden">
+        <Panel title="Operations" className="max-sm:hidden">
           <HBars
             rows={[
               { label: 'Active', value: stats.operations.active, bar: 'bg-emerald-500' },
