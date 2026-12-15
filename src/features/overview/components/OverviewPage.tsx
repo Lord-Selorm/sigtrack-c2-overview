@@ -358,7 +358,7 @@ export function OverviewPage({
                       e.currentTarget.blur()
                     }
                   }}
-                  placeholder="Search all modules (unit, incident, command, location)...  [Ctrl+K]"
+                  placeholder="Search all modules… [Ctrl+K]"
                   className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] text-xs rounded px-3 py-1.5 font-mono placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-blue)]/50"
                 />
                 {view.searchQuery && (
@@ -510,10 +510,11 @@ export function OverviewPage({
           </main>
 
           {/* Footer */}
-          <div className="flex flex-wrap items-center justify-center gap-2 py-1 text-[12px] text-[var(--text-muted)] font-mono border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
+          <div data-footer className="flex flex-wrap items-center justify-center gap-2 py-1 text-[12px] text-[var(--text-muted)] font-mono border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
             <RefreshCw size={10} />
             <span>
-              {view.useMock ? 'Mock feed' : 'Live Firestore sync'} · staging-sigtrackweb · {session.organizationName}
+              {view.useMock ? 'Mock feed' : 'Live Firestore sync'}
+              <span className="hidden sm:inline"> · staging-sigtrackweb</span> · {session.organizationName}
             </span>
             <span className="hidden sm:inline text-amber-400/80">· {CLASSIFICATION_MARKING}</span>
             <span className="hidden md:inline">· last sync {fm(lastSync)}</span>

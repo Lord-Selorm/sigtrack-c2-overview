@@ -31,7 +31,7 @@ export function SectionNavigator({ currentSection, onSectionChange, sections = S
         <ChevronLeft size={18} />
       </button>
 
-      <div className="flex items-center gap-1 bg-[var(--bg-primary)] rounded-lg p-1 overflow-x-auto max-w-full">
+      <div data-tabs-list className="flex items-center gap-1 bg-[var(--bg-primary)] rounded-lg p-1 overflow-x-auto max-w-full">
         {sections.map((section) => {
           const isActive = section.id === currentSection
           return (
@@ -40,6 +40,7 @@ export function SectionNavigator({ currentSection, onSectionChange, sections = S
               type="button"
               onClick={() => onSectionChange(section.id)}
               aria-current={isActive ? 'page' : undefined}
+              data-tab
               className={`px-3 sm:px-4 py-1.5 rounded-md text-[13px] font-bold font-mono transition-all whitespace-nowrap ${
                 isActive
                   ? 'bg-[var(--accent-blue)] text-white shadow'

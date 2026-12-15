@@ -40,7 +40,7 @@ const toneStyles: Record<MetricTone, string> = {
  */
 export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerProps) {
   return (
-    <div className="shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
+    <div data-kpi-bar className="shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
       <div className="flex items-stretch divide-x divide-[var(--border-color)] overflow-x-auto">
         {tiles.map((tile) => {
           const Icon = tile.icon
@@ -67,7 +67,7 @@ export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerP
             >
               <div className="flex items-center gap-1.5 min-w-0">
                 <Icon size={10} className="text-[var(--text-muted)] shrink-0" />
-                <span className="text-[11px] uppercase font-bold tracking-widest text-[var(--text-muted)] font-mono truncate">
+                <span data-kpi-label className="text-[11px] uppercase font-bold tracking-widest text-[var(--text-muted)] font-mono truncate">
                   {tile.label}
                 </span>
               </div>
@@ -84,6 +84,7 @@ export function MetricsBanner({ tiles, activeSection, onSelect }: MetricsBannerP
               </div>
 
               <div
+                data-kpi-note
                 className={`text-[11px] font-mono truncate mt-0.5 ${
                   isEmpty || isLoading ? 'text-[var(--text-muted)]/80' : 'text-[var(--text-muted)]'
                 }`}

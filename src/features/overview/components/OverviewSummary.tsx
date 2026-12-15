@@ -153,8 +153,8 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="text-base font-mono font-bold uppercase tracking-[0.3em] text-[var(--accent-blue)]">Command &amp; control board</span>
-          <span className="h-2 w-2 bg-emerald-500" />
-          <span className="text-base font-mono text-[var(--text-muted)]">live sync</span>
+          <span className="hidden sm:inline-block h-2 w-2 bg-emerald-500" />
+          <span className="hidden sm:inline text-base font-mono text-[var(--text-muted)]">live sync</span>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={prev} className="p-1.5 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors" aria-label="Previous page">
@@ -219,7 +219,7 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
         {page === 1 && (
           <div className="flex flex-col gap-3 flex-1 min-h-0">
             <SectionLabel>Reading the board</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 min-h-0">
+            <div className="grid grid-cols-2 gap-3 flex-1 min-h-0">
               {BOARD.map((item) => (
                 <OverviewCard key={item.key} item={item} onSelect={onSelect} />
               ))}
@@ -246,7 +246,7 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
         {page === 3 && (
           <div className="flex flex-col gap-3 flex-1 min-h-0">
             <SectionLabel>Tools and controls</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 flex-1 min-h-0">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 flex-1 min-h-0">
               {TOOLS.map((item) => (
                 <OverviewCard key={item.key} item={item} onSelect={onSelect} />
               ))}
@@ -262,7 +262,7 @@ export function OverviewSummary({ onSelect, counts }: OverviewSummaryProps) {
         {page === 4 && (
           <div className="flex flex-col gap-3 flex-1 min-h-0">
             <SectionLabel>Quick start</SectionLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 flex-1 min-h-0">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 flex-1 min-h-0">
               {QUICK_START.map((step, i) => {
                 const Icon = step.icon
                 return (

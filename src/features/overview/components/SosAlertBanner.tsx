@@ -28,7 +28,7 @@ export function SosAlertBanner({
   const extra = alerts.length - 1
 
   return (
-    <div className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 px-4 lg:px-6 py-1 bg-rose-600/15 border-b border-rose-500/60">
+    <div data-sos-banner className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 px-4 lg:px-6 py-1 bg-rose-600/15 border-b border-rose-500/60">
       <div className="flex items-center gap-1.5 shrink-0">
         <Siren size={13} className="text-rose-400 animate-pulse" />
         <span className="text-[12px] font-mono font-bold uppercase tracking-widest text-rose-400">
@@ -44,7 +44,7 @@ export function SosAlertBanner({
         )}
       </div>
 
-      <div className="flex items-center gap-x-3 gap-y-1 min-w-0 text-[13px] font-mono">
+      <div data-sos-info className="flex items-center gap-x-3 gap-y-1 min-w-0 text-[13px] font-mono">
         <span className="font-bold text-[var(--text-primary)] truncate max-w-[180px]">
           {alert.personnelName || alert.callSign || 'Unknown personnel'}
         </span>
@@ -65,7 +65,7 @@ export function SosAlertBanner({
         <span className="text-[var(--text-muted)]">{formatAge(alert.createdAt || alert.dateTime)} ago</span>
       </div>
 
-      <div className="ml-auto flex items-center gap-1.5 shrink-0">
+      <div data-sos-actions className="ml-auto flex items-center gap-1.5 shrink-0">
         {extra > 0 && (
           <button
             type="button"

@@ -46,7 +46,7 @@ export function SummaryCard({
             className="absolute inset-0 m-auto h-[85%] w-auto object-contain opacity-[0.08] select-none"
           />
         </div>
-        <div className="relative z-10 h-full">{children}</div>
+        <div className="relative z-10 h-full flex flex-col">{children}</div>
       </div>
 
       {/* Card Footer */}

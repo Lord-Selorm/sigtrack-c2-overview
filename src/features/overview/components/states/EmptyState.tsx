@@ -12,7 +12,7 @@ export function EmptyState({
   onResetFilters,
 }: EmptyStateProps) {
   return (
-    <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center select-none">
+    <div className="flex-1 min-h-0 w-full flex flex-col items-center justify-center p-6 text-center select-none">
       <div className="w-10 h-10 rounded-full bg-[var(--bg-tertiary)]/80 border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] mb-2.5">
         <ShieldAlert size={18} />
       </div>

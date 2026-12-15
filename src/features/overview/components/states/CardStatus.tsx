@@ -2,7 +2,7 @@ import { Loader2, AlertTriangle } from 'lucide-react'
 
 export function CardLoading({ label = 'Syncing live feed…' }: { label?: string }) {
   return (
-    <div className="h-full min-h-[120px] flex flex-col items-center justify-center gap-2 text-[var(--text-muted)]">
+    <div className="flex-1 min-h-[120px] flex flex-col items-center justify-center gap-2 text-[var(--text-muted)]">
       <Loader2 size={18} className="animate-spin text-[var(--accent-blue)]" />
       <span className="text-[12px] font-mono uppercase tracking-widest">{label}</span>
     </div>
@@ -16,7 +16,7 @@ export function CardError({ message = 'Failed to load data' }: { message?: strin
       ? 'Connection lost — Firestore is unreachable. Retrying automatically…'
       : message
   return (
-    <div className="h-full min-h-[120px] flex flex-col items-center justify-center gap-1.5 text-center px-4">
+    <div className="flex-1 min-h-[120px] flex flex-col items-center justify-center gap-1.5 text-center px-4">
       <AlertTriangle size={18} className="text-rose-400" />
       <span className="text-[13px] font-mono text-rose-300 max-w-xs">{friendly}</span>
       {friendly !== message && (

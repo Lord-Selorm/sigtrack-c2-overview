@@ -92,7 +92,7 @@ export function LoggingSummary({
       }
     >
       {/* Severity Filter Pills */}
-      <div className="flex flex-wrap items-center gap-1.5 mb-2.5 font-mono">
+      <div data-card-filters className="flex flex-wrap items-center gap-1.5 mb-2.5 font-mono">
         <button
           type="button"
           onClick={() => setFilterStatus('all')}

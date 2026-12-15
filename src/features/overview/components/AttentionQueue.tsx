@@ -27,7 +27,7 @@ export function AttentionQueue({ items, onSelect }: AttentionQueueProps) {
 
   return (
     <div data-attention-bar className="shrink-0 flex items-stretch gap-2 px-4 lg:px-6 py-1 bg-[var(--bg-secondary)] border-b border-[var(--border-color)] overflow-x-auto">
-      <div className="flex items-center gap-1.5 shrink-0 pr-2 border-r border-[var(--border-color)]">
+      <div data-attention-label className="flex items-center gap-1.5 shrink-0 pr-2 border-r border-[var(--border-color)]">
         {items.some((item) => item.kind === 'sos') ? (
           <Siren size={12} className="text-rose-400" />
         ) : (
@@ -39,7 +39,7 @@ export function AttentionQueue({ items, onSelect }: AttentionQueueProps) {
         <span className="text-[12px] font-mono text-[var(--text-muted)]">{items.length}</span>
       </div>
 
-      <div className="flex items-center gap-1.5 min-w-0">
+      <div data-attention-items className="flex items-center gap-1.5 min-w-0">
         {items.map((item) => {
           const style = kindStyles[item.kind]
           return (
@@ -48,6 +48,7 @@ export function AttentionQueue({ items, onSelect }: AttentionQueueProps) {
               type="button"
               onClick={() => onSelect(item.section)}
               title={`${item.title} · ${item.detail} · ${formatAge(item.at)} ago`}
+              data-attention-chip
               className="group flex items-center gap-1.5 shrink-0 max-w-[320px] border border-[var(--border-color)] bg-[var(--bg-primary)] pl-1.5 pr-2 py-0.5 hover:border-[var(--accent-blue)]/50 transition-colors"
             >
               <span className={`text-[11px] font-mono font-bold px-1 py-0.5 rounded border ${style.chip}`}>

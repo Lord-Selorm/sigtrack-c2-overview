@@ -82,7 +82,7 @@ export function OperationsSummary({
       }
     >
       {/* Operations totals — one plain line, no stat boxes */}
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5 pb-2 border-b border-[var(--border-color)] font-mono text-[13px]">
+      <div data-card-tags className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5 pb-2 border-b border-[var(--border-color)] font-mono text-[13px]">
         {[
           { label: 'TOTAL', value: operations.length, className: 'text-[var(--text-primary)]' },
           { label: 'ACTIVE', value: active, className: 'text-emerald-400' },

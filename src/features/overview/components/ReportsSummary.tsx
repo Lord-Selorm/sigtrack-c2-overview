@@ -80,7 +80,7 @@ export function ReportsSummary({
       }
     >
       {/* Tab Switcher */}
-      <div className="flex flex-wrap items-center gap-1.5 mb-2.5 border-b border-[var(--border-color)] pb-2 font-mono">
+      <div data-card-filters className="flex flex-wrap items-center gap-1.5 mb-2.5 border-b border-[var(--border-color)] pb-2 font-mono">
         <button
           type="button"
           onClick={() => setActiveTab('inbox')}
@@ -152,6 +152,7 @@ export function ReportsSummary({
               return (
                 <div
                   key={r.id}
+                  data-card-row
                   className={`p-2.5 rounded transition-colors cursor-pointer ${
                     !r.read
                       ? 'bg-purple-500/10 border-l-2 border-l-purple-500 hover:bg-purple-500/15'
