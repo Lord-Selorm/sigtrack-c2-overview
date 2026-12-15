@@ -23,6 +23,7 @@ import { CardLoading } from './states/CardStatus'
 import { ModuleErrorBoundary } from './states/ModuleErrorBoundary'
 import { SectionNavigator } from './SectionNavigator'
 import { OverviewSummary } from './OverviewSummary'
+import type { OverviewStats } from './OverviewDashboard'
 import { PresentationMode } from './presentation/PresentationMode'
 import { PresentationPrint } from './presentation/PresentationPrint'
 import type { PresentationData } from './presentation/presentationData'
@@ -272,8 +273,55 @@ export function OverviewPage({
     [sosHistory.items, logging.items, reports.all, operations.items, allowedSections]
   )
 
-  const presentationData = useMemo<PresentationData>(
-    () => ({
+    const stats = useMemo<OverviewStats>(() => {
+    const logsByDay = dailySeries(logging.items.map((l) => l.createdAt || l.dateTime), 7)
+    const sitrepsByDay = dailySeries(sitrep.items.map((s) => s.createdAt || s.dateTime), 7)
+    const activity = logsByDay.map((logs, i) => {
+      const day = new Date()
+      day.setHours(0, 0, 0, 0)
+      day.setDate(day.getDate() - (6 - i))
+      return {
+        label: day.toLocaleDateString('en-GB', { weekday: 'short' }),
+        logs,
+        sitreps: sitrepsByDay[i] ?? 0,
+      }
+    })
+    const countOps = (status: string) =>
+      operations.items.filter((o) => String(o.status ?? '').toLowerCase() === status).length
+    const countPrecedence = (precedence: string) =>
+      logging.items.filter((l) => String(l.precedence ?? '').toLowerCase() === precedence).length
+    const flash = countPrecedence('flash')
+    const immediate = countPrecedence('immediate')
+    const priority = countPrecedence('priority')
+    const countSos = (status: string) =>
+      sosHistory.items.filter((s) => String(s.status ?? '').toLowerCase() === status).length
+
+    return {
+      operations: {
+        active: countOps('active'),
+        dormant: countOps('dormant'),
+        completed: countOps('completed'),
+        internal: operations.internal,
+        external: operations.external,
+      },
+      severity: {
+        high: logging.statusCounts.high ?? 0,
+        medium: logging.statusCounts.medium ?? 0,
+        low: logging.statusCounts.low ?? 0,
+        pending: logging.statusCounts.pending ?? 0,
+      },
+      precedence: {
+        flash,
+        immediate,
+        priority,
+        routine: Math.max(0, logging.items.length - flash - immediate - priority),
+      },
+      sos: { active: countSos('active'), resolved: countSos('resolved'), cancelled: countSos('cancelled') },
+      activity,
+    }
+  }, [operations.items, operations.internal, operations.external, logging.items, logging.statusCounts, sitrep.items, sosHistory.items])
+
+  const presentationData = useMemo<PresentationData>(() => ({
       organizationName: session.organizationName,
       teamName: session.teamName,
       levelName: session.levelName,
@@ -441,6 +489,7 @@ export function OverviewPage({
               {view.section === 'overview' && (
                 <OverviewSummary
                   onSelect={view.setSection}
+                  stats={stats}
                   counts={{
                     operations: operations.items.length,
                     logging: logging.items.length,
