@@ -20,6 +20,8 @@ interface OperationsSummaryProps {
   isFiltered?: boolean
   pageSize?: number
   searchQuery?: string
+  lastSyncedAt?: Date | null
+  onRetry?: () => void
 }
 
 const statusBadgeClasses: Record<string, string> = {
@@ -39,6 +41,8 @@ export function OperationsSummary({
   isFiltered = false,
   pageSize = 10,
   searchQuery = '',
+  lastSyncedAt,
+  onRetry,
 }: OperationsSummaryProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [page, setPage] = useState<number>(1)
@@ -53,7 +57,7 @@ export function OperationsSummary({
   }
 
   const unitsOf = (op: OperationItem) =>
-    Array.from(new Set([...op.comdUnit, ...(op.comdUnitTeamNames ?? [])].filter(Boolean)))
+    Array.from(new Set([...(op.comdUnit ?? []), ...(op.comdUnitTeamNames ?? [])].filter(Boolean)))
 
   const fitSize = useFitPageSize(rowsRef, operations.length)
   const effectivePageSize = Math.max(1, Math.min(pageSize, fitSize))
@@ -66,6 +70,7 @@ export function OperationsSummary({
       title="Operations (Registry)"
       icon={Target}
       accentColor="text-amber-400"
+      lastSyncedAt={lastSyncedAt}
       badge={
         active > 0 ? (
           <span className="badge-normal text-[13px] font-mono px-2 py-0.5">{active} active</span>
@@ -102,7 +107,7 @@ export function OperationsSummary({
       {isLoading ? (
         <CardLoading label="Syncing operations…" />
       ) : error ? (
-        <CardError message={error} />
+        <CardError message={error} onRetry={onRetry} />
       ) : operations.length === 0 ? (
         <EmptyState
           message={isFiltered ? 'No matching operations' : 'No operations registered'}

@@ -18,7 +18,7 @@ function parseSosStatus(value: string | null): SosStatusFilter {
  * Shareable view state. Filters, section and mock mode live in the URL so a
  * staff officer can send a colleague exactly the view they are looking at.
  */
-export function useOverviewUrlState(fallbackSection: SectionType, initialMock = false) {
+export function useOverviewUrlState(fallbackSection: SectionType) {
   const [params, setParams] = useSearchParams()
 
   const [searchQuery, setSearchQuery] = useState(params.get('q') ?? '')
@@ -29,7 +29,6 @@ export function useOverviewUrlState(fallbackSection: SectionType, initialMock = 
   })
   const [section, setSection] = useState<SectionType>(parseSection(params.get('section')) ?? fallbackSection)
   const [sosStatus, setSosStatus] = useState<SosStatusFilter>(parseSosStatus(params.get('status')))
-  const [useMock, setUseMock] = useState(params.get('mock') === '1' || (initialMock && !params.has('mock')))
 
   useEffect(() => {
     const next = new URLSearchParams()
@@ -41,12 +40,11 @@ export function useOverviewUrlState(fallbackSection: SectionType, initialMock = 
     }
     if (section !== fallbackSection) next.set('section', section)
     if (sosStatus !== 'all') next.set('status', sosStatus)
-    if (useMock) next.set('mock', '1')
 
     const nextString = next.toString()
     if (nextString === params.toString()) return
     setParams(next, { replace: true })
-  }, [searchQuery, timeRange, dateRange, section, sosStatus, useMock, fallbackSection, params, setParams])
+  }, [searchQuery, timeRange, dateRange, section, sosStatus, fallbackSection, params, setParams])
 
   const resetFilters = useCallback(() => {
     setSearchQuery('')
@@ -66,8 +64,6 @@ export function useOverviewUrlState(fallbackSection: SectionType, initialMock = 
     setSection,
     sosStatus,
     setSosStatus,
-    useMock,
-    setUseMock,
     resetFilters,
   }
 }

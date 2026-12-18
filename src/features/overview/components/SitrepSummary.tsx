@@ -19,6 +19,8 @@ interface SitrepSummaryProps {
   isFiltered?: boolean
   pageSize?: number
   searchQuery?: string
+  lastSyncedAt?: Date | null
+  onRetry?: () => void
 }
 
 export function SitrepSummary({
@@ -29,6 +31,8 @@ export function SitrepSummary({
   isFiltered = false,
   pageSize = 10,
   searchQuery = '',
+  lastSyncedAt,
+  onRetry,
 }: SitrepSummaryProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [page, setPage] = useState<number>(1)
@@ -54,6 +58,7 @@ export function SitrepSummary({
       title="SITREP (Situation Reports)"
       icon={FileText}
       accentColor="text-sky-400"
+      lastSyncedAt={lastSyncedAt}
       badge={
         sitreps.length > 0 ? (
           <span className="badge-normal text-[13px] font-mono px-2 py-0.5">{sitreps.length} reports</span>
@@ -75,7 +80,7 @@ export function SitrepSummary({
       {isLoading ? (
         <CardLoading label="Syncing SITREPs…" />
       ) : error ? (
-        <CardError message={error} />
+        <CardError message={error} onRetry={onRetry} />
       ) : sitreps.length === 0 ? (
         <EmptyState
           message={isFiltered ? 'No matching SITREPs' : 'No SITREPs filed'}

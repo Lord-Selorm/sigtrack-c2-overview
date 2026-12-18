@@ -21,6 +21,8 @@ interface ReportsSummaryProps {
   isFiltered?: boolean
   pageSize?: number
   searchQuery?: string
+  lastSyncedAt?: Date | null
+  onRetry?: () => void
 }
 
 export function ReportsSummary({
@@ -34,6 +36,8 @@ export function ReportsSummary({
   isFiltered = false,
   pageSize = 10,
   searchQuery = '',
+  lastSyncedAt,
+  onRetry,
 }: ReportsSummaryProps) {
   const [activeTab, setActiveTab] = useState<'inbox' | 'sent' | 'all'>('inbox')
   const [expandedId, setExpandedId] = useState<string | null>(null)
@@ -61,6 +65,7 @@ export function ReportsSummary({
       title="Reports (Correspondence)"
       icon={Mail}
       accentColor="text-purple-400"
+      lastSyncedAt={lastSyncedAt}
       badge={
         unreadCount > 0 ? (
           <span className="badge-warning text-[12px] font-mono px-2 py-0.5">{unreadCount} unread</span>
@@ -127,7 +132,7 @@ export function ReportsSummary({
       {isLoading ? (
         <CardLoading label="Syncing reports…" />
       ) : error ? (
-        <CardError message={error} />
+        <CardError message={error} onRetry={onRetry} />
       ) : currentList.length === 0 ? (
         <EmptyState
           message={activeTab === 'inbox' ? 'Inbox is empty' : activeTab === 'sent' ? 'No sent reports' : 'No correspondence'}

@@ -40,23 +40,25 @@ export function downloadSectionCsv(section: SectionType, data: CsvExportData, no
     case 'operations':
       downloadCsv(
         `sigtrack-operations-${stamp}.csv`,
-        ['Ser', 'Type of Ops', 'Status', 'Op Type', 'Command Units', 'Depl Locations', 'Description', 'Created'],
+        ['Ser', 'Type of Ops', 'Status', 'Op Type', 'Command Units', 'Command Unit Teams', 'Depl Locations', 'Description', 'Created', 'Updated'],
         data.operations.map((o) => [
           o.ser,
           o.typeOfOps,
           o.status,
           o.operationType,
-          o.comdUnit.join('; '),
-          o.deplLoc.join('; '),
+          (o.comdUnit ?? []).join('; '),
+          (o.comdUnitTeamNames ?? []).join('; '),
+          (o.deplLoc ?? []).join('; '),
           o.description,
           o.createdAt,
+          o.updatedAt,
         ])
       )
       break
     case 'logging':
       downloadCsv(
         `sigtrack-incident-logs-${stamp}.csv`,
-        ['Date', 'Precedence', 'Status', 'Command', 'Unit', 'Location', 'Incident', 'Action'],
+        ['Date', 'Precedence', 'Status', 'Command', 'Unit', 'Location', 'Incident', 'Action', 'Operation', "Originator's Ref", 'Sent To', 'Participants', 'Last Updated', 'Attachments'],
         data.battleLogs.map((l) => [
           l.createdAt || l.dateTime,
           l.precedence,
@@ -66,13 +68,19 @@ export function downloadSectionCsv(section: SectionType, data: CsvExportData, no
           l.location,
           l.incident,
           l.action,
+          l.operation ?? '',
+          l.originatorsReference ?? '',
+          (l.sendTo ?? []).join('; '),
+          (l.participants ?? []).join('; '),
+          l.updatedAt ?? '',
+          (l.attachments ?? []).map((a) => a.name).join('; '),
         ])
       )
       break
     case 'reports':
       downloadCsv(
         `sigtrack-reports-${stamp}.csv`,
-        ['Date', 'From', 'To', 'Subject', 'Read', 'Content'],
+        ['Date', 'From', 'To', 'Subject', 'Read', 'Content', 'Images'],
         data.reports.map((r) => [
           r.createdAt,
           r.from || r.originator,
@@ -80,6 +88,7 @@ export function downloadSectionCsv(section: SectionType, data: CsvExportData, no
           r.subject,
           r.read ? 'Yes' : 'No',
           r.content,
+          (r.images ?? []).join('; '),
         ])
       )
       break

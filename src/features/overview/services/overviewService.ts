@@ -23,19 +23,28 @@ const ORG_COLLECTION = 'staging-config'
 
 /** Map Firestore attachment entries to a flat list. */
 function serializeAttachments(value: unknown): LogAttachment[] {
+  if (typeof value === 'string') return value ? [{ name: 'Attachment', url: value }] : []
   if (!Array.isArray(value)) return []
   return value.flatMap((entry) => {
     if (typeof entry === 'string') return entry ? [{ name: 'Attachment', url: entry }] : []
-    if (!entry || typeof entry !== 'object') return []
+    if (typeof entry === 'number' || typeof entry === 'boolean') return [{ name: 'Attachment', url: String(entry) }]
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return []
     const m = entry as Record<string, unknown>
-    const url = serializeValue(m.url) || serializeValue(m.dataUrl) || serializeValue(m.data)
+    const url =
+      serializeValue(m.url) ||
+      serializeValue(m.dataUrl) ||
+      serializeValue(m.data) ||
+      serializeValue(m.downloadURL) ||
+      serializeValue(m.downloadUrl) ||
+      serializeValue(m.src)
     if (!url) return []
-    const name = serializeValue(m.name) || serializeValue(m.fileName) || 'Attachment'
+    const name = serializeValue(m.name) || serializeValue(m.fileName) || serializeValue(m.title) || 'Attachment'
     const size = Number(m.size)
+    const type = serializeValue(m.type) || serializeValue(m.mimeType) || undefined
     return [{
       name,
       url,
-      type: serializeValue(m.type) || undefined,
+      type,
       kind: serializeValue(m.kind) || undefined,
       size: Number.isFinite(size) && size > 0 ? size : undefined,
     }]
@@ -44,13 +53,21 @@ function serializeAttachments(value: unknown): LogAttachment[] {
 
 /** Map a field that holds one or many URL strings. */
 function serializeUrls(value: unknown): string[] {
+  if (typeof value === 'string') return value.trim() ? [value.trim()] : []
   if (!Array.isArray(value)) return []
   return value
     .map((entry) => {
       if (typeof entry === 'string') return entry.trim()
-      if (entry && typeof entry === 'object') {
+      if (typeof entry === 'number' || typeof entry === 'boolean') return String(entry)
+      if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
         const m = entry as Record<string, unknown>
-        return serializeValue(m.url) || serializeValue(m.src)
+        return (
+          serializeValue(m.url) ||
+          serializeValue(m.src) ||
+          serializeValue(m.downloadURL) ||
+          serializeValue(m.downloadUrl) ||
+          serializeValue(m.href)
+        )
       }
       return ''
     })
@@ -59,9 +76,24 @@ function serializeUrls(value: unknown): string[] {
 
 /** A plain string field that may also be an array. */
 function serializeStringList(value: unknown): string[] {
+  if (value === null || value === undefined) return []
   if (Array.isArray(value)) return serializeArray(value)
-  const single = serializeValue(value)
-  return single ? [single] : []
+  if (typeof value === 'string') return value.trim() ? [value.trim()] : []
+  if (typeof value === 'number' || typeof value === 'boolean') return [String(value)]
+  if (typeof value === 'object') {
+    const m = value as Record<string, unknown>
+    // Guard: a single object may carry the value under common keys.
+    const picked =
+      serializeValue(m.url) ||
+      serializeValue(m.id) ||
+      serializeValue(m.value) ||
+      serializeValue(m.name) ||
+      serializeValue(m.title)
+    if (picked) return [picked]
+    const fallback = serializeValue(value)
+    return fallback ? [fallback] : []
+  }
+  return []
 }
 
 /** Query scoped to records belonging to the org (single ref or organisations[] array). */
@@ -78,19 +110,20 @@ function orgScopedQuery(orgId: string, collectionName: string) {
 
 /** Map Firestore doc to SitrepItem */
 function docToSitrep(id: string, data: Record<string, unknown>): SitrepItem {
+  const d = (data ?? {}) as Record<string, unknown>
   return {
     id,
-    organisation: serializeValue(data.organisation),
-    command: serializeValue(data.command),
-    unit: serializeValue(data.unit),
-    location: serializeValue(data.location),
-    incident: serializeValue(data.incident),
-    action: serializeValue(data.action),
-    remark: serializeValue(data.remark),
-    dateTime: serializeDateValue(data.dateTime),
-    createdAt: serializeDateValue(data.createdAt ?? data.dateTime),
-    senderId: serializeValue(data.senderId),
-    info: serializeArray(data.info),
+    organisation: serializeValue(d.organisation),
+    command: serializeValue(d.command),
+    unit: serializeValue(d.unit),
+    location: serializeValue(d.location),
+    incident: serializeValue(d.incident),
+    action: serializeValue(d.action),
+    remark: serializeValue(d.remark),
+    dateTime: serializeDateValue(d.dateTime),
+    createdAt: serializeDateValue(d.createdAt ?? d.dateTime),
+    senderId: serializeValue(d.senderId),
+    info: serializeArray(d.info),
   }
 }
 
@@ -123,20 +156,22 @@ export function subscribeSitreps(
 
 /** Map Firestore doc to OperationItem */
 function docToOperation(id: string, data: Record<string, unknown>): OperationItem {
+  const d = (data ?? {}) as Record<string, unknown>
+  const serRaw = Number(d.ser)
   return {
     id,
-    ser: Number(data.ser) || 0,
-    typeOfOps: serializeValue(data.typeOfOps) || 'Operation',
-    status: serializeValue(data.status) || 'Active',
-    operationType: serializeValue(data.operationType) || 'Internal',
-    comdUnit: serializeArray(data.comdUnit),
-    deplLoc: serializeArray(data.deplLoc),
-    description: serializeValue(data.description),
-    comdUnitTeamIds: serializeArray(data.comdUnitTeamIds),
-    organisation: serializeValue(data.organisation),
-    organisations: serializeArray(data.organisations),
-    createdAt: serializeDateValue(data.createdAt),
-    updatedAt: serializeDateValue(data.updatedAt),
+    ser: Number.isFinite(serRaw) ? serRaw : 0,
+    typeOfOps: serializeValue(d.typeOfOps) || 'Operation',
+    status: serializeValue(d.status) || 'Active',
+    operationType: serializeValue(d.operationType) || 'Internal',
+    comdUnit: serializeStringList(d.comdUnit),
+    deplLoc: serializeStringList(d.deplLoc),
+    description: serializeValue(d.description),
+    comdUnitTeamIds: serializeStringList(d.comdUnitTeamIds),
+    organisation: serializeValue(d.organisation),
+    organisations: serializeArray(d.organisations),
+    createdAt: serializeDateValue(d.createdAt),
+    updatedAt: serializeDateValue(d.updatedAt),
   }
 }
 
@@ -168,30 +203,37 @@ export function subscribeOperations(
 
 /** Map Firestore doc to BattleLogItem */
 function docToBattleLog(id: string, data: Record<string, unknown>): BattleLogItem {
+  const d = (data ?? {}) as Record<string, unknown>
+  const operationRaw = d.operation
+  const originatorsRaw = d.originatorsReference
   return {
     id,
-    command: serializeValue(data.command),
-    unit: serializeValue(data.unit),
-    location: serializeValue(data.location),
-    incident: serializeValue(data.incident),
-    action: serializeValue(data.action),
-    remark: serializeValue(data.remark),
-    status: serializeValue(data.status) || 'pending',
-    precedence: serializeValue(data.precedence) || 'routine',
-    securityClassification: serializeValue(data.securityClassification) || 'Restricted',
-    drafterName: serializeValue(data.drafterName),
-    drafterAppointment: serializeValue(data.drafterAppointment),
-    drafterTel: serializeValue(data.drafterTel),
-    dateTime: serializeValue(data.dateTime),
-    createdAt: serializeDateValue(data.createdAt ?? data.dateTime),
-    updatedAt: serializeDateValue(data.updatedAt),
-    operation: serializeValue(data.operation),
-    originatorsReference: serializeValue(data.originatorsReference),
-    sendTo: serializeStringList(data.sendTo),
-    participants: serializeArray(data.participants),
-    attachments: serializeAttachments(data.attachments),
-    organisation: serializeValue(data.organisation),
-    organisations: serializeArray(data.organisations),
+    command: serializeValue(d.command),
+    unit: serializeValue(d.unit),
+    location: serializeValue(d.location),
+    incident: serializeValue(d.incident),
+    action: serializeValue(d.action),
+    remark: serializeValue(d.remark),
+    status: serializeValue(d.status) || 'pending',
+    precedence: serializeValue(d.precedence) || 'routine',
+    securityClassification: serializeValue(d.securityClassification) || 'Restricted',
+    drafterName: serializeValue(d.drafterName),
+    drafterAppointment: serializeValue(d.drafterAppointment),
+    drafterTel: serializeValue(d.drafterTel),
+    dateTime: serializeValue(d.dateTime),
+    createdAt: serializeDateValue(d.createdAt ?? d.dateTime),
+    updatedAt: serializeDateValue(d.updatedAt),
+    operation: Array.isArray(operationRaw)
+      ? operationRaw.map(serializeValue).filter(Boolean).join(', ')
+      : serializeValue(operationRaw),
+    originatorsReference: Array.isArray(originatorsRaw)
+      ? originatorsRaw.map(serializeValue).filter(Boolean).join(', ')
+      : serializeValue(originatorsRaw),
+    sendTo: serializeStringList(d.sendTo),
+    participants: serializeStringList(d.participants),
+    attachments: serializeAttachments(d.attachments),
+    organisation: serializeValue(d.organisation),
+    organisations: serializeArray(d.organisations),
   }
 }
 
@@ -225,21 +267,43 @@ export function subscribeBattleLogs(
 
 /** Map Firestore doc to ReportItem */
 function docToReport(id: string, data: Record<string, unknown>): ReportItem {
+  const d = (data ?? {}) as Record<string, unknown>
+  const repliesRaw = d.replies
+  const replies = Array.isArray(repliesRaw)
+    ? repliesRaw
+        .filter((r) => r && typeof r === 'object')
+        .map((r) => {
+          const m = r as Record<string, unknown>
+          return {
+            id: serializeValue(m.id) || '',
+            from: serializeValue(m.from) || serializeValue(m.sender) || '',
+            to: serializeValue(m.to),
+            subject: serializeValue(m.subject),
+            content: serializeValue(m.content) || serializeValue(m.message) || '',
+            timestamp: serializeDateValue(m.timestamp ?? m.createdAt ?? m.dateTime),
+          }
+        })
+    : []
   return {
     id,
-    subject: serializeValue(data.subject),
-    content: serializeValue(data.content),
-    from: serializeValue(data.from) || serializeValue(data.originator),
-    originator: serializeValue(data.originator) || serializeValue(data.from),
-    to: Array.isArray(data.to) ? serializeArray(data.to) : serializeValue(data.to),
-    createdAt: serializeDateValue(data.createdAt),
-    read: Boolean(data.read),
-    senderId: serializeValue(data.senderId),
-    info: serializeArray(data.info),
-    images: serializeUrls(data.images),
-    organisation: serializeValue(data.organisation),
-    organisations: serializeArray(data.organisations),
-    replies: Array.isArray(data.replies) ? (data.replies as ReportItem['replies']) : [],
+    subject: serializeValue(d.subject),
+    content: serializeValue(d.content),
+    from: serializeValue(d.from) || serializeValue(d.originator),
+    originator: serializeValue(d.originator) || serializeValue(d.from),
+    to:
+      d.to === null || d.to === undefined
+        ? ''
+        : Array.isArray(d.to)
+          ? serializeArray(d.to)
+          : serializeValue(d.to),
+    createdAt: serializeDateValue(d.createdAt),
+    read: Boolean(d.read),
+    senderId: serializeValue(d.senderId),
+    info: serializeArray(d.info),
+    images: serializeUrls(d.images),
+    organisation: serializeValue(d.organisation),
+    organisations: serializeArray(d.organisations),
+    replies,
   }
 }
 

@@ -3,11 +3,9 @@ import type { DateRangeFilter, SosHistoryItem, TimeRangeFilter } from '../types/
 import { subscribeSosHistory } from '../services/sosHistoryService'
 import { matchesQuery, isWithinTimeRange } from '../utils/filterUtils'
 import { isActiveSos } from '../utils/analytics'
-import { MOCK_SOS_HISTORY } from '@/lib/mockData'
 
 interface UseSosHistorySummaryOptions {
   orgId?: string
-  useMock?: boolean
   searchQuery?: string
   timeRange?: TimeRangeFilter
   dateRange?: DateRangeFilter
@@ -16,29 +14,22 @@ interface UseSosHistorySummaryOptions {
 
 export function useSosHistorySummary({
   orgId,
-  useMock = false,
   searchQuery = '',
   timeRange = 'all',
   dateRange,
   onSosAlert,
 }: UseSosHistorySummaryOptions) {
   const [rawItems, setRawItems] = useState<SosHistoryItem[]>([])
-  const [isLoading, setIsLoading] = useState<boolean>(!useMock)
+  const [isLoading, setIsLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null)
+  const [retryKey, setRetryKey] = useState(0)
+  const retry = () => setRetryKey((k) => k + 1)
   const seenAlertIds = useRef<Set<string>>(new Set())
   const alertCallbackRef = useRef(onSosAlert)
   alertCallbackRef.current = onSosAlert
 
   useEffect(() => {
-    if (useMock) {
-      setRawItems(MOCK_SOS_HISTORY)
-      setLastSyncedAt(new Date())
-      setIsLoading(false)
-      setError(null)
-      return
-    }
-
     if (!orgId) {
       setRawItems([])
       setLastSyncedAt(null)
@@ -63,7 +54,7 @@ export function useSosHistorySummary({
     )
 
     return () => unsubscribe()
-  }, [orgId, useMock])
+  }, [orgId, retryKey])
 
   // Fire onSosAlert once per newly-seen active event whose activation is fresh.
   useEffect(() => {
@@ -113,5 +104,6 @@ export function useSosHistorySummary({
     isLoading,
     error,
     lastSyncedAt,
+    retry,
   }
 }

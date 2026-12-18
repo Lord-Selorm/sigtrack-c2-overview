@@ -19,6 +19,8 @@ interface LoggingSummaryProps {
   isFiltered?: boolean
   pageSize?: number
   searchQuery?: string
+  lastSyncedAt?: Date | null
+  onRetry?: () => void
 }
 
 const statusPillClasses: Record<string, string> = {
@@ -44,6 +46,8 @@ export function LoggingSummary({
   isFiltered = false,
   pageSize = 10,
   searchQuery = '',
+  lastSyncedAt,
+  onRetry,
 }: LoggingSummaryProps) {
   const [filterStatus, setFilterStatus] = useState<string>('all')
   const [expandedId, setExpandedId] = useState<string | null>(null)
@@ -73,6 +77,7 @@ export function LoggingSummary({
       title="Incident Logs (Signal Messaging)"
       icon={BookOpen}
       accentColor="text-emerald-400"
+      lastSyncedAt={lastSyncedAt}
       badge={
         battleLogs.length > 0 ? (
           <span className="badge-normal text-[13px] font-mono px-2 py-0.5">{battleLogs.length} logged</span>
@@ -123,7 +128,7 @@ export function LoggingSummary({
       {isLoading ? (
         <CardLoading label="Syncing signal logs…" />
       ) : error ? (
-        <CardError message={error} />
+        <CardError message={error} onRetry={onRetry} />
       ) : displayedLogs.length === 0 ? (
         <EmptyState
           message={isFiltered ? 'No matching logs' : 'No battle logs recorded'}

@@ -2,13 +2,11 @@ import { useState, useEffect, useMemo } from 'react'
 import type { BattleLogItem, DateRangeFilter, TimeRangeFilter } from '../types/overview.types'
 import { subscribeBattleLogs } from '../services/overviewService'
 import { matchesQuery, isWithinTimeRange } from '../utils/filterUtils'
-import { MOCK_OVERVIEW_DATA } from '@/lib/mockData'
 
 const PRECEDENCE_RANK: Record<string, number> = { flash: 0, immediate: 1, priority: 2, routine: 3 }
 
 interface UseLoggingSummaryOptions {
   orgId?: string
-  useMock?: boolean
   searchQuery?: string
   timeRange?: TimeRangeFilter
   dateRange?: DateRangeFilter
@@ -16,25 +14,18 @@ interface UseLoggingSummaryOptions {
 
 export function useLoggingSummary({
   orgId,
-  useMock = false,
   searchQuery = '',
   timeRange = 'all',
   dateRange,
 }: UseLoggingSummaryOptions) {
   const [rawItems, setRawItems] = useState<BattleLogItem[]>([])
-  const [isLoading, setIsLoading] = useState<boolean>(!useMock)
+  const [isLoading, setIsLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null)
+  const [retryKey, setRetryKey] = useState(0)
+  const retry = () => setRetryKey((k) => k + 1)
 
   useEffect(() => {
-    if (useMock) {
-      setRawItems(MOCK_OVERVIEW_DATA.battleLogs as unknown as BattleLogItem[])
-      setLastSyncedAt(new Date())
-      setIsLoading(false)
-      setError(null)
-      return
-    }
-
     if (!orgId) {
       setRawItems([])
       setLastSyncedAt(null)
@@ -59,7 +50,7 @@ export function useLoggingSummary({
     )
 
     return () => unsubscribe()
-  }, [orgId, useMock])
+  }, [orgId, retryKey])
 
   const filteredItems = useMemo(() => {
     const filtered = rawItems.filter((item) => {
@@ -103,5 +94,6 @@ export function useLoggingSummary({
     isLoading,
     error,
     lastSyncedAt,
+    retry,
   }
 }

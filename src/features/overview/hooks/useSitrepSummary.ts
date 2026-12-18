@@ -2,11 +2,9 @@ import { useState, useEffect, useMemo } from 'react'
 import type { DateRangeFilter, SitrepItem, TimeRangeFilter } from '../types/overview.types'
 import { subscribeSitreps } from '../services/overviewService'
 import { matchesQuery, isWithinTimeRange } from '../utils/filterUtils'
-import { MOCK_OVERVIEW_DATA } from '@/lib/mockData'
 
 interface UseSitrepSummaryOptions {
   orgId?: string
-  useMock?: boolean
   searchQuery?: string
   timeRange?: TimeRangeFilter
   dateRange?: DateRangeFilter
@@ -14,25 +12,18 @@ interface UseSitrepSummaryOptions {
 
 export function useSitrepSummary({
   orgId,
-  useMock = false,
   searchQuery = '',
   timeRange = 'all',
   dateRange,
 }: UseSitrepSummaryOptions) {
   const [rawItems, setRawItems] = useState<SitrepItem[]>([])
-  const [isLoading, setIsLoading] = useState<boolean>(!useMock)
+  const [isLoading, setIsLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null)
+  const [retryKey, setRetryKey] = useState(0)
+  const retry = () => setRetryKey((k) => k + 1)
 
   useEffect(() => {
-    if (useMock) {
-      setRawItems(MOCK_OVERVIEW_DATA.sitreps as SitrepItem[])
-      setLastSyncedAt(new Date())
-      setIsLoading(false)
-      setError(null)
-      return
-    }
-
     if (!orgId) {
       setRawItems([])
       setLastSyncedAt(null)
@@ -57,7 +48,7 @@ export function useSitrepSummary({
     )
 
     return () => unsubscribe()
-  }, [orgId, useMock])
+  }, [orgId, retryKey])
 
   const filteredItems = useMemo(() => {
     return rawItems.filter((item) => {
@@ -83,5 +74,6 @@ export function useSitrepSummary({
     isLoading,
     error,
     lastSyncedAt,
+    retry,
   }
 }

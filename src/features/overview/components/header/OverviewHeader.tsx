@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Wifi, WifiOff, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Database, FlaskConical, Volume2, VolumeX, X } from 'lucide-react'
+import { Wifi, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Volume2, VolumeX, X } from 'lucide-react'
 import type { DateRangeFilter, OrgSession, TimeRangeFilter } from '../../types/overview.types'
 import { getMilitaryDTG } from '../../utils/formatters'
 import { CLASSIFICATION_MARKING, CLASSIFICATION_SHORT } from '../../types/branding'
@@ -10,10 +10,8 @@ export type ThemeMode = 'dark' | 'light'
 interface OverviewHeaderProps {
   session: OrgSession
   lastUpdated: Date | null
-  /** True when streaming live Firestore data (false in mock mode). */
+  /** True when streaming live Firestore data. */
   isLive: boolean
-  useMock: boolean
-  onUseMockChange: (mock: boolean) => void
   timeRange: TimeRangeFilter
   onTimeRangeChange: (v: TimeRangeFilter) => void
   dateRange: DateRangeFilter
@@ -52,8 +50,6 @@ export function OverviewHeader({
   session,
   lastUpdated,
   isLive,
-  useMock,
-  onUseMockChange,
   timeRange,
   onTimeRangeChange,
   dateRange,
@@ -190,21 +186,15 @@ export function OverviewHeader({
 
         <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-xs font-mono">
           <span className={`w-1.5 h-1.5 shrink-0 ${isLive ? 'bg-blue-400' : 'bg-amber-400'}`} />
-          {isLive ? (
-            <span
-              className="text-blue-400 font-semibold text-[13px] flex items-center gap-1"
-              title={lastUpdated ? `Last sync ${lastUpdated.toLocaleTimeString()}` : 'Waiting for first sync…'}
-            >
-              <Wifi size={11} /> LIVE
-              {lastUpdated && (
-                <span className="text-[var(--text-muted)] font-normal hidden sm:inline">· {relativeTime(lastUpdated)}</span>
-              )}
-            </span>
-          ) : (
-            <span className="text-amber-400 font-semibold text-[13px] flex items-center gap-1">
-              <WifiOff size={11} /> MOCK
-            </span>
-          )}
+          <span
+            className="text-blue-400 font-semibold text-[13px] flex items-center gap-1"
+            title={lastUpdated ? `Last sync ${lastUpdated.toLocaleTimeString()}` : 'Waiting for first sync…'}
+          >
+            <Wifi size={11} /> LIVE
+            {lastUpdated && (
+              <span className="text-[var(--text-muted)] font-normal hidden sm:inline">· {relativeTime(lastUpdated)}</span>
+            )}
+          </span>
         </div>
 
         <div className="relative" ref={settingsRef}>
@@ -253,14 +243,8 @@ export function OverviewHeader({
                     <span className="text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)]">
                       LVL {session.levelName}
                     </span>
-                    <span
-                      className={`text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 border ${
-                        isLive
-                          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
-                          : 'border-amber-500/40 bg-amber-500/10 text-amber-400'
-                      }`}
-                    >
-                      {isLive ? 'Live link' : 'Mock feed'}
+                    <span className="text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
+                      Live link
                     </span>
                   </div>
                 </div>
@@ -335,44 +319,6 @@ export function OverviewHeader({
                 </div>
                 <p className="text-[11px] font-mono leading-snug text-[var(--text-muted)] mt-1.5">
                   Repeats every 60s until acknowledged. Set to off for demos.
-                </p>
-              </div>
-
-              {/* Data source */}
-              <div className="px-3 pt-2.5 pb-1.5 border-t border-[var(--border-color)] text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)]">
-                Data source
-              </div>
-              <div className="px-3 pb-3">
-                <div role="radiogroup" aria-label="Data source" className="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={!useMock}
-                    onClick={() => onUseMockChange(false)}
-                    className={`flex items-center justify-center gap-1.5 py-1.5 border text-[13px] font-mono transition-colors ${
-                      !useMock
-                        ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)]/15 text-[var(--accent-blue)] font-bold'
-                        : 'border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50'
-                    }`}
-                  >
-                    <Database size={13} /> Live
-                  </button>
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={useMock}
-                    onClick={() => onUseMockChange(true)}
-                    className={`flex items-center justify-center gap-1.5 py-1.5 border text-[13px] font-mono transition-colors ${
-                      useMock
-                        ? 'border-amber-500/60 bg-amber-500/15 text-amber-400 font-bold'
-                        : 'border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-amber-500/50'
-                    }`}
-                  >
-                    <FlaskConical size={13} /> Mock
-                  </button>
-                </div>
-                <p className="text-[11px] font-mono leading-snug text-[var(--text-muted)] mt-1.5">
-                  Mock shows synthetic training records and is marked across the dashboard.
                 </p>
               </div>
 

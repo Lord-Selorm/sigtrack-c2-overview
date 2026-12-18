@@ -17,7 +17,6 @@ import { OverviewHeader, type ThemeMode } from './header/OverviewHeader'
 import { MetricsBanner, type MetricTile } from './MetricsBanner'
 import { AttentionQueue } from './AttentionQueue'
 import { SosAlertBanner } from './SosAlertBanner'
-import { MockDataBanner } from './MockDataBanner'
 import { FullDashboardSkeleton } from './states/DashboardSkeleton'
 import { CardLoading } from './states/CardStatus'
 import { ModuleErrorBoundary } from './states/ModuleErrorBoundary'
@@ -43,7 +42,6 @@ export interface OverviewPageProps {
   teamName?: string
   levelId?: number
   levelName?: string
-  initialMockMode?: boolean
 }
 
 export function OverviewPage({
@@ -53,7 +51,6 @@ export function OverviewPage({
   teamName,
   levelId,
   levelName,
-  initialMockMode = false,
 }: OverviewPageProps) {
   const [theme, setTheme] = useState<ThemeMode>(() => {
     const saved = localStorage.getItem('sigtrack-theme')
@@ -61,6 +58,17 @@ export function OverviewPage({
   })
   const [isPresenting, setIsPresenting] = useState<boolean>(false)
   const [alarmVolume, setAlarmVolume] = useState<number>(() => getSosAlarmVolume())
+  const [isOnline, setIsOnline] = useState<boolean>(() => (typeof navigator !== 'undefined' ? navigator.onLine : true))
+  useEffect(() => {
+    const on = () => setIsOnline(true)
+    const off = () => setIsOnline(false)
+    window.addEventListener('online', on)
+    window.addEventListener('offline', off)
+    return () => {
+      window.removeEventListener('online', on)
+      window.removeEventListener('offline', off)
+    }
+  }, [])
   const [, setSyncTick] = useState(0)
 
   // Persist immediately so a mute survives a reload and the next re-alert obeys it.
@@ -80,7 +88,7 @@ export function OverviewPage({
   const fallbackSection: SectionType =
     allowedSections.find((section) => section.feature)?.id ?? allowedSections[0]?.id ?? DEFAULT_SECTION
 
-  const view = useOverviewUrlState(fallbackSection, initialMockMode)
+  const view = useOverviewUrlState(fallbackSection)
 
   // Re-render every 5s so the header's last-sync time stays fresh
   useEffect(() => {
@@ -149,7 +157,6 @@ export function OverviewPage({
     reconcile: reconcileSosAlerts,
   } = useSosAlerts()
   const filters = {
-    useMock: view.useMock,
     searchQuery: view.searchQuery,
     timeRange: view.timeRange,
     dateRange: view.dateRange,
@@ -361,9 +368,7 @@ export function OverviewPage({
           <OverviewHeader
             session={session}
             lastUpdated={lastSync}
-            isLive={!view.useMock}
-            useMock={view.useMock}
-            onUseMockChange={view.setUseMock}
+            isLive={true}
             timeRange={view.timeRange}
             onTimeRangeChange={view.setTimeRange}
             dateRange={view.dateRange}
@@ -375,7 +380,12 @@ export function OverviewPage({
             onResetFilters={view.resetFilters}
           />
 
-          {view.useMock && <MockDataBanner onExit={() => view.setUseMock(false)} />}
+          {!isOnline && (
+            <div className="shrink-0 px-4 lg:px-6 py-1.5 bg-rose-500/15 border-b border-rose-500/40 text-rose-300 text-[12px] font-mono flex items-center gap-2">
+              <span className="font-bold uppercase tracking-widest">Offline</span>
+              <span>— no network. Data may be stale; retry when connection returns.</span>
+            </div>
+          )}
 
           {sosAlertQueue.length > 0 && (
             <SosAlertBanner
@@ -501,7 +511,7 @@ export function OverviewPage({
               )}
 
               {view.section === 'sitrep' && (
-                <SitrepSummary sitreps={sitrep.items} isLoading={sitrep.isLoading} error={sitrep.error} isFiltered={false} searchQuery={view.searchQuery} />
+                <SitrepSummary sitreps={sitrep.items} isLoading={sitrep.isLoading} error={sitrep.error} isFiltered={false} searchQuery={view.searchQuery} lastSyncedAt={sitrep.lastSyncedAt} onRetry={sitrep.retry} />
               )}
 
               {view.section === 'operations' && (
@@ -514,6 +524,8 @@ export function OverviewPage({
                   error={operations.error}
                   isFiltered={false}
                   searchQuery={view.searchQuery}
+                  lastSyncedAt={operations.lastSyncedAt}
+                  onRetry={operations.retry}
                 />
               )}
 
@@ -525,6 +537,8 @@ export function OverviewPage({
                   error={logging.error}
                   isFiltered={false}
                   searchQuery={view.searchQuery}
+                  lastSyncedAt={logging.lastSyncedAt}
+                  onRetry={logging.retry}
                 />
               )}
 
@@ -538,6 +552,8 @@ export function OverviewPage({
                   error={reports.error}
                   isFiltered={false}
                   searchQuery={view.searchQuery}
+                  lastSyncedAt={reports.lastSyncedAt}
+                  onRetry={reports.retry}
                 />
               )}
 
@@ -550,6 +566,8 @@ export function OverviewPage({
                   error={sosHistory.error}
                   isFiltered={false}
                   searchQuery={view.searchQuery}
+                  lastSyncedAt={sosHistory.lastSyncedAt}
+                  onRetry={sosHistory.retry}
                   status={view.sosStatus}
                   onStatusChange={view.setSosStatus}
                 />
@@ -562,7 +580,7 @@ export function OverviewPage({
           <div data-footer className="flex flex-wrap items-center justify-center gap-2 py-1 text-[12px] text-[var(--text-muted)] font-mono border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
             <RefreshCw size={10} />
             <span>
-              {view.useMock ? 'Mock feed' : 'Live Firestore sync'}
+              Live Firestore sync
               <span className="hidden sm:inline"> · staging-sigtrackweb</span> · {session.organizationName}
             </span>
             <span className="hidden sm:inline text-amber-400/80">· {CLASSIFICATION_MARKING}</span>

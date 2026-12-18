@@ -7,6 +7,7 @@ interface SummaryCardProps {
   icon: LucideIcon
   accentColor?: string
   badge?: ReactNode
+  lastSyncedAt?: Date | null
   children?: ReactNode
   footer?: ReactNode
 }
@@ -16,6 +17,7 @@ export function SummaryCard({
   icon: Icon,
   accentColor = 'text-blue-400',
   badge,
+  lastSyncedAt,
   children,
   footer,
 }: SummaryCardProps) {
@@ -32,6 +34,11 @@ export function SummaryCard({
           </span>
         </div>
         <div className="flex items-center gap-2 shrink-0">
+          {lastSyncedAt !== undefined && (
+            <span className="text-[10px] font-mono text-[var(--text-muted)]" title="Last synced from Firebase">
+              sync {lastSyncedAt ? lastSyncedAt.toLocaleTimeString() : '…'}
+            </span>
+          )}
           {badge}
         </div>
       </div>

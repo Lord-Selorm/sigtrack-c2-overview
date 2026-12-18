@@ -2,11 +2,9 @@ import { useState, useEffect, useMemo } from 'react'
 import type { DateRangeFilter, OperationItem, TimeRangeFilter } from '../types/overview.types'
 import { subscribeOperations } from '../services/overviewService'
 import { matchesQuery, isWithinTimeRange } from '../utils/filterUtils'
-import { MOCK_OVERVIEW_DATA } from '@/lib/mockData'
 
 interface UseOperationsSummaryOptions {
   orgId?: string
-  useMock?: boolean
   searchQuery?: string
   timeRange?: TimeRangeFilter
   dateRange?: DateRangeFilter
@@ -14,25 +12,18 @@ interface UseOperationsSummaryOptions {
 
 export function useOperationsSummary({
   orgId,
-  useMock = false,
   searchQuery = '',
   timeRange = 'all',
   dateRange,
 }: UseOperationsSummaryOptions) {
   const [rawItems, setRawItems] = useState<OperationItem[]>([])
-  const [isLoading, setIsLoading] = useState<boolean>(!useMock)
+  const [isLoading, setIsLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null)
+  const [retryKey, setRetryKey] = useState(0)
+  const retry = () => setRetryKey((k) => k + 1)
 
   useEffect(() => {
-    if (useMock) {
-      setRawItems(MOCK_OVERVIEW_DATA.operations.all as unknown as OperationItem[])
-      setLastSyncedAt(new Date())
-      setIsLoading(false)
-      setError(null)
-      return
-    }
-
     if (!orgId) {
       setRawItems([])
       setLastSyncedAt(null)
@@ -57,7 +48,7 @@ export function useOperationsSummary({
     )
 
     return () => unsubscribe()
-  }, [orgId, useMock])
+  }, [orgId, retryKey])
 
   const filteredItems = useMemo(() => {
     return rawItems.filter((item) => {
@@ -95,5 +86,6 @@ export function useOperationsSummary({
     isLoading,
     error,
     lastSyncedAt,
+    retry,
   }
 }

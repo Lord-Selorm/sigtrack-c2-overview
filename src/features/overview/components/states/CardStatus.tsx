@@ -9,7 +9,7 @@ export function CardLoading({ label = 'Syncing live feed…' }: { label?: string
   )
 }
 
-export function CardError({ message = 'Failed to load data' }: { message?: string }) {
+export function CardError({ message = 'Failed to load data', onRetry }: { message?: string; onRetry?: () => void }) {
   const friendly = /permission|insufficient/i.test(message)
     ? 'Firestore permission denied — check security rules for this collection.'
     : /unavailable|network|timeout|offline/i.test(message)
@@ -23,6 +23,15 @@ export function CardError({ message = 'Failed to load data' }: { message?: strin
         <span className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-widest break-all max-w-xs">
           {message}
         </span>
+      )}
+      {onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-2 text-[12px] font-mono text-[var(--accent-blue)] hover:underline"
+        >
+          Retry
+        </button>
       )}
     </div>
   )

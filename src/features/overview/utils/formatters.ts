@@ -43,9 +43,15 @@ export function serializeValue(value: unknown): string {
   if (typeof value === 'number' || typeof value === 'boolean') return String(value)
   if (value instanceof Date) return isNaN(value.getTime()) ? '' : value.toISOString()
   if (typeof value === 'object') {
-    const c = value as { path?: string; id?: string }
+    const c = value as { path?: string; id?: string; name?: unknown; teamName?: unknown; title?: unknown; label?: unknown; displayName?: unknown }
     if (typeof c.path === 'string') return c.path
     if (typeof c.id === 'string') return c.id
+    // Guard: oddly typed fields may carry a display name instead of an id.
+    for (const key of ['name', 'teamName', 'title', 'label', 'displayName'] as const) {
+      const v = c[key]
+      if (typeof v === 'string' && v.trim()) return v.trim()
+      if (typeof v === 'number' || typeof v === 'boolean') return String(v)
+    }
   }
   return ''
 }

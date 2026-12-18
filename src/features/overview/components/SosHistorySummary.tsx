@@ -21,6 +21,8 @@ interface SosHistorySummaryProps {
   isFiltered?: boolean
   pageSize?: number
   searchQuery?: string
+  lastSyncedAt?: Date | null
+  onRetry?: () => void
   /** Status pill selection — owned by the URL state so shared links keep it. */
   status: SosStatusFilter
   onStatusChange: (status: SosStatusFilter) => void
@@ -49,6 +51,8 @@ export function SosHistorySummary({
   isFiltered = false,
   pageSize = 10,
   searchQuery = '',
+  lastSyncedAt,
+  onRetry,
   status,
   onStatusChange,
 }: SosHistorySummaryProps) {
@@ -94,6 +98,7 @@ export function SosHistorySummary({
       title="SOS History"
       icon={Siren}
       accentColor="text-rose-400"
+      lastSyncedAt={lastSyncedAt}
       badge={activeCount > 0
         ? <span className="badge-danger text-[13px] font-mono px-2 py-0.5">{activeCount} active</span>
         : <span className="badge-muted text-[13px] font-mono px-2 py-0.5">{sosHistory.length} records</span>}
@@ -137,7 +142,7 @@ export function SosHistorySummary({
       {isLoading ? (
         <CardLoading label="Monitoring SOS beacons…" />
       ) : error ? (
-        <CardError message={error} />
+        <CardError message={error} onRetry={onRetry} />
       ) : displayedSos.length === 0 ? (
         <EmptyState
           message={isFiltered ? 'No matching SOS records' : 'No SOS history recorded'}
