@@ -223,7 +223,7 @@ export function LoggingSummary({
                         <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1">
                           <AlertCircle size={11} className="text-amber-400" /> Full Incident:
                         </span>
-                        <p className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[13px]">
+                        <p className="text-[var(--text-primary)] whitespace-pre-line mt-1 bg-[var(--bg-tertiary)] p-2 rounded text-[13px] max-h-24 overflow-y-auto">
                           {log.incident || 'None recorded'}
                         </p>
                       </div>
@@ -231,7 +231,7 @@ export function LoggingSummary({
                       {log.action && (
                         <div>
                           <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Action Taken:</span>
-                          <p className="text-emerald-400 mt-0.5 text-[13px]">{log.action}</p>
+                          <p className="text-emerald-400 mt-0.5 text-[13px] max-h-20 overflow-y-auto">{log.action}</p>
                         </div>
                       )}
 
