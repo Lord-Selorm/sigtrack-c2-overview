@@ -1,6 +1,5 @@
 import {
   collection,
-  doc,
   onSnapshot,
   or,
   query,
@@ -36,13 +35,15 @@ export function subscribeSosHistory(
   onChange: (items: SosHistoryItem[]) => void,
   onError?: (err: Error) => void
 ): Unsubscribe {
-  const orgRef = doc(db, 'staging-config', orgId)
+  // staging-SOS stores organisations as plain strings like 'staging-config/<id>',
+  // not as DocumentReference values.
+  const orgPath = `staging-config/${orgId}`
   return onSnapshot(
     query(
       collection(db, SOS_COLLECTION),
       or(
-        where('organisation', '==', orgRef),
-        where('organisations', 'array-contains', orgRef)
+        where('organisation', '==', orgPath),
+        where('organisations', 'array-contains', orgPath)
       )
     ),
     (snap) => {
