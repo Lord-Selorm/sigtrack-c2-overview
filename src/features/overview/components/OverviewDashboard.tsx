@@ -76,11 +76,11 @@ function ActivityChart({ activity }: { activity: OverviewStats['activity'] }) {
 
 function AboutPanel() {
   return (
-    <section data-ov-about className="relative flex min-h-0 flex-col gap-1.5 border border-[var(--border-color)] bg-[var(--bg-primary)] p-3 pl-4 lg:col-span-2">
+    <section data-ov-about className="relative flex min-h-0 flex-col gap-2 border border-[var(--border-color)] bg-[var(--bg-primary)] p-4 pl-5 lg:col-span-2">
       <span className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--accent-blue)]" />
-      <h2 className="text-[20px] font-bold uppercase tracking-[0.16em] text-[var(--text-primary)]">What is this?</h2>
-      <p className="text-[14px] leading-snug text-[var(--text-secondary)]">
-        This board shows five kinds of records: operations, incident logs, reports, SITREPs and SOS alerts.
+      <h1 className="text-[26px] font-bold uppercase tracking-[0.12em] text-[var(--text-primary)] leading-tight">SigTrak C2 Overview</h1>
+      <p className="text-[18px] font-bold leading-snug text-[var(--text-primary)]">
+        SigTrak C2 tracks operations, incidents, reports, SITREPs and SOS alerts for command and control.
       </p>
       <p className="text-[14px] leading-snug text-[var(--text-secondary)]">
         The chart shows the count for the last 7 days. Use the tabs and filters at the top to open and change the lists.
