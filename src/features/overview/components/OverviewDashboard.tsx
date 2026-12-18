@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowRight, BookOpen, FileText, Mail, Siren, Target } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { SectionType } from '../types/section'
 
 export interface OverviewStats {
@@ -12,17 +12,8 @@ export interface OverviewStats {
 
 interface OverviewDashboardProps {
   stats: OverviewStats
-  counts: Partial<Record<SectionType, number>>
   onSelect: (section: SectionType) => void
 }
-
-const MODULE_CHIPS: { section: SectionType; label: string; name: string; icon: typeof Target; color: string }[] = [
-  { section: 'operations', label: 'Ops', name: 'Operations', icon: Target, color: 'text-blue-400' },
-  { section: 'logging', label: 'Logs', name: 'Incident logs', icon: BookOpen, color: 'text-amber-400' },
-  { section: 'reports', label: 'Rpts', name: 'Reports', icon: Mail, color: 'text-violet-400' },
-  { section: 'sitrep', label: 'SITREP', name: 'SITREP', icon: FileText, color: 'text-cyan-400' },
-  { section: 'sos', label: 'SOS', name: 'SOS history', icon: Siren, color: 'text-rose-400' },
-]
 
 function Panel({ title, right, className = '', children }: { title: string; right?: ReactNode; className?: string; children: ReactNode }) {
   return (
@@ -33,25 +24,6 @@ function Panel({ title, right, className = '', children }: { title: string; righ
       </header>
       <div className="flex-1 min-h-0 px-3 py-1.5">{children}</div>
     </section>
-  )
-}
-
-function HBars({ rows }: { rows: { label: string; value: number; bar: string; display?: string }[] }) {
-  const max = Math.max(1, ...rows.map((r) => r.value))
-  return (
-    <div data-ov-bars className="flex h-full flex-col justify-center gap-1">
-      {rows.map((row) => (
-        <div key={row.label} className="flex items-center gap-2">
-          <span className="w-[68px] shrink-0 truncate text-[10px] font-mono uppercase tracking-wide text-[var(--text-secondary)]" title={row.label}>
-            {row.label}
-          </span>
-          <span className="h-2 flex-1 bg-[var(--bg-tertiary)]">
-            <span className={`block h-full ${row.bar}`} style={{ width: `${row.value === 0 ? 0 : Math.max(4, (row.value / max) * 100)}%` }} />
-          </span>
-          <span className="w-6 shrink-0 text-right text-[11px] font-mono font-bold tabular-nums text-[var(--text-primary)]">{row.display ?? row.value}</span>
-        </div>
-      ))}
-    </div>
   )
 }
 
@@ -102,48 +74,28 @@ function ActivityChart({ activity }: { activity: OverviewStats['activity'] }) {
   )
 }
 
-function AboutPanel({ counts, onSelect }: { counts: Partial<Record<SectionType, number>>; onSelect: (section: SectionType) => void }) {
+function AboutPanel() {
   return (
     <section data-ov-about className="relative flex min-h-0 flex-col gap-1.5 border border-[var(--border-color)] bg-[var(--bg-primary)] p-3 pl-4 lg:col-span-2">
       <span className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--accent-blue)]" />
-      <h2 className="text-[18px] font-bold uppercase tracking-[0.16em] text-[var(--text-primary)]">SigTrak C2</h2>
-      <p className="text-[12px] leading-snug text-[var(--text-secondary)]">
-        Command and control board for five field records: operations, incident logs, reports, SITREPs and SOS alerts.
+      <h2 className="text-[20px] font-bold uppercase tracking-[0.16em] text-[var(--text-primary)]">What is this?</h2>
+      <p className="text-[14px] leading-snug text-[var(--text-secondary)]">
+        This board shows five kinds of records: operations, incident logs, reports, SITREPs and SOS alerts.
       </p>
-      <p className="text-[12px] leading-snug text-[var(--text-secondary)]">
-        Counts and charts follow the search, time and date filters at the top. Your command level sets which tabs you see.
+      <p className="text-[14px] leading-snug text-[var(--text-secondary)]">
+        The chart shows the count for the last 7 days. Use the tabs and filters at the top to open and change the lists.
       </p>
-      <div data-ov-chips className="mt-auto hidden xl:flex flex-wrap gap-1 pt-1">
-        {MODULE_CHIPS.map((chip) => {
-          const Icon = chip.icon
-          return (
-            <button
-              key={chip.section}
-              type="button"
-              onClick={() => onSelect(chip.section)}
-              title={`Open ${chip.name}`}
-              className="group flex items-center gap-1 border border-[var(--border-color)] bg-[var(--bg-secondary)] px-1.5 py-1 text-[10px] font-mono uppercase tracking-wide text-[var(--text-secondary)] hover:border-[var(--accent-blue)]/50 hover:text-[var(--text-primary)] transition-colors"
-            >
-              <Icon size={12} className={chip.color} />
-              {chip.label}
-              {counts[chip.section] !== undefined && (
-                <span className="font-bold text-[var(--text-primary)]">{counts[chip.section]}</span>
-              )}
-            </button>
-          )
-        })}
-      </div>
     </section>
   )
 }
 
-export function OverviewDashboard({ stats, counts, onSelect }: OverviewDashboardProps) {
+export function OverviewDashboard({ stats, onSelect }: OverviewDashboardProps) {
   return (
     <div className="flex flex-1 min-h-0 flex-col gap-3">
-      <div data-ov-row1 className="grid grid-cols-1 lg:grid-cols-5 gap-3 flex-[3] min-h-0">
-        <AboutPanel counts={counts} onSelect={onSelect} />
+      <div data-ov-row1 className="grid grid-cols-1 lg:grid-cols-5 gap-3 flex-1 min-h-0">
+        <AboutPanel />
         <Panel
-          title="Record activity · last 7 days"
+          title="Activity last 7 days"
           className="lg:col-span-3"
           right={
             <button
@@ -159,47 +111,6 @@ export function OverviewDashboard({ stats, counts, onSelect }: OverviewDashboard
         </Panel>
       </div>
 
-      <div data-ov-row2 className="grid grid-cols-2 lg:grid-cols-4 gap-3 flex-[2] min-h-0">
-        <Panel title="Incident severity">
-          <HBars
-            rows={[
-              { label: 'High', value: stats.severity.high, bar: 'bg-rose-500' },
-              { label: 'Medium', value: stats.severity.medium, bar: 'bg-amber-500' },
-              { label: 'Low', value: stats.severity.low, bar: 'bg-emerald-500' },
-              { label: 'Pending', value: stats.severity.pending, bar: 'bg-slate-400' },
-            ]}
-          />
-        </Panel>
-        <Panel title="Signal precedence" className="max-sm:hidden">
-          <HBars
-            rows={[
-              { label: 'Flash', value: stats.precedence.flash, bar: 'bg-rose-500' },
-              { label: 'Immediate', value: stats.precedence.immediate, bar: 'bg-amber-500' },
-              { label: 'Priority', value: stats.precedence.priority, bar: 'bg-[var(--accent-blue)]' },
-              { label: 'Routine', value: stats.precedence.routine, bar: 'bg-slate-400' },
-            ]}
-          />
-        </Panel>
-        <Panel title="Operations" className="max-sm:hidden">
-          <HBars
-            rows={[
-              { label: 'Active', value: stats.operations.active, bar: 'bg-emerald-500' },
-              { label: 'Dormant', value: stats.operations.dormant, bar: 'bg-amber-500' },
-              { label: 'Internal', value: stats.operations.internal, bar: 'bg-[var(--accent-blue)]' },
-              { label: 'External', value: stats.operations.external, bar: 'bg-violet-500' },
-            ]}
-          />
-        </Panel>
-        <Panel title="SOS alerts">
-          <HBars
-            rows={[
-              { label: 'Active', value: stats.sos.active, bar: 'bg-rose-500' },
-              { label: 'Resolved', value: stats.sos.resolved, bar: 'bg-emerald-500' },
-              { label: 'Cancelled', value: stats.sos.cancelled, bar: 'bg-slate-400' },
-            ]}
-          />
-        </Panel>
-      </div>
     </div>
   )
 }

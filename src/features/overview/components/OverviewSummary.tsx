@@ -92,28 +92,28 @@ function OverviewCard({
       {...(clickable
         ? { type: 'button' as const, onClick: () => onSelect(item.section as SectionType), title: `Open ${item.title}` }
         : {})}
-      className={`group text-left flex flex-col p-4 border border-[var(--border-color)] border-l-4 ${accent.split(' ')[1]} bg-[var(--bg-primary)] transition-colors h-full ${
+      className={`group text-left flex flex-col gap-1.5 border border-[var(--border-color)] bg-[var(--bg-primary)] p-3 transition-colors h-full ${
         clickable ? 'hover:bg-[var(--bg-tertiary)] cursor-pointer' : ''
       }`}
     >
-      <div className="flex items-center gap-3">
-        <Icon size={34} className={accent.split(' ')[0]} />
-        <span className="text-xl font-bold font-mono uppercase tracking-widest text-[var(--text-primary)] flex-1">{item.title}</span>
+      <div className="flex items-center gap-2 border-b border-[var(--border-color)] pb-1.5">
+        <Icon size={12} className={accent.split(' ')[0]} />
+        <span className="text-[12px] font-mono font-bold uppercase tracking-[0.18em] text-[var(--text-primary)] flex-1">{item.title}</span>
         {typeof count === 'number' && (
-          <span className="text-4xl font-bold font-mono tabular-nums text-[var(--text-primary)]">{count}</span>
+          <span className="text-[13px] font-mono font-bold tabular-nums text-[var(--text-primary)]">{count}</span>
         )}
-        {clickable && <ArrowRight size={24} className="text-[var(--text-muted)] group-hover:text-[var(--accent-blue)] transition-colors" />}
+        {clickable && <ArrowRight size={12} className="text-[var(--text-muted)] group-hover:text-[var(--accent-blue)] transition-colors" />}
       </div>
-      <p className="mt-3 text-lg leading-relaxed text-[var(--text-secondary)] flex-1">{item.text}</p>
+      <p className="text-[12px] leading-snug text-[var(--text-secondary)] flex-1">{item.text}</p>
     </Wrapper>
   )
 }
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2">
       <span className="h-px flex-1 bg-[var(--border-color)]" />
-      <span className="text-lg font-mono font-bold uppercase tracking-[0.3em] text-[var(--text-muted)]">{children}</span>
+      <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">{children}</span>
       <span className="h-px flex-1 bg-[var(--border-color)]" />
     </div>
   )
@@ -126,40 +126,40 @@ export function OverviewSummary({ onSelect, counts, stats }: OverviewSummaryProp
   const next = () => setPage((p) => (p + 1) % total)
 
   return (
-    <div className="overview-board h-full overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-color)] p-4 flex flex-col gap-3 overview-page-enter">
+    <div className="overview-board h-full overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-color)] p-3 flex flex-col gap-2 overview-page-enter">
       {/* Header + pagination */}
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="text-base font-mono font-bold uppercase tracking-[0.3em] text-[var(--accent-blue)]">Command &amp; control board</span>
-          <span className="hidden sm:inline-block h-2 w-2 bg-emerald-500" />
-          <span className="hidden sm:inline text-base font-mono text-[var(--text-muted)]">live sync</span>
+        <div className="flex items-center gap-2">
+          <span className="text-[12px] font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent-blue)]">Command &amp; control board</span>
+          <span className="hidden sm:inline-block h-1.5 w-1.5 bg-emerald-500" />
+          <span className="hidden sm:inline text-[11px] font-mono text-[var(--text-muted)]">live sync</span>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={prev} className="p-1.5 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors" aria-label="Previous page">
-            <ChevronLeft size={28} />
+                    <button onClick={prev} className="p-1 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors" aria-label="Previous page">
+            <ChevronLeft size={14} />
           </button>
           <div className="flex items-center gap-1.5">
             {PAGE_TITLES.map((t, i) => (
               <button
                 key={t}
                 onClick={() => setPage(i)}
-                className={`h-2.5 transition-all ${i === page ? 'w-6 bg-[var(--accent-blue)]' : 'w-2.5 bg-[var(--border-color)] hover:bg-[var(--text-muted)]'}`}
+                className={`h-1.5 transition-all ${i === page ? 'w-4 bg-[var(--accent-blue)]' : 'w-1.5 bg-[var(--border-color)] hover:bg-[var(--text-muted)]'}`}
                 aria-label={t}
               />
             ))}
           </div>
-          <button onClick={next} className="p-1.5 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors" aria-label="Next page">
-            <ChevronRight size={28} />
+          <button onClick={next} className="p-1 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] transition-colors" aria-label="Next page">
+            <ChevronRight size={14} />
           </button>
-          <span className="text-base font-mono text-[var(--text-muted)] tabular-nums ml-2">{page + 1} / {total}</span>
+          <span className="text-[11px] font-mono text-[var(--text-muted)] tabular-nums ml-1">{page + 1} / {total}</span>
         </div>
       </div>
 
-      <div className="text-2xl font-bold uppercase tracking-widest text-[var(--text-primary)]">{PAGE_TITLES[page]}</div>
+      <div className="text-[18px] font-bold uppercase tracking-[0.16em] text-[var(--text-primary)]">{PAGE_TITLES[page]}</div>
 
       {/* Page content */}
       <div key={page} className="overview-page-enter flex-1 min-h-0 flex flex-col gap-3">
-        {page === 0 && <OverviewDashboard stats={stats} counts={counts ?? {}} onSelect={onSelect} />}
+        {page === 0 &&                 <OverviewDashboard stats={stats} onSelect={onSelect} />}
 
         {page === 1 && (
           <div className="flex flex-col gap-3 flex-1 min-h-0">
@@ -196,7 +196,7 @@ export function OverviewSummary({ onSelect, counts, stats }: OverviewSummaryProp
                 <OverviewCard key={item.key} item={item} onSelect={onSelect} />
               ))}
             </div>
-            <div className="pt-2 border-t border-[var(--border-color)] text-base font-mono text-[var(--text-muted)] flex flex-wrap gap-x-4 gap-y-1">
+            <div className="pt-1.5 border-t border-[var(--border-color)] text-[11px] font-mono text-[var(--text-muted)] flex flex-wrap gap-x-3 gap-y-1">
               <span>Shortcuts: Ctrl+K or / to search</span>
               <span>Esc to clear the search</span>
               <span>← → to move between tabs</span>
@@ -212,10 +212,10 @@ export function OverviewSummary({ onSelect, counts, stats }: OverviewSummaryProp
                 const Icon = step.icon
                 return (
                   <div key={i} className="flex items-start gap-3 p-4 border border-[var(--border-color)] bg-[var(--bg-primary)] h-full">
-                    <span className="flex items-center justify-center h-9 w-9 shrink-0 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 text-lg font-mono font-bold text-[var(--accent-blue)]">{i + 1}</span>
+                    <span className="flex items-center justify-center h-5 w-5 shrink-0 border border-[var(--accent-blue)]/40 bg-[var(--accent-blue)]/10 text-[11px] font-mono font-bold text-[var(--accent-blue)]">{i + 1}</span>
                     <div className="flex items-center gap-2 flex-1">
-                      <Icon size={20} className="text-[var(--text-muted)] shrink-0" />
-                      <p className="text-base leading-snug text-[var(--text-secondary)]">{step.text}</p>
+                      <Icon size={12} className="text-[var(--text-muted)] shrink-0" />
+                      <p className="text-[12px] leading-snug text-[var(--text-secondary)]">{step.text}</p>
                     </div>
                   </div>
                 )
