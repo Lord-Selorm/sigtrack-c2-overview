@@ -52,6 +52,9 @@ export function OperationsSummary({
     setExpandedId((prev) => (prev === id ? null : id))
   }
 
+  const unitsOf = (op: OperationItem) =>
+    Array.from(new Set([...op.comdUnit, ...(op.comdUnitTeamNames ?? [])].filter(Boolean)))
+
   const fitSize = useFitPageSize(rowsRef, operations.length)
   const effectivePageSize = Math.max(1, Math.min(pageSize, fitSize))
   const totalPages = Math.max(1, Math.ceil(operations.length / effectivePageSize))
@@ -127,6 +130,7 @@ export function OperationsSummary({
               const isExpanded = expandedId === op.id
               const serial = op.ser || (safePage - 1) * effectivePageSize + idx + 1
               const recordUrl = moduleUrl('operations', op.id)
+              const units = unitsOf(op)
 
               return (
                 <div
@@ -158,8 +162,8 @@ export function OperationsSummary({
                       <div className="text-[13px] text-[var(--text-secondary)] truncate">
                         <HighlightText
                           text={
-                            op.comdUnit.length > 0
-                              ? op.comdUnit.slice(0, 2).join(', ')
+                            units.length > 0
+                              ? units.slice(0, 2).join(', ')
                               : op.deplLoc.length > 0
                               ? op.deplLoc.slice(0, 2).join(', ')
                               : '—'
@@ -205,7 +209,7 @@ export function OperationsSummary({
                             Command / Units:
                           </span>
                           <p className="text-[var(--text-secondary)] text-[13px] mt-0.5">
-                            {op.comdUnit.length > 0 ? op.comdUnit.join(', ') : 'None assigned'}
+                            {units.length > 0 ? units.join(', ') : 'None assigned'}
                           </p>
                         </div>
                         <div>

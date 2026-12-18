@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
-import { BookOpen, AlertCircle, Clock, MapPin, Shield, ChevronDown, ChevronUp } from 'lucide-react'
+import { BookOpen, AlertCircle, Clock, MapPin, Shield, ChevronDown, ChevronUp, Paperclip } from 'lucide-react'
 import type { BattleLogItem } from '../types/overview.types'
-import { formatDate } from '../utils/formatters'
+import { formatDate, formatDateTime } from '../utils/formatters'
 import { SummaryCard } from './SummaryCard'
 import { EmptyState } from './states/EmptyState'
 import { CardLoading, CardError } from './states/CardStatus'
@@ -180,8 +180,15 @@ export function LoggingSummary({
                       )}
                     </div>
 
-                    <div className="sm:col-span-3 text-[var(--text-secondary)] truncate text-[13px]">
-                      <HighlightText text={log.incident || log.action || '—'} query={searchQuery} />
+                    <div className="sm:col-span-3 min-w-0 flex items-center gap-1 text-[var(--text-secondary)] text-[13px]">
+                      <span className="truncate">
+                        <HighlightText text={log.incident || log.action || '—'} query={searchQuery} />
+                      </span>
+                      {log.attachments && log.attachments.length > 0 && (
+                        <span className="shrink-0 inline-flex items-center gap-0.5 text-[var(--text-muted)] text-[11px]" title={`${log.attachments.length} attachment(s)`}>
+                          <Paperclip size={10} /> {log.attachments.length}
+                        </span>
+                      )}
                     </div>
 
                     <div className="sm:col-span-2 flex items-center justify-end gap-1.5 text-[var(--text-muted)] text-[12px]">
@@ -228,6 +235,52 @@ export function LoggingSummary({
                         {log.drafterName && <div><span className="text-[var(--text-muted)] uppercase">Drafter:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.drafterName}</span></div>}
                         {log.drafterTel && <div><span className="text-[var(--text-muted)] uppercase">Tel:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.drafterTel}</span></div>}
                       </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 pt-1 border-t border-[var(--border-color)]/40 text-[12px]">
+                        {log.operation && <div><span className="text-[var(--text-muted)] uppercase">Operation:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.operation}</span></div>}
+                        {log.originatorsReference && <div><span className="text-[var(--text-muted)] uppercase">Originator&apos;s Ref:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.originatorsReference}</span></div>}
+                        {log.sendTo && log.sendTo.length > 0 && <div><span className="text-[var(--text-muted)] uppercase">Sent to:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.sendTo.join(', ')}</span></div>}
+                        {log.participants && log.participants.length > 0 && <div><span className="text-[var(--text-muted)] uppercase">Participants:</span> <span className="text-[var(--text-secondary)] font-semibold">{log.participants.join(', ')}</span></div>}
+                        {log.updatedAt && <div><span className="text-[var(--text-muted)] uppercase">Last updated:</span> <span className="text-[var(--text-secondary)] font-semibold">{formatDateTime(log.updatedAt)}</span></div>}
+                      </div>
+
+                      {log.attachments && log.attachments.length > 0 && (
+                        <div className="pt-1 border-t border-[var(--border-color)]/40">
+                          <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center gap-1">
+                            <Paperclip size={11} className="text-[var(--text-muted)]" /> Attachments ({log.attachments.length})
+                          </span>
+                          <div className="mt-1 flex flex-wrap items-center gap-2">
+                            {log.attachments.map((file, idx) => {
+                              const isImage = Boolean(file.type?.startsWith('image/')) || file.url.startsWith('data:image/')
+                              const linkProps = file.url.startsWith('data:')
+                                ? { download: file.name }
+                                : { target: '_blank', rel: 'noreferrer' }
+                              return isImage ? (
+                                <a
+                                  key={idx}
+                                  href={file.url}
+                                  {...linkProps}
+                                  title={file.name}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="block border border-[var(--border-color)] hover:border-[var(--accent-blue)] transition-colors"
+                                >
+                                  <img src={file.url} alt={file.name} className="h-16 w-16 object-cover" />
+                                </a>
+                              ) : (
+                                <a
+                                  key={idx}
+                                  href={file.url}
+                                  {...linkProps}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="flex items-center gap-1 text-[12px] font-mono text-[var(--accent-blue)] hover:underline"
+                                >
+                                  <Paperclip size={10} /> {file.name}
+                                </a>
+                              )
+                            })}
+                          </div>
+                        </div>
+                      )}
 
                       {recordUrl && (
                         <a

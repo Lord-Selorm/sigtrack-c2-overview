@@ -223,6 +223,27 @@ export function ReportsSummary({
                         )}
                       </div>
 
+                      {r.images && r.images.length > 0 && (
+                        <div className="pt-2 border-t border-[var(--border-color)]/40">
+                          <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Images ({r.images.length}):</span>
+                          <div className="mt-1 flex flex-wrap items-center gap-2">
+                            {r.images.map((url, idx) => (
+                              <a
+                                key={idx}
+                                href={url}
+                                target="_blank"
+                                rel="noreferrer"
+                                title={`Report image ${idx + 1}`}
+                                onClick={(e) => e.stopPropagation()}
+                                className="block border border-[var(--border-color)] hover:border-[var(--accent-blue)] transition-colors"
+                              >
+                                <img src={url} alt={`Report image ${idx + 1}`} className="h-20 w-20 object-cover" loading="lazy" />
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
                       {replyCount > 0 && (
                         <div className="pt-2 border-t border-[var(--border-color)]/40 space-y-1">
                           <span className="text-[12px] font-bold text-[var(--text-muted)] uppercase tracking-wider">Replies ({replyCount}):</span>

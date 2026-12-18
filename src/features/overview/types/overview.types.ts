@@ -40,6 +40,8 @@ export interface OperationItem {
   comdUnit: string[]
   deplLoc: string[]
   description: string
+  comdUnitTeamIds?: string[]
+  comdUnitTeamNames?: string[]
   organisation: string
   organisations: string[]
   createdAt: string
@@ -59,6 +61,14 @@ export interface OperationsSummaryData {
 export type LogStatus = 'low' | 'medium' | 'high' | 'pending' | string
 export type LogPrecedence = 'routine' | 'priority' | 'immediate' | 'flash' | string
 
+export interface LogAttachment {
+  name: string
+  url: string
+  type?: string
+  kind?: string
+  size?: number
+}
+
 export interface BattleLogItem {
   id: string
   command: string
@@ -75,7 +85,12 @@ export interface BattleLogItem {
   drafterTel?: string
   dateTime: string
   createdAt: string
+  updatedAt?: string
   operation?: string
+  originatorsReference?: string
+  sendTo?: string[]
+  participants?: string[]
+  attachments?: LogAttachment[]
   organisation: string
   organisations: string[]
 }
@@ -109,6 +124,7 @@ export interface ReportItem {
   content: string
   read: boolean
   senderId?: string
+  images?: string[]
   createdAt: string
   replies?: ReportReply[]
 }

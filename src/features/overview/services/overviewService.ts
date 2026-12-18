@@ -14,11 +14,55 @@ import type {
   SitrepItem,
   OperationItem,
   BattleLogItem,
+  LogAttachment,
   ReportItem,
 } from '../types/overview.types'
 
 // Org docs live in staging-config; records reference them via DocumentReference.
 const ORG_COLLECTION = 'staging-config'
+
+/** Map Firestore attachment entries to a flat list. */
+function serializeAttachments(value: unknown): LogAttachment[] {
+  if (!Array.isArray(value)) return []
+  return value.flatMap((entry) => {
+    if (typeof entry === 'string') return entry ? [{ name: 'Attachment', url: entry }] : []
+    if (!entry || typeof entry !== 'object') return []
+    const m = entry as Record<string, unknown>
+    const url = serializeValue(m.url) || serializeValue(m.dataUrl) || serializeValue(m.data)
+    if (!url) return []
+    const name = serializeValue(m.name) || serializeValue(m.fileName) || 'Attachment'
+    const size = Number(m.size)
+    return [{
+      name,
+      url,
+      type: serializeValue(m.type) || undefined,
+      kind: serializeValue(m.kind) || undefined,
+      size: Number.isFinite(size) && size > 0 ? size : undefined,
+    }]
+  })
+}
+
+/** Map a field that holds one or many URL strings. */
+function serializeUrls(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .map((entry) => {
+      if (typeof entry === 'string') return entry.trim()
+      if (entry && typeof entry === 'object') {
+        const m = entry as Record<string, unknown>
+        return serializeValue(m.url) || serializeValue(m.src)
+      }
+      return ''
+    })
+    .filter(Boolean)
+}
+
+/** A plain string field that may also be an array. */
+function serializeStringList(value: unknown): string[] {
+  if (Array.isArray(value)) return serializeArray(value)
+  const single = serializeValue(value)
+  return single ? [single] : []
+}
 
 /** Query scoped to records belonging to the org (single ref or organisations[] array). */
 function orgScopedQuery(orgId: string, collectionName: string) {
@@ -88,6 +132,7 @@ function docToOperation(id: string, data: Record<string, unknown>): OperationIte
     comdUnit: serializeArray(data.comdUnit),
     deplLoc: serializeArray(data.deplLoc),
     description: serializeValue(data.description),
+    comdUnitTeamIds: serializeArray(data.comdUnitTeamIds),
     organisation: serializeValue(data.organisation),
     organisations: serializeArray(data.organisations),
     createdAt: serializeDateValue(data.createdAt),
@@ -103,9 +148,16 @@ export function subscribeOperations(
 ): Unsubscribe {
   return onSnapshot(
     orgScopedQuery(orgId, 'staging-operations'),
-    (snap) => {
+    async (snap) => {
+      const directory = await getTeamDirectory()
       const items = snap.docs
-        .map((d) => docToOperation(d.id, d.data() as Record<string, unknown>))
+        .map((d) => {
+          const op = docToOperation(d.id, d.data() as Record<string, unknown>)
+          return {
+            ...op,
+            comdUnitTeamNames: (op.comdUnitTeamIds ?? []).map((id) => resolveTeamName(id, directory)),
+          }
+        })
         .filter((op) => matchesOrg(op.organisation, orgId) || arrayContainsOrg(op.organisations, orgId))
         .sort((a, b) => a.ser - b.ser)
       onChange(items)
@@ -132,6 +184,12 @@ function docToBattleLog(id: string, data: Record<string, unknown>): BattleLogIte
     drafterTel: serializeValue(data.drafterTel),
     dateTime: serializeValue(data.dateTime),
     createdAt: serializeDateValue(data.createdAt ?? data.dateTime),
+    updatedAt: serializeDateValue(data.updatedAt),
+    operation: serializeValue(data.operation),
+    originatorsReference: serializeValue(data.originatorsReference),
+    sendTo: serializeStringList(data.sendTo),
+    participants: serializeArray(data.participants),
+    attachments: serializeAttachments(data.attachments),
     organisation: serializeValue(data.organisation),
     organisations: serializeArray(data.organisations),
   }
@@ -154,6 +212,7 @@ export function subscribeBattleLogs(
             ...item,
             command: resolveTeamName(item.command, directory),
             unit: resolveTeamName(item.unit, directory),
+            participants: (item.participants ?? []).map((id) => resolveTeamName(id, directory)),
           }
         })
         .filter((l) => matchesOrg(l.organisation, orgId) || arrayContainsOrg(l.organisations, orgId))
@@ -177,6 +236,7 @@ function docToReport(id: string, data: Record<string, unknown>): ReportItem {
     read: Boolean(data.read),
     senderId: serializeValue(data.senderId),
     info: serializeArray(data.info),
+    images: serializeUrls(data.images),
     organisation: serializeValue(data.organisation),
     organisations: serializeArray(data.organisations),
     replies: Array.isArray(data.replies) ? (data.replies as ReportItem['replies']) : [],
