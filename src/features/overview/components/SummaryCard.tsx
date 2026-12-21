@@ -22,14 +22,12 @@ export function SummaryCard({
   footer,
 }: SummaryCardProps) {
   return (
-    <div className="bg-[var(--bg-secondary)] border border-[var(--border-color)] overflow-hidden flex flex-col h-full">
-      {/* Card Header — matches real SigTrack panel headers */}
-      <div data-card-head className={`flex items-center justify-between gap-2 px-4 py-3 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/60 shrink-0`}>
+    <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] overflow-hidden flex flex-col h-full shadow-xl shadow-black/10">
+      {/* Card Header — same plain title bar as the main SigTrak module panels */}
+      <div data-card-head className={`flex items-center justify-between gap-2 px-5 py-3 border-b border-[var(--border-color)] shrink-0`}>
         <div className="flex items-center gap-2 min-w-0">
-          {/* Accent left bar */}
-          <div className={`w-0.5 h-4 rounded-full bg-current ${accentColor} shrink-0`} />
-          <Icon size={14} className={`${accentColor} shrink-0`} />
-          <span className={`text-[13px] font-bold font-mono uppercase tracking-widest truncate ${accentColor}`}>
+          <Icon size={16} className={`${accentColor} shrink-0`} />
+          <span className="text-[16px] font-semibold text-[var(--text-primary)] truncate">
             {title}
           </span>
         </div>
@@ -44,7 +42,7 @@ export function SummaryCard({
       </div>
 
       {/* Card Body — never scrolls; pages of rows are sized to fit */}
-      <div className="relative flex-1 min-h-0 overflow-hidden p-4" data-card-body>
+      <div className="relative flex-1 min-h-0 overflow-hidden p-5" data-card-body>
         {/* In-card watermark — clipped so it never adds scroll to the card */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
           <img

@@ -5,15 +5,15 @@
 @layer base {
   :root {
     /* Dark mode (default) */
-    --bg-primary: #0D1521;
-    --bg-secondary: #111827;
+    --bg-primary: #0B1220;
+    --bg-secondary: #0F172A;
     --bg-tertiary: #1E293B;
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
     --border-color: #1E293B;
-    --accent-blue: #3b82f6;
-    --accent-blue-hover: #2563eb;
+    --accent-blue: #0EA5E9;
+    --accent-blue-hover: #0284C7;
     --accent-amber: #f59e0b;
     --accent-emerald: #10b981;
     --accent-rose: #f43f5e;

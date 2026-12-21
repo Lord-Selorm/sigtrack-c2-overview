@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
-import { Siren, MapPin, Clock, User, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react'
+import { Siren, MapPin, Clock, User, AlertCircle, Shield, ChevronDown, ChevronUp } from 'lucide-react'
 import type { SosHistoryItem, SosStatusFilter } from '../types/overview.types'
 import { formatDate, formatDateTime } from '../utils/formatters'
 import { SummaryCard } from './SummaryCard'
+import { StatStrip } from './StatStrip'
 import { EmptyState } from './states/EmptyState'
 import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
@@ -81,11 +82,6 @@ export function SosHistorySummary({
   const totalPages = Math.max(1, Math.ceil(displayedSos.length / effectivePageSize))
   const safePage = Math.min(page, totalPages)
   const pagedSos = displayedSos.slice((safePage - 1) * effectivePageSize, safePage * effectivePageSize)
-  const tiles = [
-    { label: 'TOTAL SOS', value: sosHistory.length, valueClass: 'text-[var(--text-primary)]', border: 'border-[var(--border-color)]' },
-    { label: 'ACTIVE', value: activeCount, valueClass: 'text-rose-400', border: 'border-rose-500/30' },
-    { label: 'RESOLVED', value: resolvedCount, valueClass: 'text-emerald-400', border: 'border-emerald-500/30' },
-  ]
   const filters = [
     { id: 'all' as const, label: 'All', count: sosHistory.length },
     { id: 'active' as const, label: 'Active', count: statusCounts.active },
@@ -113,13 +109,14 @@ export function SosHistorySummary({
         />
       }
     >
-      <div data-card-tags className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5 pb-2 border-b border-[var(--border-color)] font-mono text-[13px]">
-        {tiles.map((tile) => (
-          <span key={tile.label} className="flex items-baseline gap-1">
-            <span className={`font-bold ${tile.valueClass}`}>{tile.value}</span>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">{tile.label}</span>
-          </span>
-        ))}
+      <div data-card-tags>
+        <StatStrip
+          items={[
+            { label: 'TOTAL SOS', value: sosHistory.length, icon: <Siren size={15} />, tone: 'text-sky-400' },
+            { label: 'ACTIVE', value: activeCount, icon: <AlertCircle size={15} />, tone: 'text-rose-400' },
+            { label: 'RESOLVED', value: resolvedCount, icon: <Shield size={15} />, tone: 'text-emerald-400' },
+          ]}
+        />
       </div>
 
       <div data-card-filters className="flex flex-wrap items-center gap-1.5 mb-2.5 font-mono">

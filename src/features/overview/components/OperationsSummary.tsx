@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
-import { Target, MapPin, Shield, Layers, ChevronDown, ChevronUp } from 'lucide-react'
+import { Target, MapPin, Shield, Layers, Globe, Activity, ChevronDown, ChevronUp } from 'lucide-react'
 import type { OperationItem } from '../types/overview.types'
 import { SummaryCard } from './SummaryCard'
+import { StatStrip } from './StatStrip'
 import { EmptyState } from './states/EmptyState'
 import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
@@ -89,19 +90,15 @@ export function OperationsSummary({
         />
       }
     >
-      {/* Operations totals — one plain line, no stat boxes */}
-      <div data-card-tags className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5 pb-2 border-b border-[var(--border-color)] font-mono text-[13px]">
-        {[
-          { label: 'TOTAL', value: operations.length, className: 'text-[var(--text-primary)]' },
-          { label: 'ACTIVE', value: active, className: 'text-emerald-400' },
-          { label: 'INTERNAL', value: internal, className: 'text-sky-400' },
-          { label: 'EXTERNAL', value: external, className: 'text-amber-400' },
-        ].map((stat) => (
-          <span key={stat.label} className="flex items-baseline gap-1">
-            <span className={`font-bold ${stat.className}`}>{stat.value}</span>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">{stat.label}</span>
-          </span>
-        ))}
+      <div data-card-tags>
+        <StatStrip
+          items={[
+            { label: 'TOTAL OPS', value: operations.length, icon: <Layers size={15} />, tone: 'text-sky-400' },
+            { label: 'ACTIVE', value: active, icon: <Activity size={15} />, tone: 'text-emerald-400' },
+            { label: 'INTERNAL', value: internal, icon: <Shield size={15} />, tone: 'text-sky-400' },
+            { label: 'EXTERNAL', value: external, icon: <Globe size={15} />, tone: 'text-amber-400' },
+          ]}
+        />
       </div>
 
       {isLoading ? (

@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
-import { FileText, MapPin, Shield, ChevronDown, ChevronUp } from 'lucide-react'
+import { FileText, MapPin, Shield, Clock, ChevronDown, ChevronUp } from 'lucide-react'
 import type { SitrepItem } from '../types/overview.types'
 import { formatDateTimeOrRaw } from '../utils/formatters'
 import { parseSitrepMessage } from '../utils/sitrepParser'
 import { SummaryCard } from './SummaryCard'
+import { StatStrip } from './StatStrip'
 import { EmptyState } from './states/EmptyState'
 import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
@@ -52,6 +53,12 @@ export function SitrepSummary({
   const totalPages = Math.max(1, Math.ceil(sitreps.length / effectivePageSize))
   const safePage = Math.min(page, totalPages)
   const displayedSitreps = sitreps.slice((safePage - 1) * effectivePageSize, safePage * effectivePageSize)
+  const todayKey = new Date().toDateString()
+  const todayCount = sitreps.filter((s) => {
+    const d = s.createdAt || s.dateTime
+    return d ? new Date(d).toDateString() === todayKey : false
+  }).length
+  const unitCount = new Set(sitreps.map((s) => s.unit).filter(Boolean)).size
 
   return (
     <SummaryCard
@@ -77,6 +84,16 @@ export function SitrepSummary({
         />
       }
     >
+      <div data-card-tags>
+        <StatStrip
+          items={[
+            { label: 'TOTAL SITREPS', value: sitreps.length, icon: <FileText size={15} />, tone: 'text-sky-400' },
+            { label: 'TODAY', value: todayCount, icon: <Clock size={15} />, tone: 'text-cyan-400' },
+            { label: 'UNITS', value: unitCount, icon: <Shield size={15} />, tone: 'text-emerald-400' },
+          ]}
+        />
+      </div>
+
       {isLoading ? (
         <CardLoading label="Syncing SITREPs…" />
       ) : error ? (

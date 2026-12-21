@@ -1,10 +1,10 @@
 import { useState, useEffect, useMemo, lazy, Suspense } from 'react'
-import { RefreshCw, Download, MonitorPlay, FileText, Target, BookOpen, Mail, Siren } from 'lucide-react'
+import { RefreshCw, Download, MonitorPlay } from 'lucide-react'
 import { useAuthSession } from '@/hooks/useAuthSession'
 import type { OrgSession } from '../types/overview.types'
 import { SECTIONS, DEFAULT_SECTION, type SectionMeta, type SectionType } from '../types/section'
 import { CLASSIFICATION_MARKING } from '../types/branding'
-import { buildAttention, compactMix, dailySeries, isActiveSos } from '../utils/analytics'
+import { isActiveSos } from '../utils/analytics'
 import { useOverviewUrlState } from '../hooks/useOverviewUrlState'
 import { useSosAlerts } from '../hooks/useSosAlerts'
 import { useSitrepSummary } from '../hooks/useSitrepSummary'
@@ -14,15 +14,12 @@ import { useReportsSummary } from '../hooks/useReportsSummary'
 import { useSosHistorySummary } from '../hooks/useSosHistorySummary'
 
 import { OverviewHeader, type ThemeMode } from './header/OverviewHeader'
-import { MetricsBanner, type MetricTile } from './MetricsBanner'
-import { AttentionQueue } from './AttentionQueue'
 import { SosAlertBanner } from './SosAlertBanner'
 import { FullDashboardSkeleton } from './states/DashboardSkeleton'
 import { CardLoading } from './states/CardStatus'
 import { ModuleErrorBoundary } from './states/ModuleErrorBoundary'
 import { SectionNavigator } from './SectionNavigator'
 import { OverviewSummary } from './OverviewSummary'
-import type { OverviewStats } from './OverviewDashboard'
 import { PresentationMode } from './presentation/PresentationMode'
 import { PresentationPrint } from './presentation/PresentationPrint'
 import type { PresentationData } from './presentation/presentationData'
@@ -181,153 +178,6 @@ export function OverviewPage({
     .filter((d): d is Date => d !== null)
     .reduce<Date | null>((max, d) => (max === null || d > max ? d : max), null)
 
-  // ─── Derived analytics ────────────────────────────────────────────────────
-  // Values and notes follow the active search + time range (the hooks expose
-  // the filtered sets).
-  const metrics = useMemo<MetricTile[]>(() => {
-    const filteredSitrepToday = dailySeries(sitrep.items.map((s) => s.createdAt || s.dateTime))
-    const sitrepToday = filteredSitrepToday[filteredSitrepToday.length - 1] ?? 0
-    const high = logging.statusCounts.high ?? 0
-    const unread = reports.unreadCount
-    const activeSos = sosHistory.activeCount
-
-    // A tile knows why it has no number: still syncing, or loaded and empty.
-    const stateOf = (isLoading: boolean, count: number) =>
-      isLoading ? 'loading' as const : count === 0 ? 'empty' as const : 'ok' as const
-
-    return [
-      {
-        id: 'operations',
-        label: 'OPERATIONS',
-        value: operations.items.length,
-        note: `${operations.active} active · ${operations.external} external`,
-        tone: 'warn',
-        icon: Target,
-        state: stateOf(operations.isLoading, operations.items.length),
-      },
-      {
-        id: 'logging',
-        label: 'INCIDENT LOGS',
-        value: logging.items.length,
-        note: high > 0 ? compactMix(logging.statusCounts, [['high', 'H'], ['medium', 'M'], ['low', 'L']]) || 'no severity' : 'no high severity',
-        tone: high > 0 ? 'danger' : 'success',
-        icon: BookOpen,
-        alert: high > 0,
-        state: stateOf(logging.isLoading, logging.items.length),
-      },
-      {
-        id: 'reports',
-        label: 'REPORTS',
-        value: reports.all.length,
-        note: unread > 0 ? `${unread} unread` : 'all read',
-        tone: unread > 0 ? 'info' : 'neutral',
-        icon: Mail,
-        alert: unread > 0,
-        state: stateOf(reports.isLoading, reports.all.length),
-      },
-      {
-        id: 'sitrep',
-        label: 'SITREPS',
-        value: sitrep.items.length,
-        note: `${sitrepToday} today`,
-        tone: 'info',
-        icon: FileText,
-        state: stateOf(sitrep.isLoading, sitrep.items.length),
-      },
-      {
-        id: 'sos',
-        label: 'SOS ALERTS',
-        value: sosHistory.items.length,
-        note: activeSos > 0 ? `${activeSos} active` : 'none active',
-        tone: activeSos > 0 ? 'danger' : 'neutral',
-        icon: Siren,
-        alert: activeSos > 0,
-        state: stateOf(sosHistory.isLoading, sosHistory.items.length),
-      },
-    ]
-  }, [
-    logging.items,
-    logging.statusCounts,
-    logging.isLoading,
-    sitrep.items,
-    sitrep.isLoading,
-    operations.items,
-    operations.active,
-    operations.external,
-    operations.isLoading,
-    reports.all,
-    reports.unreadCount,
-    reports.isLoading,
-    sosHistory.items,
-    sosHistory.activeCount,
-    sosHistory.isLoading,
-  ])
-
-  // KPI tiles obey the same level privileges as the navigator
-  const visibleMetrics = useMemo(
-    () => metrics.filter((tile) => allowedSections.some((section) => section.id === tile.id)),
-    [metrics, allowedSections]
-  )
-
-  const attention = useMemo(
-    () =>
-      buildAttention({
-        sos: sosHistory.items,
-        logs: logging.items,
-        reports: reports.all,
-        operations: operations.items,
-      }).filter((item) => allowedSections.some((section) => section.id === item.section)),
-    [sosHistory.items, logging.items, reports.all, operations.items, allowedSections]
-  )
-
-    const stats = useMemo<OverviewStats>(() => {
-    const logsByDay = dailySeries(logging.items.map((l) => l.createdAt || l.dateTime), 7)
-    const sitrepsByDay = dailySeries(sitrep.items.map((s) => s.createdAt || s.dateTime), 7)
-    const activity = logsByDay.map((logs, i) => {
-      const day = new Date()
-      day.setHours(0, 0, 0, 0)
-      day.setDate(day.getDate() - (6 - i))
-      return {
-        label: day.toLocaleDateString('en-GB', { weekday: 'short' }),
-        logs,
-        sitreps: sitrepsByDay[i] ?? 0,
-      }
-    })
-    const countOps = (status: string) =>
-      operations.items.filter((o) => String(o.status ?? '').toLowerCase() === status).length
-    const countPrecedence = (precedence: string) =>
-      logging.items.filter((l) => String(l.precedence ?? '').toLowerCase() === precedence).length
-    const flash = countPrecedence('flash')
-    const immediate = countPrecedence('immediate')
-    const priority = countPrecedence('priority')
-    const countSos = (status: string) =>
-      sosHistory.items.filter((s) => String(s.status ?? '').toLowerCase() === status).length
-
-    return {
-      operations: {
-        active: countOps('active'),
-        dormant: countOps('dormant'),
-        completed: countOps('completed'),
-        internal: operations.internal,
-        external: operations.external,
-      },
-      severity: {
-        high: logging.statusCounts.high ?? 0,
-        medium: logging.statusCounts.medium ?? 0,
-        low: logging.statusCounts.low ?? 0,
-        pending: logging.statusCounts.pending ?? 0,
-      },
-      precedence: {
-        flash,
-        immediate,
-        priority,
-        routine: Math.max(0, logging.items.length - flash - immediate - priority),
-      },
-      sos: { active: countSos('active'), resolved: countSos('resolved'), cancelled: countSos('cancelled') },
-      activity,
-    }
-  }, [operations.items, operations.internal, operations.external, logging.items, logging.statusCounts, sitrep.items, sosHistory.items])
-
   const presentationData = useMemo<PresentationData>(() => ({
       organizationName: session.organizationName,
       teamName: session.teamName,
@@ -397,10 +247,6 @@ export function OverviewPage({
             />
           )}
 
-          <MetricsBanner tiles={visibleMetrics} activeSection={view.section} onSelect={view.setSection} />
-
-          <AttentionQueue items={attention} onSelect={view.setSection} />
-
           {/* ── SEARCH / ACTIONS BAR ── */}
           <div data-actions-bar className="shrink-0 px-4 lg:px-6 py-1 bg-[var(--bg-secondary)] border-b border-[var(--border-color)]">
             <div className="flex items-center gap-3">
@@ -417,7 +263,7 @@ export function OverviewPage({
                     }
                   }}
                   placeholder="Search all modules… [Ctrl+K]"
-                  className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] text-xs px-3 py-1.5 font-mono placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-blue)]/50"
+                  className="w-full rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] text-[13px] px-3 py-2 placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-blue)]/60"
                 />
                 {view.searchQuery && (
                   <button
@@ -464,22 +310,22 @@ export function OverviewPage({
                 type="button"
                 onClick={() => setIsPresenting(true)}
                 title="Presentation mode — walk through the data as slides"
-                className="flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40 transition-colors shrink-0"
+                className="flex items-center gap-1.5 text-[13px] px-3 py-2 rounded-lg bg-[var(--bg-tertiary)]/60 text-[var(--text-secondary)] border border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40 transition-colors shrink-0"
               >
-                <MonitorPlay size={11} /> PRESENT
+                <MonitorPlay size={13} /> Present
               </button>
               <button
                 type="button"
                 onClick={handleExportCsv}
                 disabled={view.section === 'overview'}
                 title={view.section === 'overview' ? 'The overview has no records to export' : 'Export current view as CSV'}
-                className={`flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] transition-colors shrink-0 ${
+                className={`flex items-center gap-1.5 text-[13px] px-3 py-2 rounded-lg bg-[var(--bg-tertiary)]/60 text-[var(--text-secondary)] border border-[var(--border-color)] transition-colors shrink-0 ${
                   view.section === 'overview'
                     ? 'opacity-50 cursor-not-allowed'
                     : 'hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40'
                 }`}
               >
-                <Download size={11} /> CSV
+                <Download size={13} /> CSV
               </button>
             </div>
           </div>
@@ -499,7 +345,6 @@ export function OverviewPage({
               {view.section === 'overview' && (
                 <OverviewSummary
                   onSelect={view.setSection}
-                  stats={stats}
                   counts={{
                     operations: operations.items.length,
                     logging: logging.items.length,

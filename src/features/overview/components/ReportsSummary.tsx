@@ -3,6 +3,7 @@ import { Mail, Inbox, Send, Clock, User, ChevronDown, ChevronUp, MessageSquare }
 import type { ReportItem } from '../types/overview.types'
 import { formatDate } from '../utils/formatters'
 import { SummaryCard } from './SummaryCard'
+import { StatStrip } from './StatStrip'
 import { EmptyState } from './states/EmptyState'
 import { CardLoading, CardError } from './states/CardStatus'
 import { CardPagination } from './CardPagination'
@@ -84,6 +85,17 @@ export function ReportsSummary({
         />
       }
     >
+      <div data-card-tags>
+        <StatStrip
+          items={[
+            { label: 'INBOX', value: inbox.length, icon: <Inbox size={15} />, tone: 'text-sky-400' },
+            { label: 'SENT', value: sent.length, icon: <Send size={15} />, tone: 'text-sky-400' },
+            { label: 'TOTAL', value: all.length, icon: <Mail size={15} />, tone: 'text-violet-400' },
+            { label: 'UNREAD', value: unreadCount, icon: <Clock size={15} />, tone: 'text-amber-400' },
+          ]}
+        />
+      </div>
+
       {/* Tab Switcher */}
       <div data-card-filters className="flex flex-wrap items-center gap-1.5 mb-2.5 border-b border-[var(--border-color)] pb-2 font-mono">
         <button
