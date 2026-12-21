@@ -136,7 +136,7 @@ export function ReportsSummary({
       ) : currentList.length === 0 ? (
         <EmptyState
           message={activeTab === 'inbox' ? 'Inbox is empty' : activeTab === 'sent' ? 'No sent reports' : 'No correspondence'}
-          subMessage="Formal correspondence filed in Reports will appear here."
+          subMessage="Reports will appear here. Send them in the Reports module."
           onResetFilters={isFiltered ? onResetFilters : undefined}
         />
       ) : (

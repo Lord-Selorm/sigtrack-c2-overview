@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Wifi, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Volume2, VolumeX, X } from 'lucide-react'
+import { Wifi, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Volume2, VolumeX, X, HelpCircle } from 'lucide-react'
 import type { DateRangeFilter, OrgSession, TimeRangeFilter } from '../../types/overview.types'
 import { getMilitaryDTG } from '../../utils/formatters'
 import { CLASSIFICATION_MARKING, CLASSIFICATION_SHORT } from '../../types/branding'
@@ -62,7 +62,17 @@ export function OverviewHeader({
 }: OverviewHeaderProps) {
   const dtg = getMilitaryDTG()
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [helpOpen, setHelpOpen] = useState(false)
   const settingsRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!helpOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setHelpOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [helpOpen])
 
   // Remember the last audible level so unmuting returns to it rather than a guess.
   const lastVolume = useRef(alarmVolume > 0 ? alarmVolume : 70)
@@ -196,6 +206,16 @@ export function OverviewHeader({
             )}
           </span>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setHelpOpen(true)}
+          aria-label="Help"
+          title="How to use this board"
+          className="p-2 border border-transparent transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]/10 hover:border-[var(--border-color)]"
+        >
+          <HelpCircle size={16} />
+        </button>
 
         <div className="relative" ref={settingsRef}>
           <button
@@ -352,6 +372,67 @@ export function OverviewHeader({
           )}
         </div>
       </div>
+      {helpOpen && (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-3"
+          role="dialog"
+          aria-modal="true"
+          aria-label="How to use this board"
+          onClick={() => setHelpOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto border border-[var(--border-color)] bg-[var(--bg-secondary)] text-left"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between h-9 pl-3 pr-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-0.5 h-4 bg-[var(--accent-blue)] shrink-0" />
+                <HelpCircle size={13} className="text-[var(--accent-blue)] shrink-0" />
+                <span className="text-[12px] font-mono font-bold uppercase tracking-widest text-[var(--text-primary)]">How to use this board</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setHelpOpen(false)}
+                aria-label="Close help"
+                className="p-1 border border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-color)]"
+              >
+                <X size={14} />
+              </button>
+            </div>
+            <div className="p-3 flex flex-col gap-2.5 text-[13px] leading-snug text-[var(--text-secondary)]">
+              <p>
+                This board shows live records for your organisation: operations, incident logs, reports, SITREPs and SOS alerts.
+              </p>
+              <div>
+                <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] mb-1">Start</div>
+                <ol className="flex flex-col gap-1 list-decimal pl-4">
+                  <li>Read the tiles at the top. Click a tile to open its tab.</li>
+                  <li>Check the Attention strip for items that need a decision now.</li>
+                  <li>Open a tab to see its list. Click a row to see the full details.</li>
+                </ol>
+              </div>
+              <div>
+                <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] mb-1">Search and filters</div>
+                <p>
+                  Type in the search box to filter every tab. Press Ctrl+K or / to jump to it. Use the time range and dates in the top bar.
+                </p>
+              </div>
+              <div>
+                <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] mb-1">Add records</div>
+                <p>
+                  This board only reads data. Add and edit records in the main SigTrak modules: Operations, Signal Messaging, Reports, SITREP and SOS.
+                </p>
+              </div>
+              <div>
+                <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] mb-1">Tools</div>
+                <p>
+                  PRESENT opens a slide view of the records. CSV saves the open tab as a file. An empty tab names the module where records are added.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   )
 }

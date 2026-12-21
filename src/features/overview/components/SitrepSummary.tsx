@@ -87,7 +87,7 @@ export function SitrepSummary({
           subMessage={
             isFiltered
               ? 'Try widening your search keyword or time range.'
-              : 'Reports filed by units and commands will appear here in real-time.'
+              : 'SITREPs will appear here. File them in the SITREP module.'
           }
           onResetFilters={isFiltered ? onResetFilters : undefined}
         />

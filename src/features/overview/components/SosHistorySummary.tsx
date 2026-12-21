@@ -146,7 +146,7 @@ export function SosHistorySummary({
       ) : displayedSos.length === 0 ? (
         <EmptyState
           message={isFiltered ? 'No matching SOS records' : 'No SOS history recorded'}
-          subMessage="SOS activations and emergency history will appear here."
+          subMessage="SOS activations will appear here. Raise a beacon in the SOS module."
           onResetFilters={isFiltered ? onResetFilters : undefined}
         />
       ) : (

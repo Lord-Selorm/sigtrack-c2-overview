@@ -132,7 +132,7 @@ export function LoggingSummary({
       ) : displayedLogs.length === 0 ? (
         <EmptyState
           message={isFiltered ? 'No matching logs' : 'No battle logs recorded'}
-          subMessage="Incidents logged in Signal Messaging will appear here."
+          subMessage="Incident logs will appear here. Add them in Signal Messaging."
           onResetFilters={isFiltered ? onResetFilters : undefined}
         />
       ) : (

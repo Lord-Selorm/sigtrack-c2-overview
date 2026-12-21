@@ -114,7 +114,7 @@ export function OperationsSummary({
           subMessage={
             isFiltered
               ? 'Try adjusting your search query or time range filter.'
-              : 'Active and planned operations from the Operations Registry will appear here.'
+              : 'Operations will appear here. Add them in the Operations module.'
           }
           onResetFilters={isFiltered ? onResetFilters : undefined}
         />
