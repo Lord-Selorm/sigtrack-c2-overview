@@ -406,9 +406,9 @@ export function OverviewHeader({
               <div>
                 <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] mb-1">Start</div>
                 <ol className="flex flex-col gap-1 list-decimal pl-4">
-                  <li>Read the tiles at the top. Click a tile to open its tab.</li>
-                  <li>Check the Attention strip for items that need a decision now.</li>
-                  <li>Open a tab to see its list. Click a row to see the full details.</li>
+                  <li>Open a module from the left icon sidebar on a computer, or from the tab bar on a phone.</li>
+                  <li>Read the stat cards at the top of the module.</li>
+                  <li>Click a row to see all details. Click Back to list to close it.</li>
                 </ol>
               </div>
               <div>
@@ -426,7 +426,7 @@ export function OverviewHeader({
               <div>
                 <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] mb-1">Tools</div>
                 <p>
-                  PRESENT opens a slide view of the records. CSV saves the open tab as a file. An empty tab names the module where records are added.
+                  Hover or focus a sidebar icon to see its name. Present opens a slide view of the records. CSV saves the open tab as a file. An empty tab names the module where records are added.
                 </p>
               </div>
             </div>
