@@ -74,7 +74,7 @@ export function LoggingSummary({
 
   return (
     <SummaryCard
-      title="Incident Logs (Signal Messaging)"
+      title="Incident Logs"
       icon={BookOpen}
       accentColor="text-emerald-400"
       lastSyncedAt={lastSyncedAt}

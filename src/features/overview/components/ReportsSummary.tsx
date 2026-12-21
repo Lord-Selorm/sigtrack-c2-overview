@@ -62,7 +62,7 @@ export function ReportsSummary({
 
   return (
     <SummaryCard
-      title="Reports (Correspondence)"
+      title="Reports"
       icon={Mail}
       accentColor="text-purple-400"
       lastSyncedAt={lastSyncedAt}

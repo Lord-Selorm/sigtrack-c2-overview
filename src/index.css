@@ -549,9 +549,6 @@
     justify-content: center;
     gap: 0;
   }
-  [data-tabs-bar] > button {
-    display: none;
-  }
   [data-tabs-list] {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

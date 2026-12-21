@@ -67,7 +67,7 @@ export function OperationsSummary({
 
   return (
     <SummaryCard
-      title="Operations (Registry)"
+      title="Operations"
       icon={Target}
       accentColor="text-amber-400"
       lastSyncedAt={lastSyncedAt}

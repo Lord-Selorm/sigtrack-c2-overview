@@ -55,7 +55,7 @@ export function SitrepSummary({
 
   return (
     <SummaryCard
-      title="SITREP (Situation Reports)"
+      title="SITREP"
       icon={FileText}
       accentColor="text-sky-400"
       lastSyncedAt={lastSyncedAt}

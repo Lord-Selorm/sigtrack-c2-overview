@@ -417,7 +417,7 @@ export function OverviewPage({
                     }
                   }}
                   placeholder="Search all modules… [Ctrl+K]"
-                  className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] text-xs rounded px-3 py-1.5 font-mono placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-blue)]/50"
+                  className="w-full bg-[var(--bg-primary)] border border-[var(--border-color)] text-[var(--text-primary)] text-xs px-3 py-1.5 font-mono placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-blue)]/50"
                 />
                 {view.searchQuery && (
                   <button
@@ -447,7 +447,7 @@ export function OverviewPage({
                         type="button"
                         onClick={() => view.setSection(section.id)}
                         title={`Jump to ${section.label} (${counts[section.id]} matches)`}
-                        className={`text-[12px] font-mono px-2 py-1 rounded border transition-colors ${
+                        className={`text-[12px] font-mono px-2 py-1 border transition-colors ${
                           view.section === section.id
                             ? 'bg-[var(--accent-blue)]/15 text-[var(--accent-blue)] border-[var(--accent-blue)]/40 font-bold'
                             : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--text-primary)]'
@@ -464,7 +464,7 @@ export function OverviewPage({
                 type="button"
                 onClick={() => setIsPresenting(true)}
                 title="Presentation mode — walk through the data as slides"
-                className="flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 rounded border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40 transition-colors shrink-0"
+                className="flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40 transition-colors shrink-0"
               >
                 <MonitorPlay size={11} /> PRESENT
               </button>
@@ -473,7 +473,7 @@ export function OverviewPage({
                 onClick={handleExportCsv}
                 disabled={view.section === 'overview'}
                 title={view.section === 'overview' ? 'The overview has no records to export' : 'Export current view as CSV'}
-                className={`flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 rounded border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] transition-colors shrink-0 ${
+                className={`flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1.5 border bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--border-color)] transition-colors shrink-0 ${
                   view.section === 'overview'
                     ? 'opacity-50 cursor-not-allowed'
                     : 'hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40'
