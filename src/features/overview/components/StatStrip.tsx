@@ -21,8 +21,8 @@ export function StatStrip({ items }: { items: StatItem[] }) {
             {item.icon}
           </span>
           <div className="min-w-0">
-            <div className="text-[18px] font-semibold leading-none tabular-nums text-[var(--text-primary)]">{item.value}</div>
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)] mt-1 truncate">{item.label}</div>
+            <div className="text-[20px] font-semibold leading-none tabular-nums text-[var(--text-primary)]">{item.value}</div>
+            <div className="text-[12px] font-semibold uppercase tracking-wide text-[var(--text-muted)] mt-1 truncate">{item.label}</div>
           </div>
         </div>
       ))}

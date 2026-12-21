@@ -24,7 +24,7 @@ export function OverviewDashboard({ counts, onSelect }: OverviewDashboardProps) 
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 flex-1 min-h-0 content-start overflow-hidden">
+      <div className="flex flex-1 min-h-0 flex-col gap-2.5">
         {MODULES.map((mod) => {
           const Icon = mod.icon
           const count = counts?.[mod.id]
@@ -34,21 +34,19 @@ export function OverviewDashboard({ counts, onSelect }: OverviewDashboardProps) 
               type="button"
               onClick={() => onSelect(mod.id)}
               title={`Open ${mod.label}`}
-              className="group flex items-start gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)]/60 p-4 text-left shadow-sm transition-colors hover:border-sky-500/40"
+              className="group flex flex-1 min-h-[60px] items-center gap-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)]/60 px-4 lg:px-5 text-left shadow-sm transition-colors hover:border-sky-500/40"
             >
-              <span className={`flex items-center justify-center w-9 h-9 rounded-lg shrink-0 ${mod.tile}`}>
-                <Icon size={16} />
+              <span className={`flex items-center justify-center w-11 h-11 lg:w-12 lg:h-12 rounded-xl shrink-0 ${mod.tile}`}>
+                <Icon size={21} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-2">
-                  <span className="text-[14px] font-semibold text-[var(--text-primary)] truncate">{mod.label}</span>
-                  <span className="text-[18px] font-semibold leading-none tabular-nums text-[var(--text-primary)] shrink-0">
-                    {typeof count === 'number' ? count : '—'}
-                  </span>
-                </span>
-                <span className="block text-[12px] text-[var(--text-secondary)] mt-1">{mod.text}</span>
+                <span className="block text-[15px] lg:text-[17px] font-semibold text-[var(--text-primary)] truncate">{mod.label}</span>
+                <span className="block text-[12px] lg:text-[13px] leading-snug text-[var(--text-secondary)] mt-0.5">{mod.text}</span>
               </span>
-              <ArrowRight size={14} className="text-[var(--text-muted)] group-hover:text-sky-400 shrink-0 mt-0.5" />
+              <span className="text-[24px] lg:text-[28px] font-semibold leading-none tabular-nums text-[var(--text-primary)] shrink-0">
+                {typeof count === 'number' ? count : '—'}
+              </span>
+              <ArrowRight size={18} className="text-[var(--text-muted)] group-hover:text-sky-400 shrink-0" />
             </button>
           )
         })}

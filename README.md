@@ -72,7 +72,7 @@ src/
 │   │   ├── SitrepSummary.tsx  OperationsSummary.tsx  LoggingSummary.tsx
 │   │   ├── ReportsSummary.tsx SosHistorySummary.tsx
 │   │   ├── SummaryCard.tsx    # shared card shell (header/body/footer)
-│   │   ├── SectionNavigator.tsx  CardPagination.tsx  HighlightText.tsx
+│   │   ├── SectionSidebar.tsx  SectionNavigator.tsx  CardPagination.tsx  HighlightText.tsx
 │   │   ├── SosAlertBanner.tsx
 │   │   ├── header/OverviewHeader.tsx
 │   │   ├── presentation/      # deck shell, slide renderer, print brief, slide models

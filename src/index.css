@@ -559,8 +559,8 @@
     max-width: 100%;
   }
   [data-tab] {
-    padding: 3px 2px;
-    font-size: 0.625rem;
+    padding: 5px 2px;
+    font-size: 0.75rem;
     letter-spacing: 0;
     text-align: center;
   }

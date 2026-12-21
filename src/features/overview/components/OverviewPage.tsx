@@ -19,6 +19,7 @@ import { FullDashboardSkeleton } from './states/DashboardSkeleton'
 import { CardLoading } from './states/CardStatus'
 import { ModuleErrorBoundary } from './states/ModuleErrorBoundary'
 import { SectionNavigator } from './SectionNavigator'
+import { SectionSidebar } from './SectionSidebar'
 import { OverviewSummary } from './OverviewSummary'
 import { PresentationMode } from './presentation/PresentationMode'
 import { PresentationPrint } from './presentation/PresentationPrint'
@@ -214,7 +215,9 @@ export function OverviewPage({
   return (
     <>
       <div className="relative h-dvh w-screen overflow-hidden font-sans select-none print:hidden">
-        <div className="relative z-10 flex min-h-0 flex-1 flex-col h-full">
+        <div className="relative z-10 flex min-h-0 flex-1 h-full">
+          <SectionSidebar currentSection={view.section} sections={allowedSections} onSectionChange={view.setSection} />
+          <div className="flex min-w-0 min-h-0 flex-1 flex-col h-full">
           <OverviewHeader
             session={session}
             lastUpdated={lastSync}
@@ -330,7 +333,9 @@ export function OverviewPage({
             </div>
           </div>
 
-          <SectionNavigator currentSection={view.section} sections={allowedSections} onSectionChange={view.setSection} />
+          <div className="lg:hidden">
+            <SectionNavigator currentSection={view.section} sections={allowedSections} onSectionChange={view.setSection} />
+          </div>
 
           {/* ── SINGLE SECTION CONTENT (NO SCROLL) ── */}
           <main data-board-main className="flex-1 min-h-0 overflow-hidden px-4 lg:px-6 py-3">
@@ -430,6 +435,7 @@ export function OverviewPage({
             </span>
             <span className="hidden sm:inline text-amber-400/80">· {CLASSIFICATION_MARKING}</span>
             <span className="hidden md:inline">· last sync {fm(lastSync)}</span>
+          </div>
           </div>
         </div>
 

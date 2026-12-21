@@ -104,7 +104,7 @@ export function OverviewHeader({
     <header data-overview-header className="relative z-40 h-14 shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 lg:px-6 flex items-center justify-between gap-3">
       {/* LEFT: Logo + Org Info */}
       <div className="flex items-center gap-3 min-w-0">
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0 lg:hidden">
           <img
             src={logoUrl}
             alt="SigTrack"
@@ -118,7 +118,7 @@ export function OverviewHeader({
           </span>
         </div>
 
-        <div className="hidden md:block h-6 w-px bg-[var(--border-color)]" />
+        <div className="hidden md:block lg:hidden h-6 w-px bg-[var(--border-color)]" />
 
         <div className="hidden md:flex items-center gap-2">
           <span className="text-[13px] font-mono uppercase tracking-widest text-[var(--accent-blue)] font-bold">
