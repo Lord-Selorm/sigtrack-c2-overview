@@ -34,7 +34,7 @@ export function SectionSidebar({ currentSection, sections, onSectionChange }: Se
         <img src={logoUrl} alt="" className="h-9 w-9 object-contain" />
       </button>
 
-      <nav aria-label="Sections" className="flex min-h-0 w-full flex-1 flex-col items-center gap-1.5 py-3 overflow-y-auto">
+      <nav aria-label="Sections" className="flex min-h-0 w-full flex-1 flex-col items-center gap-1.5 py-3 overflow-visible">
         {sections.map((section) => {
           const Icon = ICONS[section.id]
           const isActive = section.id === currentSection
@@ -57,7 +57,7 @@ export function SectionSidebar({ currentSection, sections, onSectionChange }: Se
                 <span className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-r bg-[var(--accent-blue)]" />
               )}
               <Icon size={19} strokeWidth={1.8} />
-              <span className="pointer-events-none absolute left-[52px] z-50 whitespace-nowrap rounded-md border border-[var(--border-color)] bg-[var(--bg-tertiary)] px-2 py-1 text-[12px] font-medium text-[var(--text-primary)] opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="pointer-events-none absolute left-[52px] top-1/2 z-50 -translate-y-1/2 whitespace-nowrap rounded-md border border-[var(--border-color)] bg-[var(--bg-tertiary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--text-primary)] opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 {section.label}
               </span>
             </button>
