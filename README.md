@@ -68,12 +68,12 @@ src/
 ├── features/overview/
 │   ├── components/            # presentational + page shell
 │   │   ├── OverviewPage.tsx   # page composition: state, hooks, layout
-│   │   ├── AttentionQueue.tsx  MetricsBanner.tsx
+│   │   ├── StatStrip.tsx      # stat cards row (matches main SigTrak modules)
 │   │   ├── SitrepSummary.tsx  OperationsSummary.tsx  LoggingSummary.tsx
 │   │   ├── ReportsSummary.tsx SosHistorySummary.tsx
 │   │   ├── SummaryCard.tsx    # shared card shell (header/body/footer)
 │   │   ├── SectionNavigator.tsx  CardPagination.tsx  HighlightText.tsx
-│   │   ├── SosAlertBanner.tsx  MockDataBanner.tsx
+│   │   ├── SosAlertBanner.tsx
 │   │   ├── header/OverviewHeader.tsx
 │   │   ├── presentation/      # deck shell, slide renderer, print brief, slide models
 │   │   └── states/            # loading / empty / error states
@@ -83,7 +83,7 @@ src/
 │   ├── utils/                 # pure: formatters, filters, analytics, CSV, links
 │   └── __tests__/
 ├── hooks/useAuthSession.ts    # reads the host session
-├── lib/                       # firebase client, session helpers, mock data
+├── lib/                       # firebase client, session helpers
 ├── pages/Overview.tsx         # route wrapper
 └── types/index.ts             # session contract (single source)
 ```
