@@ -57,7 +57,8 @@ export function SectionSidebar({ currentSection, sections, onSectionChange }: Se
                 <span className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-r bg-[var(--accent-blue)]" />
               )}
               <Icon size={19} strokeWidth={1.8} />
-              <span className="pointer-events-none absolute left-[52px] top-1/2 z-50 -translate-y-1/2 whitespace-nowrap rounded-md border border-[var(--border-color)] bg-[var(--bg-tertiary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--text-primary)] opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="pointer-events-none absolute left-[52px] top-1/2 z-50 flex -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-md border border-[var(--border-color)] bg-[var(--bg-tertiary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--text-primary)] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <Icon size={14} strokeWidth={2} className={`shrink-0 ${isActive ? 'text-sky-400' : 'text-[var(--text-secondary)]'}`} />
                 {section.label}
               </span>
             </button>
