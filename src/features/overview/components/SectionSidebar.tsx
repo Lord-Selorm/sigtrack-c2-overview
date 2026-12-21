@@ -17,57 +17,66 @@ interface SectionSidebarProps {
   onSectionChange: (section: SectionType) => void
 }
 
-/** Slim module rail on desktop. Phones keep the grid tab bar. */
+/**
+ * Slim module rail on desktop. The rail widens over the content on hover or
+ * keyboard focus to show each module name beside its icon. Phones keep the
+ * grid tab bar.
+ */
 export function SectionSidebar({ currentSection, sections, onSectionChange }: SectionSidebarProps) {
   return (
-    <aside
-      data-sidebar
-      className="hidden lg:flex w-16 shrink-0 flex-col items-center border-r border-[var(--border-color)] bg-[var(--bg-secondary)]"
-    >
-      <button
-        type="button"
-        onClick={() => onSectionChange('overview')}
-        title="SigTrak overview"
-        aria-label="SigTrak overview"
-        className="flex h-14 w-full shrink-0 items-center justify-center border-b border-[var(--border-color)]"
+    <aside data-sidebar className="hidden lg:flex shrink-0">
+      <div
+        data-sidebar-panel
+        className="flex h-full w-16 flex-col items-stretch overflow-hidden border-r border-[var(--border-color)] bg-[var(--bg-secondary)] transition-[width] duration-200 ease-out"
       >
-        <img src={logoUrl} alt="" className="h-9 w-9 object-contain" />
-      </button>
+        <button
+          type="button"
+          onClick={() => onSectionChange('overview')}
+          aria-label="SigTrak overview"
+          className="flex h-14 w-full shrink-0 items-center gap-2.5 border-b border-[var(--border-color)] px-3.5 text-left"
+        >
+          <img src={logoUrl} alt="" className="h-9 w-9 shrink-0 object-contain" />
+          <span data-sidebar-label className="min-w-0 truncate text-[14px] font-semibold tracking-wide text-[var(--text-primary)]">
+            SigTrak C2
+          </span>
+        </button>
 
-      <nav aria-label="Sections" className="flex min-h-0 w-full flex-1 flex-col items-center gap-1.5 py-3 overflow-visible">
-        {sections.map((section) => {
-          const Icon = ICONS[section.id]
-          const isActive = section.id === currentSection
-          return (
-            <button
-              key={section.id}
-              type="button"
-              onClick={() => onSectionChange(section.id)}
-              title={section.label}
-              aria-label={section.label}
-              aria-current={isActive ? 'page' : undefined}
-              data-sidebar-item
-              className={`group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                isActive
-                  ? 'bg-[var(--accent-blue)]/15 text-sky-400'
-                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]/60 hover:text-[var(--text-primary)]'
-              }`}
-            >
-              {isActive && (
-                <span className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-r bg-[var(--accent-blue)]" />
-              )}
-              <Icon size={19} strokeWidth={1.8} />
-              <span className="pointer-events-none absolute left-[52px] top-1/2 z-50 flex -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-md border border-[var(--border-color)] bg-[var(--bg-tertiary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--text-primary)] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                <Icon size={14} strokeWidth={2} className={`shrink-0 ${isActive ? 'text-sky-400' : 'text-[var(--text-secondary)]'}`} />
-                {section.label}
-              </span>
-            </button>
-          )
-        })}
-      </nav>
+        <nav aria-label="Sections" className="flex min-h-0 w-full flex-1 flex-col gap-1.5 overflow-hidden px-2.5 py-3">
+          {sections.map((section) => {
+            const Icon = ICONS[section.id]
+            const isActive = section.id === currentSection
+            return (
+              <button
+                key={section.id}
+                type="button"
+                onClick={() => onSectionChange(section.id)}
+                aria-label={section.label}
+                aria-current={isActive ? 'page' : undefined}
+                data-sidebar-item
+                className={`relative flex h-11 w-full shrink-0 items-center justify-center gap-2.5 rounded-xl transition-colors ${
+                  isActive
+                    ? 'bg-[var(--accent-blue)]/15 text-sky-400'
+                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]/60 hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {isActive && (
+                  <span className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-r bg-[var(--accent-blue)]" />
+                )}
+                <Icon size={19} strokeWidth={1.8} className="shrink-0" />
+                <span data-sidebar-label className="min-w-0 truncate text-[13px] font-medium">
+                  {section.label}
+                </span>
+              </button>
+            )
+          })}
+        </nav>
 
-      <div className="shrink-0 pb-2 text-[9px] font-mono uppercase tracking-widest text-[var(--text-muted)]/70 select-none" aria-hidden="true">
-        C2
+        <div
+          className="flex h-7 shrink-0 items-center justify-center px-2.5 text-[9px] font-mono uppercase tracking-widest text-[var(--text-muted)]/70 select-none"
+          aria-hidden="true"
+        >
+          C2
+        </div>
       </div>
     </aside>
   )
