@@ -90,7 +90,8 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
           setIndex(total - 1)
           break
         case 'Escape':
-          if (kiosk) setKiosk(false)
+          if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
+          else if (kiosk) setKiosk(false)
           else onExit()
           break
         case 'f':

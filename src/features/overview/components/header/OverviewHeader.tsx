@@ -66,7 +66,7 @@ const SHORTCUT_GROUPS: { title: string; rows: { keys: string[]; action: string }
       { keys: ['A'], action: 'Start or stop auto-advance' },
       { keys: ['K'], action: 'Hide or show the controls' },
       { keys: ['F'], action: 'Fullscreen on or off' },
-      { keys: ['Esc'], action: 'Exit Present' },
+      { keys: ['Esc'], action: 'Exit fullscreen or Present' },
     ],
   },
 ]
