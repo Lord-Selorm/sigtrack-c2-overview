@@ -4,6 +4,7 @@ import { getMilitaryDTG } from '../../utils/formatters'
 import { CLASSIFICATION_MARKING, CLASSIFICATION_SHORT } from '../../types/branding'
 import { buildPresentationSlides, type PresentationData } from './presentationData'
 import { PresentationSlide } from './PresentationSlide'
+import { ModuleSummaryTable } from './ModuleSummaryTable'
 
 interface PresentationModeProps {
   data: PresentationData
@@ -162,7 +163,9 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
       )}
 
       <div className={`flex-1 min-h-0 ${kiosk ? 'px-10 py-8' : 'px-6 lg:px-10 py-5'}`}>
-        <PresentationSlide slide={slide} index={index} total={total} />
+        <PresentationSlide slide={slide} index={index} total={total}>
+          {slide.id === 'overview' && <ModuleSummaryTable data={data} />}
+        </PresentationSlide>
       </div>
 
       {!kiosk && (

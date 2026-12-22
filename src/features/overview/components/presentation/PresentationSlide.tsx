@@ -14,7 +14,7 @@ interface PresentationSlideProps {
   slide: PresentationSlideModel
   index: number
   total: number
-  /** Extra content for a slide without a table (the print brief passes a summary). */
+  /** Extra content for a slide without a table (slide 1 passes the module summary). */
   children?: ReactNode
 }
 
@@ -26,39 +26,39 @@ export function PresentationSlide({ slide, index, total, children }: Presentatio
       : `repeat(${columnCount}, minmax(0, 1fr))`
 
   return (
-    <section className="h-full flex flex-col gap-5">
-      <header className="shrink-0 flex items-end justify-between gap-4 border-b border-[var(--border-color)] pb-4">
+    <section className="h-full flex flex-col gap-3">
+      <header className="shrink-0 flex items-end justify-between gap-4 border-b border-[var(--border-color)] pb-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-[12px] font-mono uppercase tracking-[0.35em] text-[var(--accent-blue)]">
+            <span className="text-[11px] font-mono uppercase tracking-[0.35em] text-[var(--accent-blue)]">
               Slide {index + 1} of {total}
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 border border-amber-500/40 text-amber-400 bg-amber-500/10">
               {CLASSIFICATION_SHORT}
             </span>
           </div>
-          <h2 className="mt-1 text-lg sm:text-2xl lg:text-4xl font-bold uppercase tracking-widest text-[var(--text-primary)] truncate">
+          <h2 className="mt-1 text-lg sm:text-2xl lg:text-3xl font-bold uppercase tracking-widest text-[var(--text-primary)] truncate">
             {slide.title}
           </h2>
         </div>
         <div className="text-right shrink-0 flex items-baseline gap-1.5">
-          <span className="text-xl font-bold font-mono text-[var(--text-primary)]">
+          <span className="text-lg lg:text-xl font-bold font-mono text-[var(--text-primary)]">
             {slide.total}
           </span>
-          <span className="text-[12px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
             total in view
           </span>
         </div>
       </header>
 
       {slide.kpis.length > 0 && (
-        <div className="shrink-0 flex flex-wrap items-baseline gap-x-6 gap-y-1 pb-3 border-b border-[var(--border-color)] font-mono">
+        <div className="shrink-0 flex flex-wrap items-baseline gap-x-5 gap-y-1 pb-2 border-b border-[var(--border-color)] font-mono">
           {slide.kpis.map((kpi) => (
             <span key={kpi.label} className="flex items-baseline gap-1.5">
-              <span className={`text-base lg:text-xl font-bold leading-none ${toneClasses[kpi.tone ?? 'neutral']}`}>
+              <span className={`text-sm lg:text-lg font-bold leading-none ${toneClasses[kpi.tone ?? 'neutral']}`}>
                 {kpi.value}
               </span>
-              <span className="text-[12px] font-bold uppercase tracking-widest text-[var(--text-muted)] truncate">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)] truncate">
                 {kpi.label}
               </span>
             </span>
@@ -69,7 +69,7 @@ export function PresentationSlide({ slide, index, total, children }: Presentatio
       {slide.columns.length > 0 ? (
         <div className="flex-1 min-h-0 flex flex-col">
           <div
-            className="grid gap-2 sm:gap-4 px-3 py-2 text-[11px] sm:text-[12px] lg:text-[14px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-color)]"
+            className="grid gap-2 sm:gap-3 px-3 py-1.5 text-[11px] lg:text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-color)]"
             style={{ gridTemplateColumns: template }}
           >
             {slide.columns.map((column) => (
@@ -88,17 +88,17 @@ export function PresentationSlide({ slide, index, total, children }: Presentatio
               slide.rows.map((row, rowIndex) => (
                 <div
                   key={rowIndex}
-                  className="grid gap-2 sm:gap-4 px-3 py-2 lg:py-2.5 items-center text-[13px] sm:text-sm lg:text-lg xl:text-xl"
+                  className="grid gap-2 sm:gap-3 px-3 py-1 lg:py-1.5 items-center text-[12px] sm:text-[13px] lg:text-[14px]"
                   style={{ gridTemplateColumns: template }}
                 >
                   {row.map((cell, cellIndex) => (
                     <span
                       key={cellIndex}
-                      className={`line-clamp-3 leading-snug break-words ${
+                      className={`line-clamp-2 leading-snug break-words ${
                         cellIndex === 0
                           ? 'font-mono text-[var(--text-muted)]'
                           : cellIndex === row.length - 1
-                            ? 'text-[12px] sm:text-[13px] lg:text-base xl:text-lg text-[var(--text-secondary)]'
+                            ? 'text-[11px] sm:text-xs lg:text-[13px] text-[var(--text-secondary)]'
                             : 'text-[var(--text-secondary)]'
                       }`}
                       title={cell}

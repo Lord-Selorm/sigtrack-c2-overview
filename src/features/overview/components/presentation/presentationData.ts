@@ -49,8 +49,8 @@ export interface PresentationData {
   resolvedSosCount: number
 }
 
-// Six rows keep three-line cells inside one slide at the reading font size.
-const MAX_ROWS = 6
+// Compact two-line cells let ten records fit one slide without scrolling.
+const MAX_ROWS = 10
 const asKey = (value: unknown) => String(value ?? '').toLowerCase()
 
 export function buildPresentationSlides(data: PresentationData): PresentationSlideModel[] {
