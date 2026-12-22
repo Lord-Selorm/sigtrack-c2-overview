@@ -1,5 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { Wifi, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Volume2, VolumeX, X, HelpCircle, Compass } from 'lucide-react'
+import {
+  Wifi,
+  Clock,
+  Settings,
+  ChevronDown,
+  RefreshCw,
+  RotateCcw,
+  Sun,
+  Moon,
+  Volume2,
+  VolumeX,
+  X,
+  HelpCircle,
+  Compass,
+  Keyboard,
+  SlidersHorizontal,
+} from 'lucide-react'
 import type { DateRangeFilter, OrgSession, TimeRangeFilter } from '../../types/overview.types'
 import { getMilitaryDTG } from '../../utils/formatters'
 import { CLASSIFICATION_MARKING, CLASSIFICATION_SHORT } from '../../types/branding'
@@ -25,6 +41,36 @@ interface OverviewHeaderProps {
   onStartTour: () => void
 }
 
+type SettingsTab = 'board' | 'keys' | 'source' | 'guide'
+
+const SETTINGS_TABS: { id: SettingsTab; label: string; icon: typeof Settings }[] = [
+  { id: 'board', label: 'Board', icon: SlidersHorizontal },
+  { id: 'keys', label: 'Keys', icon: Keyboard },
+  { id: 'source', label: 'Source', icon: Wifi },
+  { id: 'guide', label: 'Guide', icon: Compass },
+]
+
+const SHORTCUT_GROUPS: { title: string; rows: { keys: string[]; action: string }[] }[] = [
+  {
+    title: 'Anywhere',
+    rows: [
+      { keys: ['Ctrl K', '/'], action: 'Jump to the search box' },
+      { keys: ['Esc'], action: 'Close details, Help or Settings' },
+    ],
+  },
+  {
+    title: 'In Present',
+    rows: [
+      { keys: ['←', '→'], action: 'Previous or next slide' },
+      { keys: ['Space'], action: 'Next slide' },
+      { keys: ['A'], action: 'Start or stop auto-advance' },
+      { keys: ['K'], action: 'Hide or show the controls' },
+      { keys: ['F'], action: 'Fullscreen on or off' },
+      { keys: ['Esc'], action: 'Exit Present' },
+    ],
+  },
+]
+
 const TIME_OPTIONS: { label: string; value: TimeRangeFilter }[] = [
   { label: 'All Time', value: 'all' },
   { label: 'Last 24h', value: '24h' },
@@ -40,6 +86,24 @@ function relativeTime(date: Date): string {
   const minutes = Math.floor(seconds / 60)
   if (minutes < 60) return `${minutes}m ago`
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+}
+
+function SettingsHeading({ title, desc }: { title: string; desc: string }) {
+  return (
+    <div>
+      <h3 className="text-[13px] font-mono font-bold uppercase tracking-widest text-[var(--text-primary)]">{title}</h3>
+      <p className="text-[11px] font-mono leading-snug text-[var(--text-muted)] mt-0.5">{desc}</p>
+    </div>
+  )
+}
+
+function SettingsRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-3 px-2.5 py-1.5">
+      <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] shrink-0">{label}</span>
+      <span className="text-[12px] font-mono text-[var(--text-secondary)] truncate text-right">{children}</span>
+    </div>
+  )
 }
 
 export function OverviewHeader({
@@ -59,8 +123,8 @@ export function OverviewHeader({
 }: OverviewHeaderProps) {
   const dtg = getMilitaryDTG()
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [settingsTab, setSettingsTab] = useState<SettingsTab>('board')
   const [helpOpen, setHelpOpen] = useState(false)
-  const settingsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!helpOpen) return
@@ -81,20 +145,11 @@ export function OverviewHeader({
 
   useEffect(() => {
     if (!settingsOpen) return
-    const onPointerDown = (e: MouseEvent) => {
-      if (settingsRef.current && !settingsRef.current.contains(e.target as Node)) {
-        setSettingsOpen(false)
-      }
-    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSettingsOpen(false)
     }
-    document.addEventListener('mousedown', onPointerDown)
     document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown)
-      document.removeEventListener('keydown', onKeyDown)
-    }
+    return () => document.removeEventListener('keydown', onKeyDown)
   }, [settingsOpen])
 
   return (
@@ -226,129 +281,264 @@ export function OverviewHeader({
           <HelpCircle size={16} />
         </button>
 
-        <div className="relative" ref={settingsRef}>
-          <button
-            type="button"
-            onClick={() => setSettingsOpen((v) => !v)}
+        <button
+          type="button"
+          onClick={() => {
+            setSettingsTab('board')
+            setSettingsOpen(true)
+          }}
+          aria-label="Settings"
+          aria-haspopup="dialog"
+          data-tour-settings
+          title="Board settings"
+          className={`p-2 rounded-lg transition-colors border ${
+            settingsOpen
+              ? 'text-[var(--text-primary)] bg-[var(--bg-tertiary)] border-[var(--border-color)]'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]/10 border-transparent hover:border-[var(--border-color)]'
+          }`}
+        >
+          <Settings size={16} />
+        </button>
+      </div>
+
+      {settingsOpen && (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-3"
+          onClick={() => setSettingsOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
             aria-label="Settings"
-            aria-expanded={settingsOpen}
-            data-tour-settings
-            className={`p-2 rounded-lg transition-colors border ${
-              settingsOpen
-                ? 'text-[var(--text-primary)] bg-[var(--bg-tertiary)] border-[var(--border-color)]'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]/10 border-transparent hover:border-[var(--border-color)]'
-            }`}
+            className="w-full max-w-2xl flex flex-col border border-[var(--border-color)] bg-[var(--bg-secondary)] text-left max-h-[calc(100dvh-2rem)]"
+            onClick={(e) => e.stopPropagation()}
           >
-            <Settings size={16} />
-          </button>
-
-          {settingsOpen && (
-            <div className="absolute right-0 top-12 w-[340px] max-h-[calc(100dvh-5rem)] overflow-y-auto border border-[var(--border-color)] bg-[var(--bg-secondary)] z-[60]">
-              {/* Panel header */}
-              <div className="flex items-center justify-between h-9 pl-3 pr-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-0.5 h-4 bg-[var(--accent-blue)] shrink-0" />
-                  <Settings size={13} className="text-[var(--accent-blue)] shrink-0" />
-                  <span className="text-[12px] font-mono font-bold uppercase tracking-widest text-[var(--text-primary)]">Settings</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSettingsOpen(false)}
-                  aria-label="Close settings"
-                  className="p-1 border border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-color)]"
-                >
-                  <X size={14} />
-                </button>
+            {/* Window header */}
+            <div className="flex items-center justify-between h-9 pl-3 pr-1.5 border-b border-[var(--border-color)] bg-[var(--bg-primary)] shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-0.5 h-4 bg-[var(--accent-blue)] shrink-0" />
+                <Settings size={13} className="text-[var(--accent-blue)] shrink-0" />
+                <span className="text-[12px] font-mono font-bold uppercase tracking-widest text-[var(--text-primary)]">Settings</span>
               </div>
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(false)}
+                aria-label="Close settings"
+                className="p-1 border border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-color)]"
+              >
+                <X size={14} />
+              </button>
+            </div>
 
-              {/* Identity */}
-              <div className="flex items-center gap-3 px-3 py-3 border-b border-[var(--border-color)]">
-                <div className="w-11 h-11 shrink-0 border border-[var(--border-color)] bg-[var(--bg-primary)] flex items-center justify-center text-[15px] font-mono font-bold text-[var(--accent-blue)]">
-                  {(session.teamName || 'U').slice(0, 2).toUpperCase()}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="text-[14px] font-bold text-[var(--text-primary)] truncate leading-tight">{session.teamName}</div>
-                  <div className="text-[12px] font-mono text-[var(--text-muted)] truncate mt-0.5">{session.organizationName}</div>
-                  <div className="flex items-center gap-1.5 mt-1.5">
-                    <span className="text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)]">
-                      LVL {session.levelName}
-                    </span>
-                    <span className="text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
-                      Live link
-                    </span>
+            {/* Body: tab rail + tab content */}
+            <div className="flex flex-col sm:flex-row min-h-0 h-[min(76dvh,540px)] sm:h-[440px]">
+              <aside className="sm:w-48 shrink-0 border-b sm:border-b-0 sm:border-r border-[var(--border-color)] bg-[var(--bg-primary)] p-2.5 flex flex-col gap-2.5">
+                <div className="hidden sm:flex items-center gap-2 min-w-0 px-0.5">
+                  <img src={logoUrl} alt="" className="h-8 w-8 object-contain shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-primary)] truncate">Overview</div>
+                    <div className="text-[10px] font-mono text-[var(--text-muted)] truncate">Read only</div>
                   </div>
                 </div>
-              </div>
+                <nav role="tablist" aria-label="Settings sections" className="flex sm:flex-col gap-1 overflow-x-auto sm:overflow-visible">
+                  {SETTINGS_TABS.map(({ id, label, icon: Icon }) => {
+                    const active = settingsTab === id
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setSettingsTab(id)}
+                        className={`flex items-center gap-1.5 sm:gap-2 whitespace-nowrap px-2 sm:px-2.5 py-1.5 border text-[11px] sm:text-[12px] font-mono uppercase tracking-wider transition-colors ${
+                          active
+                            ? 'border-[var(--accent-blue)]/60 bg-[var(--bg-tertiary)] text-[var(--text-primary)] font-bold'
+                            : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-color)]'
+                        }`}
+                      >
+                        <Icon size={14} className={active ? 'text-[var(--accent-blue)]' : ''} />
+                        {label}
+                      </button>
+                    )
+                  })}
+                </nav>
+              </aside>
 
-              {/* SOS alarm volume */}
-              <div className="px-3 pt-3 pb-1.5 border-t border-[var(--border-color)] text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)]">
-                SOS alarm sound
-              </div>
-              <div className="px-3 pb-3">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleVolumeChange(isMuted ? lastVolume.current : 0)}
-                    aria-label={isMuted ? 'Unmute SOS alarm' : 'Mute SOS alarm'}
-                    aria-pressed={isMuted}
-                    title={isMuted ? 'Unmute SOS alarm' : 'Mute SOS alarm'}
-                    className={`w-8 h-7 flex items-center justify-center border transition-colors shrink-0 ${
-                      isMuted
-                        ? 'border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                        : 'border-rose-500/40 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20'
-                    }`}
-                  >
-                    {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
-                  </button>
-                  <input
-                    type="range"
-                    min={0}
-                    max={100}
-                    step={5}
-                    value={alarmVolume}
-                    onChange={(e) => handleVolumeChange(Number(e.target.value))}
-                    aria-label="SOS alarm volume"
-                    className="flex-1 h-1 accent-rose-500 cursor-pointer"
-                  />
-                  <span className="text-[12px] font-mono w-9 text-right tabular-nums text-[var(--text-secondary)]">
-                    {isMuted ? 'OFF' : `${alarmVolume}%`}
-                  </span>
-                </div>
-                <p className="text-[11px] font-mono leading-snug text-[var(--text-muted)] mt-1.5">
-                  Repeats every 60s until acknowledged. Set to off for demos.
-                </p>
-              </div>
+              <div role="tabpanel" className="flex-1 min-w-0 min-h-0 overflow-y-auto p-3.5 sm:p-4 flex flex-col gap-3.5">
+                {settingsTab === 'board' && (
+                  <>
+                    <SettingsHeading title="Board controls" desc="Sound and quick actions for this device. Changes apply at once." />
 
-              {/* Actions */}
-              <div className="px-3 py-2.5 border-t border-[var(--border-color)] grid grid-cols-1 gap-1.5">
-                <button
-                  type="button"
-                  onClick={onResetFilters}
-                  className="flex items-center gap-2 w-full px-2.5 py-2 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[13px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50 transition-colors"
-                >
-                  <RefreshCw size={13} /> Reset Filters
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSettingsOpen(false)
-                    window.location.reload()
-                  }}
-                  className="flex items-center gap-2 w-full px-2.5 py-2 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[13px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50 transition-colors"
-                >
-                  <RefreshCw size={13} /> Refresh Dashboard
-                </button>
-              </div>
+                    <div className="border border-[var(--border-color)] bg-[var(--bg-primary)] p-3">
+                      <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] mb-2">
+                        SOS alarm sound
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleVolumeChange(isMuted ? lastVolume.current : 0)}
+                          aria-label={isMuted ? 'Unmute SOS alarm' : 'Mute SOS alarm'}
+                          aria-pressed={isMuted}
+                          title={isMuted ? 'Unmute SOS alarm' : 'Mute SOS alarm'}
+                          className={`w-8 h-7 flex items-center justify-center border transition-colors shrink-0 ${
+                            isMuted
+                              ? 'border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                              : 'border-rose-500/40 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20'
+                          }`}
+                        >
+                          {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+                        </button>
+                        <input
+                          type="range"
+                          min={0}
+                          max={100}
+                          step={5}
+                          value={alarmVolume}
+                          onChange={(e) => handleVolumeChange(Number(e.target.value))}
+                          aria-label="SOS alarm volume"
+                          className="flex-1 h-1 accent-rose-500 cursor-pointer"
+                        />
+                        <span className="text-[12px] font-mono w-9 text-right tabular-nums text-[var(--text-secondary)]">
+                          {isMuted ? 'OFF' : `${alarmVolume}%`}
+                        </span>
+                      </div>
+                      <p className="text-[11px] font-mono leading-snug text-[var(--text-muted)] mt-1.5">
+                        Repeats every 60s until acknowledged. Set to off for demos.
+                      </p>
+                    </div>
 
-              {/* Footer */}
-              <div className="px-3 py-2 border-t border-[var(--border-color)] bg-[var(--bg-primary)] text-center">
-                <div className="text-[11px] font-mono text-[var(--text-muted)]">SIGTRAK C2 OVERVIEW · v0.2.0</div>
-                <div className="text-[10px] font-mono uppercase tracking-widest text-amber-400/80 mt-0.5">{CLASSIFICATION_MARKING}</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={onResetFilters}
+                        className="flex items-center gap-2 px-2.5 py-2 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[13px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50 transition-colors"
+                      >
+                        <RotateCcw size={13} /> Reset Filters
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSettingsOpen(false)
+                          window.location.reload()
+                        }}
+                        className="flex items-center gap-2 px-2.5 py-2 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[13px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50 transition-colors"
+                      >
+                        <RefreshCw size={13} /> Refresh Dashboard
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {settingsTab === 'keys' && (
+                  <>
+                    <SettingsHeading title="Keyboard shortcuts" desc="Keys that work on the board and in Present." />
+                    {SHORTCUT_GROUPS.map((group) => (
+                      <div key={group.title}>
+                        <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] mb-1.5">
+                          {group.title}
+                        </div>
+                        <div className="border border-[var(--border-color)] bg-[var(--bg-primary)] divide-y divide-[var(--border-color)]">
+                          {group.rows.map((row) => (
+                            <div key={row.action} className="flex items-center justify-between gap-3 px-2.5 py-1.5">
+                              <span className="text-[12px] text-[var(--text-secondary)]">{row.action}</span>
+                              <span className="flex items-center gap-1 shrink-0">
+                                {row.keys.map((k) => (
+                                  <kbd
+                                    key={k}
+                                    className="min-w-[22px] text-center text-[11px] font-mono px-1.5 py-0.5 border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] leading-none"
+                                  >
+                                    {k}
+                                  </kbd>
+                                ))}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </>
+                )}
+
+                {settingsTab === 'source' && (
+                  <>
+                    <SettingsHeading title="Live source" desc="This board only reads data. It cannot change Firebase." />
+                    <div className="flex items-center gap-3 p-3 border border-[var(--border-color)] bg-[var(--bg-primary)]">
+                      <div className="w-11 h-11 shrink-0 border border-[var(--border-color)] bg-[var(--bg-secondary)] flex items-center justify-center text-[15px] font-mono font-bold text-[var(--accent-blue)]">
+                        {(session.teamName || 'U').slice(0, 2).toUpperCase()}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[14px] font-bold text-[var(--text-primary)] truncate leading-tight">{session.teamName}</div>
+                        <div className="text-[12px] font-mono text-[var(--text-muted)] truncate mt-0.5">{session.organizationName}</div>
+                        <div className="flex items-center gap-1.5 mt-1.5">
+                          <span className="text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]">
+                            LVL {session.levelName}
+                          </span>
+                          <span className="text-[11px] font-mono uppercase tracking-wider px-1.5 py-0.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
+                            Live link
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="border border-[var(--border-color)] bg-[var(--bg-primary)] divide-y divide-[var(--border-color)]">
+                      <SettingsRow label="Link">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className={`w-1.5 h-1.5 ${isLive ? 'bg-blue-400' : 'bg-amber-400'}`} />
+                          {isLive ? 'Live' : 'Waiting'}
+                        </span>
+                      </SettingsRow>
+                      <SettingsRow label="Last sync">
+                        {lastUpdated ? relativeTime(lastUpdated) : 'Not yet'}
+                      </SettingsRow>
+                      <SettingsRow label="Access">Read only</SettingsRow>
+                      <SettingsRow label="Organisation">{session.organizationName}</SettingsRow>
+                      <SettingsRow label="Team">{session.teamName}</SettingsRow>
+                      <SettingsRow label="Level">LVL {session.levelName}</SettingsRow>
+                    </div>
+                  </>
+                )}
+
+                {settingsTab === 'guide' && (
+                  <>
+                    <SettingsHeading title="Guide" desc="A short tour of the board." />
+                    <p className="text-[12px] leading-snug text-[var(--text-secondary)]">
+                      The tour highlights the main parts of the board in a few short cards. Run it again at any time.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSettingsOpen(false)
+                        onStartTour()
+                      }}
+                      className="self-start flex items-center gap-1.5 px-2.5 py-2 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[12px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50 transition-colors"
+                    >
+                      <Compass size={13} /> Show the tour again
+                    </button>
+                    <p className="text-[11px] font-mono leading-snug text-[var(--text-muted)]">
+                      Help in the top bar has quick tips. The bar above the board holds Present and CSV.
+                    </p>
+                  </>
+                )}
               </div>
             </div>
-          )}
+
+            {/* Footer */}
+            <div className="flex items-center justify-between gap-2 px-3 py-2 border-t border-[var(--border-color)] bg-[var(--bg-primary)] shrink-0">
+              <div className="min-w-0">
+                <div className="text-[11px] font-mono text-[var(--text-muted)] truncate">SIGTRAK C2 OVERVIEW · v0.2.0</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-amber-400/80 truncate">{CLASSIFICATION_MARKING}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(false)}
+                className="shrink-0 px-3 py-1.5 border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[12px] font-mono uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50 transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
+
       {helpOpen && (
         <div
           className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-3"
