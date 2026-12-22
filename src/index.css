@@ -876,7 +876,8 @@
 [data-theme='light'] .text-emerald-400 {
   color: #047857;
 }
-[data-theme='light'] .text-amber-400 {
+[data-theme='light'] .text-amber-400,
+[data-theme='light'] .text-amber-400\/80 {
   color: #b45309;
 }
 [data-theme='light'] .text-slate-400 {
