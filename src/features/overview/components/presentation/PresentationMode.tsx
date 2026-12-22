@@ -128,11 +128,11 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
             </div>
 
             <div
-              className="hidden xl:flex flex-col items-center border border-emerald-500/40 bg-[var(--bg-primary)]/50 px-3 py-1 font-mono"
+              className="hidden xl:flex flex-col items-center border border-sky-400/40 bg-[var(--bg-primary)]/50 px-3 py-1 font-mono"
               aria-label={`Date time group: ${getMilitaryDTG()}`}
             >
               <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">DTG</span>
-              <span className="text-[12px] font-bold text-emerald-300 whitespace-nowrap tracking-wider">
+              <span className="text-[12px] font-bold text-sky-300 whitespace-nowrap tracking-wider">
                 {getMilitaryDTG()}
               </span>
             </div>
@@ -140,7 +140,7 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
             <div className="flex items-center justify-end gap-1.5 shrink-0" role="navigation" aria-label="Slide controls">
               <span
                 title={CLASSIFICATION_MARKING}
-                className="hidden md:inline-flex items-center text-[10px] font-mono font-bold uppercase tracking-widest px-1.5 py-1 border border-amber-400/40 text-amber-300 bg-amber-400/10"
+                className="hidden md:inline-flex items-center text-[10px] font-mono font-bold uppercase tracking-widest px-1.5 py-1 border border-sky-400/40 text-sky-300 bg-sky-400/10"
               >
                 {CLASSIFICATION_SHORT}
               </span>
@@ -149,7 +149,7 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
                 onClick={() => setAutoAdvance((v) => !v)}
                 title={autoAdvance ? 'Pause auto-advance' : 'Auto-advance every 20s'}
                 aria-pressed={autoAdvance}
-                className={`${toolButton} ${autoAdvance ? '!border-emerald-500/50 !text-emerald-300 !bg-emerald-500/10' : ''}`}
+                className={`${toolButton} ${autoAdvance ? '!border-sky-400/50 !text-sky-300 !bg-sky-500/10' : ''}`}
               >
                 {autoAdvance ? <Pause size={14} /> : <Play size={14} />}
               </button>
@@ -197,7 +197,7 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
                 onClick={next}
                 disabled={index === total - 1}
                 aria-label="Next slide"
-                className="flex items-center gap-1 px-2.5 py-1.5 border border-[var(--accent-blue)] bg-[var(--accent-blue)] text-[oklch(0.18_0.02_100)] text-[12px] font-mono font-bold uppercase tracking-wider hover:bg-[var(--accent-blue-hover)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center gap-1 px-2.5 py-1.5 border border-[var(--accent-blue)] bg-[var(--accent-blue)] text-[oklch(0.16_0.02_250)] text-[12px] font-mono font-bold uppercase tracking-wider hover:bg-[var(--accent-blue-hover)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
                 <span className="hidden md:inline">Next</span>
                 <ChevronRight size={13} />

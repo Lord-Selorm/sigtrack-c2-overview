@@ -6,7 +6,7 @@ const toneClasses: Record<PresentationTone, string> = {
   neutral: 'text-[var(--text-primary)]',
   danger: 'text-rose-400',
   success: 'text-emerald-400',
-  warning: 'text-amber-300',
+  warning: 'text-cyan-300',
   info: 'text-violet-300',
 }
 
@@ -34,7 +34,7 @@ export function PresentationSlide({ slide, index, total, children }: Presentatio
               Slide {index + 1} of {total}
               <span className="hidden sm:inline"> · {slide.label}</span>
             </span>
-            <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 border border-amber-400/40 text-amber-300 bg-amber-400/10">
+            <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 border border-sky-400/40 text-sky-300 bg-sky-400/10">
               {CLASSIFICATION_SHORT}
             </span>
           </div>

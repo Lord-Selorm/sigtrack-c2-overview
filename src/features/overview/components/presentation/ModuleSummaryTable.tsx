@@ -43,7 +43,7 @@ export function ModuleSummaryTable({ data, onJump, showNote = false }: ModuleSum
       count: data.battleLogs.length,
       state: highLogs > 0 ? `${highLogs} high severity` : 'no high severity',
       Icon: FileText,
-      tile: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+      tile: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
     },
     {
       id: 'reports',
@@ -61,7 +61,7 @@ export function ModuleSummaryTable({ data, onJump, showNote = false }: ModuleSum
       count: data.sitreps.length,
       state: 'unit reports on file',
       Icon: Copy,
-      tile: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+      tile: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
     },
     {
       id: 'sos',

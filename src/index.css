@@ -883,31 +883,31 @@
   color: #64748b;
 }
 
-/* ── Presentation mode — tactical brief theme ───────────────────────────────
-   Same look and feel as the staging OPS Brief presentation: deep olive
-   backdrop with a faint grid, gold accent, and a card panel with a top
-   gradient line. Scoped so the board keeps its own dark and light themes. */
+/* ── Presentation mode — SigTrak navy/blue briefing theme ──────────────────
+   Own identity for this board: deep navy backdrop with a faint blue grid,
+   sky-blue accent, and a card panel with a sky → cyan → indigo top line.
+   Scoped so the board keeps its own dark and light themes. */
 .presentation-shell {
-  --bg-primary: oklch(0.16 0.012 145);
-  --bg-secondary: oklch(0.22 0.022 140);
-  --bg-tertiary: oklch(0.28 0.018 140);
-  --text-primary: oklch(0.94 0.012 95);
-  --text-secondary: oklch(0.84 0.015 100);
-  --text-muted: oklch(0.7 0.018 115);
-  --border-color: oklch(0.35 0.025 130 / 0.65);
-  --accent-blue: oklch(0.78 0.14 88);
-  --accent-blue-hover: oklch(0.84 0.14 90);
-  --pres-olive: oklch(0.46 0.06 125);
-  --pres-gold: oklch(0.78 0.14 88);
-  --pres-alert: oklch(0.64 0.2 28);
+  --bg-primary: oklch(0.16 0.02 250);
+  --bg-secondary: oklch(0.21 0.025 250);
+  --bg-tertiary: oklch(0.27 0.025 250);
+  --text-primary: oklch(0.95 0.01 250);
+  --text-secondary: oklch(0.85 0.015 250);
+  --text-muted: oklch(0.7 0.02 250);
+  --border-color: oklch(0.36 0.03 250 / 0.7);
+  --accent-blue: oklch(0.74 0.13 235);
+  --accent-blue-hover: oklch(0.8 0.13 235);
+  --pres-sky: oklch(0.74 0.13 235);
+  --pres-cyan: oklch(0.8 0.12 200);
+  --pres-indigo: oklch(0.56 0.16 275);
   color: var(--text-primary);
   font-family: 'Barlow', system-ui, sans-serif;
-  background-color: oklch(0.16 0.012 145);
+  background-color: oklch(0.16 0.02 250);
   background-image:
-    linear-gradient(oklch(0.45 0.04 125 / 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.45 0.04 125 / 0.1) 1px, transparent 1px),
-    radial-gradient(ellipse at 15% 0%, oklch(0.36 0.05 130 / 0.55), transparent 58%),
-    radial-gradient(ellipse at 100% 100%, oklch(0.34 0.06 85 / 0.26), transparent 55%);
+    linear-gradient(oklch(0.55 0.06 240 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.55 0.06 240 / 0.1) 1px, transparent 1px),
+    radial-gradient(ellipse at 15% 0%, oklch(0.42 0.08 240 / 0.5), transparent 58%),
+    radial-gradient(ellipse at 100% 100%, oklch(0.38 0.09 285 / 0.28), transparent 55%);
   background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
 }
 .pres-card {
@@ -919,7 +919,7 @@
   inset-inline: 0;
   top: 0;
   height: 2px;
-  background: linear-gradient(to right, var(--pres-olive) 0%, var(--pres-gold) 50%, var(--pres-alert) 100%);
+  background: linear-gradient(to right, var(--pres-sky) 0%, var(--pres-cyan) 50%, var(--pres-indigo) 100%);
   opacity: 0.9;
   pointer-events: none;
 }
