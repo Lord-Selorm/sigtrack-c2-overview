@@ -116,8 +116,8 @@ export function buildPresentationSlides(data: PresentationData): PresentationSli
   return [
     {
       id: 'overview',
-      label: 'Overview',
-      title: 'Operational Overview',
+      label: 'Agenda',
+      title: 'Briefing Agenda',
       total:
         data.sitreps.length +
         data.operations.length +

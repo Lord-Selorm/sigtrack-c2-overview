@@ -26,6 +26,14 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
   const next = useCallback(() => setIndex((prev) => Math.min(prev + 1, total - 1)), [total])
   const prev = useCallback(() => setIndex((prev) => Math.max(prev - 1, 0)), [])
 
+  const jumpToModule = useCallback(
+    (moduleId: string) => {
+      const target = slides.findIndex((s) => s.id === moduleId || s.id.startsWith(`${moduleId}-`))
+      if (target >= 0) setIndex(target)
+    },
+    [slides]
+  )
+
   const toggleFullscreen = useCallback(async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen()
@@ -50,10 +58,20 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null
+      const onControl =
+        !!el &&
+        (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(el.tagName) || el.isContentEditable)
+
       switch (e.key) {
         case 'ArrowRight':
         case 'PageDown':
+          e.preventDefault()
+          next()
+          break
         case ' ':
+        case 'Enter':
+          if (onControl) return
           e.preventDefault()
           next()
           break
@@ -92,94 +110,128 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [next, prev, onExit, total, toggleFullscreen, kiosk])
 
-  return (
-    <div className="fixed inset-0 z-[90] flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      {!kiosk && (
-        <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-2 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="text-[12px] font-mono uppercase tracking-[0.3em] text-[var(--accent-blue)] font-bold shrink-0">
-              Presentation
-            </span>
-                          <span
-                title={CLASSIFICATION_MARKING}
-                className="text-[11px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 border border-amber-500/40 text-amber-400 bg-amber-500/10 shrink-0"
-              >
-              {CLASSIFICATION_SHORT}
-            </span>
-            <span className="hidden md:inline text-[13px] font-mono text-[var(--text-muted)] truncate">
-              {data.organizationName} · {data.teamName} · LVL {data.levelName}
-            </span>
-          </div>
+  const toolButton =
+    'hidden md:inline-flex p-2 border border-[var(--border-color)] bg-[var(--bg-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/60 transition-colors'
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="hidden xl:inline text-[12px] font-mono text-[var(--text-muted)] mr-1">
-              ← → · K kiosk · A auto · F full · Esc exit
-            </span>
-            <button
-              type="button"
-              onClick={() => setAutoAdvance((v) => !v)}
-              title={autoAdvance ? 'Pause auto-advance' : 'Auto-advance every 20s'}
-              className={`p-2 rounded-lg border transition-colors ${
-                autoAdvance
-                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-400'
-                  : 'border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]'
-              }`}
+  return (
+    <div className="presentation-shell fixed inset-0 z-[90] flex flex-col">
+      {!kiosk && (
+        <header className="shrink-0 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]/90">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 sm:gap-3 px-3 sm:px-4 lg:px-5 py-2">
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-[10px] font-mono font-semibold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[var(--text-muted)]">
+                Presentation mode
+              </div>
+              <div className="hidden md:block mt-0.5 text-[14px] lg:text-[16px] font-semibold uppercase tracking-wider text-[var(--text-primary)] truncate">
+                {slide.label} · {data.organizationName}
+              </div>
+            </div>
+
+            <div
+              className="hidden xl:flex flex-col items-center border border-emerald-500/40 bg-[var(--bg-primary)]/50 px-3 py-1 font-mono"
+              aria-label={`Date time group: ${getMilitaryDTG()}`}
             >
-              {autoAdvance ? <Pause size={14} /> : <Play size={14} />}
-            </button>
-            <button
-              type="button"
-              onClick={() => setKiosk(true)}
-              title="Kiosk mode — hide chrome (K)"
-              className="p-2 rounded-lg border border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] transition-colors"
-            >
-              <MonitorPlay size={14} />
-            </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              title="Print / save as PDF"
-              className="p-2 rounded-lg border border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] transition-colors"
-            >
-              <Printer size={14} />
-            </button>
-            <button
-              type="button"
-              onClick={() => void toggleFullscreen()}
-              title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-              className="p-2 rounded-lg border border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] transition-colors"
-            >
-              {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-            </button>
-            <button
-              type="button"
-              onClick={onExit}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border-color)] text-[13px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] transition-colors"
-            >
-              <X size={13} /> Exit
-            </button>
+              <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">DTG</span>
+              <span className="text-[12px] font-bold text-emerald-300 whitespace-nowrap tracking-wider">
+                {getMilitaryDTG()}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-end gap-1.5 shrink-0" role="navigation" aria-label="Slide controls">
+              <span
+                title={CLASSIFICATION_MARKING}
+                className="hidden md:inline-flex items-center text-[10px] font-mono font-bold uppercase tracking-widest px-1.5 py-1 border border-amber-400/40 text-amber-300 bg-amber-400/10"
+              >
+                {CLASSIFICATION_SHORT}
+              </span>
+              <button
+                type="button"
+                onClick={() => setAutoAdvance((v) => !v)}
+                title={autoAdvance ? 'Pause auto-advance' : 'Auto-advance every 20s'}
+                aria-pressed={autoAdvance}
+                className={`${toolButton} ${autoAdvance ? '!border-emerald-500/50 !text-emerald-300 !bg-emerald-500/10' : ''}`}
+              >
+                {autoAdvance ? <Pause size={14} /> : <Play size={14} />}
+              </button>
+              <button
+                type="button"
+                onClick={() => setKiosk(true)}
+                title="Kiosk mode — hide chrome (K)"
+                className={toolButton}
+              >
+                <MonitorPlay size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                title="Print / save as PDF"
+                className={toolButton}
+              >
+                <Printer size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={() => void toggleFullscreen()}
+                title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+                className={toolButton}
+              >
+                {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+              </button>
+
+              <span className="ml-1 min-w-[48px] text-center text-[12px] font-mono font-bold text-[var(--text-primary)] border border-[var(--border-color)] bg-[var(--bg-primary)]/60 px-2 py-1">
+                {index + 1} / {total}
+              </span>
+
+              <button
+                type="button"
+                onClick={prev}
+                disabled={index === 0}
+                aria-label="Previous slide"
+                className="flex items-center gap-1 px-2.5 py-1.5 border border-[var(--border-color)] bg-[var(--bg-primary)]/40 text-[12px] font-mono font-semibold uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/60 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              >
+                <ChevronLeft size={13} />
+                <span className="hidden md:inline">Prev</span>
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                disabled={index === total - 1}
+                aria-label="Next slide"
+                className="flex items-center gap-1 px-2.5 py-1.5 border border-[var(--accent-blue)] bg-[var(--accent-blue)] text-[oklch(0.18_0.02_100)] text-[12px] font-mono font-bold uppercase tracking-wider hover:bg-[var(--accent-blue-hover)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              >
+                <span className="hidden md:inline">Next</span>
+                <ChevronRight size={13} />
+              </button>
+              <button
+                type="button"
+                onClick={onExit}
+                aria-label="Exit presentation"
+                className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 border border-rose-500/50 bg-rose-500/10 text-[12px] font-mono font-semibold uppercase tracking-wider text-rose-300 hover:bg-rose-500/20 transition-colors"
+              >
+                <X size={13} /> <span className="hidden sm:inline">Exit</span>
+              </button>
+            </div>
           </div>
-        </div>
+        </header>
       )}
 
-      <div className={`flex-1 min-h-0 ${kiosk ? 'px-10 py-8' : 'px-6 lg:px-10 py-5'}`}>
-        <PresentationSlide slide={slide} index={index} total={total}>
-          {slide.id === 'overview' && <ModuleSummaryTable data={data} />}
-        </PresentationSlide>
+      <div className={`flex-1 min-h-0 ${kiosk ? 'px-4 sm:px-6 lg:px-10 py-4 sm:py-5' : 'px-2 py-2 sm:px-4 sm:py-3 lg:px-6'}`}>
+        <div className="pres-card h-full flex flex-col border border-[var(--border-color)] bg-[var(--bg-secondary)] overflow-hidden">
+          <div className="flex-1 min-h-0 flex flex-col p-2.5 sm:p-4 lg:px-5 lg:py-4">
+            <PresentationSlide slide={slide} index={index} total={total}>
+              {slide.id === 'overview' && <ModuleSummaryTable data={data} onJump={jumpToModule} />}
+            </PresentationSlide>
+          </div>
+        </div>
       </div>
 
       {!kiosk && (
-        <div className="shrink-0 flex items-center justify-between gap-4 px-6 py-2 border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
-          <button
-            type="button"
-            onClick={prev}
-            disabled={index === 0}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-color)] text-[13px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-          >
-            <ChevronLeft size={14} /> Prev
-          </button>
+        <footer className="shrink-0 flex items-center justify-between gap-4 border-t border-[var(--border-color)] bg-[var(--bg-secondary)]/90 px-4 lg:px-5 py-1.5">
+          <span className="hidden md:inline text-[11px] font-mono text-[var(--text-muted)] truncate">
+            Controls: ← Prev · → / Space / Enter Next · Esc Exit · K kiosk · A auto · F full
+          </span>
 
-          <div className="flex items-center gap-0.5">
+          <div className="flex items-center gap-0.5" role="tablist" aria-label="Slides">
             {slides.map((s, i) => (
               <button
                 key={s.id}
@@ -199,27 +251,19 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="text-[12px] font-mono text-[var(--text-muted)] hidden sm:inline tracking-widest">
-              {getMilitaryDTG()}
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden sm:inline text-[11px] font-mono text-[var(--text-muted)] truncate max-w-[260px]">
+              {data.organizationName} · {data.teamName}
             </span>
-            <span className="text-[13px] font-mono text-[var(--text-secondary)]">
+            <span className="text-[12px] font-mono font-bold text-[var(--accent-blue)] tabular-nums">
               {index + 1} / {total}
             </span>
-            <button
-              type="button"
-              onClick={next}
-              disabled={index === total - 1}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-color)] text-[13px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-            >
-              Next <ChevronRight size={14} />
-            </button>
           </div>
-        </div>
+        </footer>
       )}
 
       {kiosk && (
-        <div className="shrink-0 flex items-center justify-between px-6 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--text-muted)] border-t border-[var(--border-color)] bg-[var(--bg-secondary)]/80">
           <span>{CLASSIFICATION_MARKING}</span>
           <span>{index + 1} / {total} · K to show controls</span>
         </div>
