@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { FileText, MapPin, Shield, Clock, ChevronDown, ChevronUp } from 'lucide-react'
+import { Copy, MapPin, Shield, Clock, ChevronDown, ChevronUp } from 'lucide-react'
 import type { SitrepItem } from '../types/overview.types'
 import { formatDateTimeOrRaw } from '../utils/formatters'
 import { parseSitrepMessage } from '../utils/sitrepParser'
@@ -63,7 +63,7 @@ export function SitrepSummary({
   return (
     <SummaryCard
       title="SITREP"
-      icon={FileText}
+      icon={Copy}
       accentColor="text-sky-400"
       lastSyncedAt={lastSyncedAt}
       badge={
@@ -87,7 +87,7 @@ export function SitrepSummary({
       <div data-card-tags>
         <StatStrip
           items={[
-            { label: 'TOTAL SITREPS', value: sitreps.length, icon: <FileText size={15} />, tone: 'text-sky-400' },
+            { label: 'TOTAL SITREPS', value: sitreps.length, icon: <Copy size={15} />, tone: 'text-sky-400' },
             { label: 'TODAY', value: todayCount, icon: <Clock size={15} />, tone: 'text-cyan-400' },
             { label: 'UNITS', value: unitCount, icon: <Shield size={15} />, tone: 'text-emerald-400' },
           ]}

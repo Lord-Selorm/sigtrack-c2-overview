@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Siren, MapPin, Clock, User, AlertCircle, Shield, ChevronDown, ChevronUp } from 'lucide-react'
+import { AlertTriangle, MapPin, Clock, User, AlertCircle, Shield, ChevronDown, ChevronUp } from 'lucide-react'
 import type { SosHistoryItem, SosStatusFilter } from '../types/overview.types'
 import { formatDate, formatDateTime } from '../utils/formatters'
 import { SummaryCard } from './SummaryCard'
@@ -92,7 +92,7 @@ export function SosHistorySummary({
   return (
     <SummaryCard
       title="SOS History"
-      icon={Siren}
+      icon={AlertTriangle}
       accentColor="text-rose-400"
       lastSyncedAt={lastSyncedAt}
       badge={activeCount > 0
@@ -112,7 +112,7 @@ export function SosHistorySummary({
       <div data-card-tags>
         <StatStrip
           items={[
-            { label: 'TOTAL SOS', value: sosHistory.length, icon: <Siren size={15} />, tone: 'text-sky-400' },
+            { label: 'TOTAL SOS', value: sosHistory.length, icon: <AlertTriangle size={15} />, tone: 'text-sky-400' },
             { label: 'ACTIVE', value: activeCount, icon: <AlertCircle size={15} />, tone: 'text-rose-400' },
             { label: 'RESOLVED', value: resolvedCount, icon: <Shield size={15} />, tone: 'text-emerald-400' },
           ]}

@@ -1,14 +1,14 @@
-import { BookOpen, FileText, LayoutDashboard, Mail, Siren, Target, type LucideIcon } from 'lucide-react'
+import { AlertTriangle, BarChart3, Copy, Crosshair, FileText, LayoutDashboard, type LucideIcon } from 'lucide-react'
 import logoUrl from '@/assets/sigtrack-logo.png'
 import type { SectionMeta, SectionType } from '../types/section'
 
 const ICONS: Record<SectionType, LucideIcon> = {
   overview: LayoutDashboard,
-  operations: Target,
-  logging: BookOpen,
-  reports: Mail,
-  sitrep: FileText,
-  sos: Siren,
+  operations: Crosshair,
+  logging: FileText,
+  reports: BarChart3,
+  sitrep: Copy,
+  sos: AlertTriangle,
 }
 
 interface SectionSidebarProps {

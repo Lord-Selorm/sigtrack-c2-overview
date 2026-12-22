@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Mail, Inbox, Send, Clock, User, ChevronDown, ChevronUp, MessageSquare } from 'lucide-react'
+import { BarChart3, Mail, Inbox, Send, Clock, User, ChevronDown, ChevronUp, MessageSquare } from 'lucide-react'
 import type { ReportItem } from '../types/overview.types'
 import { formatDate } from '../utils/formatters'
 import { SummaryCard } from './SummaryCard'
@@ -64,7 +64,7 @@ export function ReportsSummary({
   return (
     <SummaryCard
       title="Reports"
-      icon={Mail}
+      icon={BarChart3}
       accentColor="text-purple-400"
       lastSyncedAt={lastSyncedAt}
       badge={
@@ -90,7 +90,7 @@ export function ReportsSummary({
           items={[
             { label: 'INBOX', value: inbox.length, icon: <Inbox size={15} />, tone: 'text-sky-400' },
             { label: 'SENT', value: sent.length, icon: <Send size={15} />, tone: 'text-sky-400' },
-            { label: 'TOTAL', value: all.length, icon: <Mail size={15} />, tone: 'text-violet-400' },
+            { label: 'TOTAL', value: all.length, icon: <BarChart3 size={15} />, tone: 'text-violet-400' },
             { label: 'UNREAD', value: unreadCount, icon: <Clock size={15} />, tone: 'text-amber-400' },
           ]}
         />

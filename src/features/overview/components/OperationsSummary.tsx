@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Target, MapPin, Shield, Layers, Globe, Activity, ChevronDown, ChevronUp } from 'lucide-react'
+import { Crosshair, MapPin, Shield, Layers, Globe, Activity, ChevronDown, ChevronUp } from 'lucide-react'
 import type { OperationItem } from '../types/overview.types'
 import { SummaryCard } from './SummaryCard'
 import { StatStrip } from './StatStrip'
@@ -69,7 +69,7 @@ export function OperationsSummary({
   return (
     <SummaryCard
       title="Operations"
-      icon={Target}
+      icon={Crosshair}
       accentColor="text-amber-400"
       lastSyncedAt={lastSyncedAt}
       badge={
@@ -145,7 +145,7 @@ export function OperationsSummary({
                     <div className="sm:col-span-1 font-bold text-amber-400 text-xs">#{serial}</div>
 
                     <div className="sm:col-span-4 font-bold text-[var(--text-primary)] flex items-center gap-1.5 truncate">
-                      <Target size={13} className="text-amber-400 shrink-0" />
+                      <Crosshair size={13} className="text-amber-400 shrink-0" />
                       <span className="truncate"><HighlightText text={op.typeOfOps} query={searchQuery} /></span>
                     </div>
 

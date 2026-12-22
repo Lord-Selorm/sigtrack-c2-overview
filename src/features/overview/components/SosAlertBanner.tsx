@@ -1,4 +1,4 @@
-import { Check, Heart, MapPin, Siren, VolumeX } from 'lucide-react'
+import { AlertTriangle, Check, Heart, MapPin, VolumeX } from 'lucide-react'
 import type { SosHistoryItem } from '../types/overview.types'
 import { formatAge } from '../utils/analytics'
 
@@ -30,7 +30,7 @@ export function SosAlertBanner({
   return (
     <div data-sos-banner className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 px-4 lg:px-6 py-1 bg-rose-600/15 border-b border-rose-500/60">
       <div className="flex items-center gap-1.5 shrink-0">
-        <Siren size={13} className="text-rose-400 animate-pulse" />
+        <AlertTriangle size={13} className="text-rose-400 animate-pulse" />
         <span className="text-[12px] font-mono font-bold uppercase tracking-widest text-rose-400">
           SOS active
         </span>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { BookOpen, AlertCircle, Clock, MapPin, Shield, ChevronDown, ChevronUp, Paperclip } from 'lucide-react'
+import { FileText, AlertCircle, Clock, MapPin, Shield, ChevronDown, ChevronUp, Paperclip } from 'lucide-react'
 import type { BattleLogItem } from '../types/overview.types'
 import { formatDate, formatDateTime } from '../utils/formatters'
 import { SummaryCard } from './SummaryCard'
@@ -76,7 +76,7 @@ export function LoggingSummary({
   return (
     <SummaryCard
       title="Incident Logs"
-      icon={BookOpen}
+      icon={FileText}
       accentColor="text-emerald-400"
       lastSyncedAt={lastSyncedAt}
       badge={
@@ -100,7 +100,7 @@ export function LoggingSummary({
       <div data-card-tags>
         <StatStrip
           items={[
-            { label: 'TOTAL LOGS', value: battleLogs.length, icon: <BookOpen size={15} />, tone: 'text-sky-400' },
+            { label: 'TOTAL LOGS', value: battleLogs.length, icon: <FileText size={15} />, tone: 'text-sky-400' },
             { label: 'HIGH', value: statusCounts.high ?? 0, icon: <AlertCircle size={15} />, tone: 'text-rose-400' },
             { label: 'MEDIUM', value: statusCounts.medium ?? 0, icon: <Clock size={15} />, tone: 'text-amber-400' },
             { label: 'LOW', value: statusCounts.low ?? 0, icon: <Shield size={15} />, tone: 'text-emerald-400' },

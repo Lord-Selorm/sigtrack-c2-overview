@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, FileText, Mail, Siren, Target, type LucideIcon } from 'lucide-react'
+import { AlertTriangle, ArrowRight, BarChart3, Copy, Crosshair, FileText, type LucideIcon } from 'lucide-react'
 import type { SectionType } from '../types/section'
 
 interface OverviewDashboardProps {
@@ -7,11 +7,11 @@ interface OverviewDashboardProps {
 }
 
 const MODULES: { id: SectionType; label: string; icon: LucideIcon; tile: string; text: string }[] = [
-  { id: 'operations', label: 'Operations', icon: Target, tile: 'bg-sky-500/10 text-sky-400', text: 'Current operations, units and places.' },
-  { id: 'logging', label: 'Incident logs', icon: BookOpen, tile: 'bg-amber-500/10 text-amber-400', text: 'Signal messages and incident reports.' },
-  { id: 'reports', label: 'Reports', icon: Mail, tile: 'bg-violet-500/10 text-violet-400', text: 'Inbox and sent correspondence.' },
-  { id: 'sitrep', label: 'SITREP', icon: FileText, tile: 'bg-cyan-500/10 text-cyan-400', text: 'Situation reports from units.' },
-  { id: 'sos', label: 'SOS history', icon: Siren, tile: 'bg-rose-500/10 text-rose-400', text: 'Emergency activations and their status.' },
+  { id: 'operations', label: 'Operations', icon: Crosshair, tile: 'bg-sky-500/10 text-sky-400', text: 'Current operations, units and places.' },
+  { id: 'logging', label: 'Incident logs', icon: FileText, tile: 'bg-amber-500/10 text-amber-400', text: 'Signal messages and incident reports.' },
+  { id: 'reports', label: 'Reports', icon: BarChart3, tile: 'bg-violet-500/10 text-violet-400', text: 'Inbox and sent correspondence.' },
+  { id: 'sitrep', label: 'SITREP', icon: Copy, tile: 'bg-cyan-500/10 text-cyan-400', text: 'Situation reports from units.' },
+  { id: 'sos', label: 'SOS history', icon: AlertTriangle, tile: 'bg-rose-500/10 text-rose-400', text: 'Emergency activations and their status.' },
 ]
 
 export function OverviewDashboard({ counts, onSelect }: OverviewDashboardProps) {
