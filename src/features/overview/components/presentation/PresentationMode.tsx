@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, MonitorPlay, Pause, Play, Printer, X } from 'lucide-react'
 import { getMilitaryDTG } from '../../utils/formatters'
 import { CLASSIFICATION_MARKING, CLASSIFICATION_SHORT } from '../../types/branding'
+import logoUrl from '@/assets/sigtrack-logo.png'
 import { buildPresentationSlides, type PresentationData } from './presentationData'
 import { PresentationSlide } from './PresentationSlide'
 import { ModuleSummaryTable } from './ModuleSummaryTable'
@@ -216,8 +217,16 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
       )}
 
       <div className={`flex-1 min-h-0 ${kiosk ? 'px-4 sm:px-6 lg:px-10 py-4 sm:py-5' : 'px-2 py-2 sm:px-4 sm:py-3 lg:px-6'}`}>
-        <div className="pres-card h-full flex flex-col border border-[var(--border-color)] bg-[var(--bg-secondary)] overflow-hidden">
-          <div className="flex-1 min-h-0 flex flex-col p-2.5 sm:p-4 lg:px-5 lg:py-4">
+        <div className="pres-card relative h-full flex flex-col border border-[var(--border-color)] bg-[var(--bg-secondary)] overflow-hidden">
+          {/* Slide watermark — clipped so it never adds scroll to the card */}
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+            <img
+              src={logoUrl}
+              alt=""
+              className="absolute inset-0 m-auto h-[80%] w-auto object-contain opacity-[0.10] select-none"
+            />
+          </div>
+          <div className="relative z-10 flex-1 min-h-0 flex flex-col p-2.5 sm:p-4 lg:px-5 lg:py-4">
             <PresentationSlide slide={slide} index={index} total={total}>
               {slide.id === 'overview' && <ModuleSummaryTable data={data} onJump={jumpToModule} />}
             </PresentationSlide>
