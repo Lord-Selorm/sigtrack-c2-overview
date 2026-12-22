@@ -525,7 +525,7 @@ export function OverviewHeader({
             <div className="flex items-center justify-between gap-2 px-3 py-2 border-t border-[var(--border-color)] bg-[var(--bg-primary)] shrink-0">
               <div className="min-w-0">
                 <div className="text-[11px] font-mono text-[var(--text-muted)] truncate">SIGTRAK C2 OVERVIEW · v0.2.0</div>
-                <div className="text-[10px] font-mono uppercase tracking-widest text-amber-400/80 truncate">{CLASSIFICATION_MARKING}</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-amber-400/80">{CLASSIFICATION_MARKING}</div>
               </div>
               <button
                 type="button"
