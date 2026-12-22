@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Wifi, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Volume2, VolumeX, X, HelpCircle } from 'lucide-react'
+import { Wifi, Clock, Settings, ChevronDown, RefreshCw, Sun, Moon, Volume2, VolumeX, X, HelpCircle, Compass } from 'lucide-react'
 import type { DateRangeFilter, OrgSession, TimeRangeFilter } from '../../types/overview.types'
 import { getMilitaryDTG } from '../../utils/formatters'
 import { CLASSIFICATION_MARKING, CLASSIFICATION_SHORT } from '../../types/branding'
@@ -22,6 +22,7 @@ interface OverviewHeaderProps {
   alarmVolume: number
   onAlarmVolumeChange: (volume: number) => void
   onResetFilters: () => void
+  onStartTour: () => void
 }
 
 const TIME_OPTIONS: { label: string; value: TimeRangeFilter }[] = [
@@ -59,6 +60,7 @@ export function OverviewHeader({
   alarmVolume,
   onAlarmVolumeChange,
   onResetFilters,
+  onStartTour,
 }: OverviewHeaderProps) {
   const dtg = getMilitaryDTG()
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -209,8 +211,20 @@ export function OverviewHeader({
 
         <button
           type="button"
+          onClick={() => onThemeChange(theme === 'dark' ? 'light' : 'dark')}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          data-tour-theme
+          className="p-2 border border-transparent transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]/10 hover:border-[var(--border-color)]"
+        >
+          {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+
+        <button
+          type="button"
           onClick={() => setHelpOpen(true)}
           aria-label="Help"
+          data-tour-help
           title="How to use this board"
           className="p-2 border border-transparent transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]/10 hover:border-[var(--border-color)]"
         >
@@ -223,6 +237,7 @@ export function OverviewHeader({
             onClick={() => setSettingsOpen((v) => !v)}
             aria-label="Settings"
             aria-expanded={settingsOpen}
+            data-tour-settings
             className={`p-2 rounded-lg transition-colors border ${
               settingsOpen
                 ? 'text-[var(--text-primary)] bg-[var(--bg-tertiary)] border-[var(--border-color)]'
@@ -426,9 +441,19 @@ export function OverviewHeader({
               <div>
                 <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)] mb-1">Tools</div>
                 <p>
-                  Hover or focus a sidebar icon to see its name. Present opens a slide view of the records. CSV saves the open tab as a file. An empty tab names the module where records are added.
+                  Hover or focus a sidebar icon to see its name. Present opens a slide view of the records. CSV saves the open tab as a file. An empty tab names the module where records are added. The sun or moon button switches dark and light mode.
                 </p>
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setHelpOpen(false)
+                  onStartTour()
+                }}
+                className="self-start flex items-center gap-1.5 px-2.5 py-1.5 border border-[var(--border-color)] bg-[var(--bg-primary)] text-[12px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50 transition-colors"
+              >
+                <Compass size={13} /> Show the tour again
+              </button>
             </div>
           </div>
         </div>

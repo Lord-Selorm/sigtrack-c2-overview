@@ -23,6 +23,7 @@ import { SectionSidebar } from './SectionSidebar'
 import { OverviewSummary } from './OverviewSummary'
 import { PresentationMode } from './presentation/PresentationMode'
 import { PresentationPrint } from './presentation/PresentationPrint'
+import { OnboardingTour, TOUR_STORAGE_KEY } from './OnboardingTour'
 import type { PresentationData } from './presentation/presentationData'
 import { downloadSectionCsv } from '../utils/csvExports'
 import { getSosAlarmVolume, setSosAlarmVolume } from '../utils/alertSound'
@@ -52,9 +53,15 @@ export function OverviewPage({
 }: OverviewPageProps) {
   const [theme, setTheme] = useState<ThemeMode>(() => {
     const saved = localStorage.getItem('sigtrack-theme')
-    return saved === 'light' || saved === 'dark' ? saved : 'dark'
+    if (saved === 'light' || saved === 'dark') return saved
+    // Same as staging SigtrackWEB: follow the device setting on a first visit.
+    return typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light'
   })
   const [isPresenting, setIsPresenting] = useState<boolean>(false)
+  const [tourOpen, setTourOpen] = useState<boolean>(false)
   const [alarmVolume, setAlarmVolume] = useState<number>(() => getSosAlarmVolume())
   const [isOnline, setIsOnline] = useState<boolean>(() => (typeof navigator !== 'undefined' ? navigator.onLine : true))
   useEffect(() => {
@@ -96,8 +103,22 @@ export function OverviewPage({
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
+    document.documentElement.classList.remove('light', 'dark')
+    document.documentElement.classList.add(theme)
     localStorage.setItem('sigtrack-theme', theme)
   }, [theme])
+
+  // First visit: open the guided tour once. The close action stores the flag.
+  useEffect(() => {
+    if (sessionLoading) return
+    let seen: string | null = null
+    try {
+      seen = localStorage.getItem(TOUR_STORAGE_KEY)
+    } catch {
+      // storage blocked — show the tour
+    }
+    if (!seen) setTourOpen(true)
+  }, [sessionLoading])
 
   // Keep the selected section inside the level's privileges
   useEffect(() => {
@@ -231,6 +252,7 @@ export function OverviewPage({
             alarmVolume={alarmVolume}
             onAlarmVolumeChange={handleAlarmVolumeChange}
             onResetFilters={view.resetFilters}
+            onStartTour={() => setTourOpen(true)}
           />
 
           {!isOnline && (
@@ -451,6 +473,7 @@ export function OverviewPage({
       </div>
 
       <PresentationPrint data={presentationData} />
+      <OnboardingTour open={tourOpen} onClose={() => setTourOpen(false)} />
     </>
   )
 }
