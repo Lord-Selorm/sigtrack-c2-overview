@@ -33,11 +33,6 @@ const TIME_OPTIONS: { label: string; value: TimeRangeFilter }[] = [
   { label: 'Custom Range', value: 'custom' },
 ]
 
-const THEME_OPTIONS: { value: ThemeMode; label: string; preview: string }[] = [
-  { value: 'dark', label: 'Dark', preview: 'bg-[#0D1521] border-slate-600' },
-  { value: 'light', label: 'Light', preview: 'bg-white border-slate-300' },
-]
-
 function relativeTime(date: Date): string {
   const seconds = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000))
   if (seconds < 5) return 'now'
@@ -285,41 +280,8 @@ export function OverviewHeader({
                 </div>
               </div>
 
-              {/* Appearance */}
-              <div className="px-3 pt-3 pb-1.5 text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)]">
-                Appearance
-              </div>
-              <div role="radiogroup" aria-label="Theme" className="mx-3 grid grid-cols-2 gap-1.5 mb-3">
-                {THEME_OPTIONS.map(({ value, label, preview }) => {
-                  const active = theme === value
-                  const Icon = value === 'dark' ? Moon : Sun
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => onThemeChange(value)}
-                      className={`flex items-center justify-center gap-2 py-1.5 border text-[13px] font-mono whitespace-nowrap transition-colors ${
-                        active
-                          ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)]/15 text-[var(--accent-blue)] font-bold'
-                          : 'border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/50'
-                      }`}
-                    >
-                      <span
-                        className={`flex items-center justify-center w-5 h-5 border ${preview} shrink-0`}
-                        aria-hidden="true"
-                      >
-                        <Icon size={11} className={value === 'dark' ? 'text-slate-300' : 'text-slate-500'} />
-                      </span>
-                      {label}
-                    </button>
-                  )
-                })}
-              </div>
-
               {/* SOS alarm volume */}
-              <div className="px-3 pt-2.5 pb-1.5 border-t border-[var(--border-color)] text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)]">
+              <div className="px-3 pt-3 pb-1.5 border-t border-[var(--border-color)] text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-muted)]">
                 SOS alarm sound
               </div>
               <div className="px-3 pb-3">

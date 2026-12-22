@@ -37,7 +37,7 @@ const STEPS: TourStep[] = [
   },
   {
     title: 'Theme, help and settings',
-    body: 'The sun or moon button switches dark and light mode. Help gives quick tips. Settings holds the theme, the SOS alarm sound and filter reset.',
+    body: 'The sun or moon button switches dark and light mode. Help gives quick tips. Settings holds the SOS alarm sound and filter reset.',
     targets: ['[data-tour-settings]'],
   },
   {
