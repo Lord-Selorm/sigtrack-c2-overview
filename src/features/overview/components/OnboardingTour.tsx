@@ -31,9 +31,29 @@ const STEPS: TourStep[] = [
     targets: ['[data-board-main]'],
   },
   {
+    title: 'Open a row',
+    body: 'Click a row to see all its details. Click Back to list to close it again.',
+    targets: ['[data-card-row]', '[data-board-main]'],
+  },
+  {
+    title: 'Move between pages',
+    body: 'The bar at the bottom of a list shows which rows you see. Use its arrows to go to the next or the previous page.',
+    targets: ['[data-card-foot]', '[data-board-main]'],
+  },
+  {
+    title: 'Live SOS alerts',
+    body: 'A live SOS shows a red bar at the top. It gives the person, place and heart rate. Click Acknowledge to clear it and stop the alarm.',
+    targets: ['[data-sos-banner]'],
+  },
+  {
     title: 'Search and tools',
-    body: 'Type here to search every module at once. Present opens the slide view. CSV saves the open tab as a file.',
+    body: 'Type here to search every module at once. Press Ctrl+K or / to jump to search. Escape clears it. Present opens the slide view. CSV saves the open tab as a file.',
     targets: ['[data-actions-bar]'],
+  },
+  {
+    title: 'Presentation controls',
+    body: 'Presentation shows the records as slides. Use ← and → or Space to move, and Esc to exit. K hides the controls. A turns on auto-advance. F is fullscreen. Print saves a PDF.',
+    targets: ['[data-sidebar] [aria-label="Presentation"]', '[data-actions-bar]'],
   },
   {
     title: 'Theme, help and settings',
