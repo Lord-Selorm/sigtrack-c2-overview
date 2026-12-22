@@ -49,9 +49,37 @@ export interface PresentationData {
   resolvedSosCount: number
 }
 
-// Compact two-line cells let ten records fit one slide without scrolling.
+// Other modules show up to ten compact rows on one slide.
 const MAX_ROWS = 10
 const asKey = (value: unknown) => String(value ?? '').toLowerCase()
+
+// Incident log text is always shown in full. Long logs take more height, so
+// they are split over slides instead of being cut off with an ellipsis.
+const LOG_CHARS_PER_LINE = 110
+const LOG_LINE_HEIGHT_PX = 18
+const LOG_ROW_PADDING_PX = 10
+const LOG_SLIDE_BODY_PX = 410
+
+function paginateLogs(logs: BattleLogItem[]): BattleLogItem[][] {
+  const pages: BattleLogItem[][] = []
+  let current: BattleLogItem[] = []
+  let used = 0
+
+  for (const log of logs) {
+    const text = log.incident || log.action || '—'
+    const lines = Math.max(1, Math.ceil(text.length / LOG_CHARS_PER_LINE))
+    const height = lines * LOG_LINE_HEIGHT_PX + LOG_ROW_PADDING_PX
+    if (current.length > 0 && used + height > LOG_SLIDE_BODY_PX) {
+      pages.push(current)
+      current = []
+      used = 0
+    }
+    current.push(log)
+    used += height
+  }
+  if (current.length > 0) pages.push(current)
+  return pages
+}
 
 export function buildPresentationSlides(data: PresentationData): PresentationSlideModel[] {
   const activeOps = data.operations.filter((op) => (op.status || 'Active') === 'Active').length
@@ -60,6 +88,30 @@ export function buildPresentationSlides(data: PresentationData): PresentationSli
   const highLogs = data.battleLogs.filter((log) => asKey(log.status) === 'high').length
   const pendingLogs = data.battleLogs.filter((log) => asKey(log.status || 'pending') === 'pending').length
   const activeSos = data.sosHistory.filter(isActiveSos).length
+
+  const logPages = paginateLogs(data.battleLogs)
+  const pages: BattleLogItem[][] = logPages.length > 0 ? logPages : [[]]
+  const logPageCount = pages.length
+  const loggingSlides: PresentationSlideModel[] = pages.map((logs, pageIndex) => ({
+    id: pageIndex === 0 ? 'logging' : `logging-${pageIndex + 1}`,
+    label: logPageCount > 1 ? `Incident Logs (${pageIndex + 1}/${logPageCount})` : 'Incident Logs',
+    title: 'Signal Messaging / Incident Logs',
+    total: data.battleLogs.length,
+    kpis: [
+      { label: 'Total logs', value: data.battleLogs.length },
+      { label: 'High', value: highLogs, tone: highLogs > 0 ? 'danger' : 'success' },
+      { label: 'Pending', value: pendingLogs, tone: 'warning' },
+    ],
+    columns: ['Date', 'Precedence', 'Status', 'Unit', 'Incident'],
+    widths: ['0.7fr', '0.9fr', '0.6fr', '1.1fr', '4.7fr'],
+    rows: logs.map((log) => [
+      formatDate(log.createdAt || log.dateTime),
+      String(log.precedence || 'routine').toUpperCase(),
+      asKey(log.status || 'pending').toUpperCase(),
+      log.unit || log.command || '—',
+      log.incident || log.action || '—',
+    ]),
+  }))
 
   return [
     {
@@ -105,26 +157,7 @@ export function buildPresentationSlides(data: PresentationData): PresentationSli
           : op.deplLoc.slice(0, 2).join(', ') || '—',
       ]),
     },
-    {
-      id: 'logging',
-      label: 'Incident Logs',
-      title: 'Signal Messaging / Incident Logs',
-      total: data.battleLogs.length,
-      kpis: [
-        { label: 'Total logs', value: data.battleLogs.length },
-        { label: 'High', value: highLogs, tone: highLogs > 0 ? 'danger' : 'success' },
-        { label: 'Pending', value: pendingLogs, tone: 'warning' },
-      ],
-      columns: ['Date', 'Precedence', 'Status', 'Unit', 'Incident'],
-      widths: ['0.8fr', '0.9fr', '0.7fr', '1.1fr', '4fr'],
-      rows: data.battleLogs.slice(0, MAX_ROWS).map((log) => [
-        formatDate(log.createdAt || log.dateTime),
-        String(log.precedence || 'routine').toUpperCase(),
-        asKey(log.status || 'pending').toUpperCase(),
-        log.unit || log.command || '—',
-        log.incident || log.action || '—',
-      ]),
-    },
+    ...loggingSlides,
     {
       id: 'reports',
       label: 'Reports',

@@ -88,13 +88,13 @@ export function PresentationSlide({ slide, index, total, children }: Presentatio
               slide.rows.map((row, rowIndex) => (
                 <div
                   key={rowIndex}
-                  className="grid gap-2 sm:gap-3 px-3 py-1 lg:py-1.5 items-center text-[12px] sm:text-[13px] lg:text-[14px]"
+                  className="grid gap-2 sm:gap-3 px-3 py-1 items-center text-[12px] sm:text-[13px] lg:text-[14px]"
                   style={{ gridTemplateColumns: template }}
                 >
                   {row.map((cell, cellIndex) => (
                     <span
                       key={cellIndex}
-                      className={`line-clamp-2 leading-snug break-words ${
+                      className={`whitespace-normal leading-snug break-words ${
                         cellIndex === 0
                           ? 'font-mono text-[var(--text-muted)]'
                           : cellIndex === row.length - 1

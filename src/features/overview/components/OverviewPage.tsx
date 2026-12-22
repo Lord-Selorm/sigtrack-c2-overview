@@ -216,7 +216,7 @@ export function OverviewPage({
     <>
       <div className="relative h-dvh w-screen overflow-hidden font-sans select-none print:hidden">
         <div className="relative z-10 flex min-h-0 flex-1 h-full">
-          <SectionSidebar currentSection={view.section} sections={allowedSections} onSectionChange={view.setSection} />
+          <SectionSidebar currentSection={view.section} sections={allowedSections} onSectionChange={view.setSection} onPresent={() => setIsPresenting(true)} />
           <div className="flex min-w-0 min-h-0 flex-1 flex-col h-full">
           <OverviewHeader
             session={session}
