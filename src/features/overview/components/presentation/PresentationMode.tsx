@@ -179,7 +179,7 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
             <ChevronLeft size={14} /> Prev
           </button>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-0.5">
             {slides.map((s, i) => (
               <button
                 key={s.id}
@@ -187,10 +187,15 @@ export function PresentationMode({ data, onExit }: PresentationModeProps) {
                 onClick={() => setIndex(i)}
                 aria-label={`Go to slide ${i + 1}: ${s.label}`}
                 title={s.label}
-                className={`h-1 transition-colors ${
-                  i === index ? 'w-8 bg-[var(--accent-blue)]' : 'w-3 bg-[var(--border-color)] hover:bg-[var(--text-muted)]'
-                }`}
-              />
+                aria-current={i === index ? 'true' : undefined}
+                className="flex h-6 w-6 items-center justify-center"
+              >
+                <span
+                  className={`h-1 transition-colors ${
+                    i === index ? 'w-5 bg-[var(--accent-blue)]' : 'w-2.5 bg-[var(--border-color)] hover:bg-[var(--text-muted)]'
+                  }`}
+                />
+              </button>
             ))}
           </div>
 

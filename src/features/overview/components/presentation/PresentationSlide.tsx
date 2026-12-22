@@ -81,8 +81,15 @@ export function PresentationSlide({ slide, index, total, children }: Presentatio
 
           <div className="flex-1 min-h-0 overflow-hidden divide-y divide-[var(--border-color)]">
             {slide.rows.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-sm font-mono text-[var(--text-muted)]">
-                No records match the current filters
+              <div className="h-full flex items-center justify-center px-4">
+                <div className="border border-[var(--border-color)] bg-[var(--bg-primary)]/60 px-6 py-4 text-center font-mono">
+                  <div className="text-[12px] font-bold uppercase tracking-widest text-[var(--text-secondary)]">
+                    No records in this view
+                  </div>
+                  <div className="mt-1 text-[12px] text-[var(--text-muted)]">
+                    Records will appear here when they are added in SigTrak.
+                  </div>
+                </div>
               </div>
             ) : (
               slide.rows.map((row, rowIndex) => (

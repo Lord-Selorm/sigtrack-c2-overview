@@ -335,7 +335,7 @@ export function OverviewPage({
                 type="button"
                 onClick={() => setIsPresenting(true)}
                 title="Presentation mode — walk through the data as slides"
-                className="flex items-center gap-1.5 text-[13px] px-3 py-2 rounded-lg bg-[var(--bg-tertiary)]/60 text-[var(--text-secondary)] border border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40 transition-colors shrink-0"
+                className="lg:hidden flex items-center gap-1.5 text-[13px] px-3 py-2 rounded-lg bg-[var(--bg-tertiary)]/60 text-[var(--text-secondary)] border border-[var(--border-color)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)]/40 transition-colors shrink-0"
               >
                 <MonitorPlay size={13} /> Present
               </button>
